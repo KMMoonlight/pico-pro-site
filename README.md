@@ -8,7 +8,11 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 [在线测试手柄](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [按键对照和示例](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#gamepad) · [调整画布尺寸](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)
 
-[在线试玩《封神榜 · 伏魔三太子》](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp)。简体中文版。网页上按回车开始，方向键移动，Z 确认，X 返回，Esc 或 P 暂停。出城后可在「辅助」中选择「储存」。网页版存档保存在当前浏览器，与桌面版分开。
+[在线试玩《水浒神兽》](https://kmmoonlight.github.io/pico-pro-site/play/shss.html?lang=zh) · [下载可编辑卡带](https://kmmoonlight.github.io/pico-pro-site/carts/shss.pp)。简体中文版，原生 160 × 144。按回车开始或打开菜单，Z 确认，X 返回，Esc 或 P 暂停。可在暂停菜单中快速存档和读档。
+
+[在线试玩《封神榜 · 伏魔三太子》](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=zh) · [下载可编辑卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp)。简体中文版。网页上按回车开始，方向键移动，Z 确认，X 返回，Esc 或 P 暂停。出城后可在「辅助」中选择「储存」。网页版存档保存在当前浏览器，与桌面版分开。
+
+[下载两款可编辑卡带和修改说明（ZIP）](https://kmmoonlight.github.io/pico-pro-site/carts/Pico-Pro-Editable-Games.zip)。在桌面版打开 `.pp`，先另存一份。按 F5 运行，点击游戏画面查找素材。按 Shift+Esc 回到编辑器，在 `TAB 0` 修改颜色，`TAB 4` 查看资源编号。可编辑版与普通版分开存档。请保留旧卡带以便继续之前的进度。
 
 [在线试玩《方块》](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp)。空格旋转，↑ 直落，R 暂存。网页版和桌面版都可按 Esc 或 P 暂停。
 
@@ -28,7 +32,11 @@ pico-pro is a fantasy console for making pixel games in JavaScript. A single `.p
 
 [Test your gamepad](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [Button mapping and examples](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#gamepad) · [Try custom resolutions](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display)
 
-[Play Fengshen Bang](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp). The game is in Simplified Chinese. Press Enter to start online, arrow keys to move, Z to confirm, X to go back and Esc or P to pause. Browser saves are separate from desktop saves.
+[Play Shuihu Shenshou](https://kmmoonlight.github.io/pico-pro-site/play/shss.html?lang=en) · [Download the editable cart](https://kmmoonlight.github.io/pico-pro-site/carts/shss.pp). The game runs at 160 × 144 in Simplified Chinese. Press Enter to start or open the menu, Z to confirm and X to go back. Press Esc or P for quick saves and loads.
+
+[Play Fengshen Bang](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=en) · [Download the editable cart](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp). The game is in Simplified Chinese. Press Enter to start online, arrow keys to move, Z to confirm, X to go back and Esc or P to pause. Browser saves are separate from desktop saves.
+
+[Download both editable RPGs and the Chinese editing guide (ZIP)](https://kmmoonlight.github.io/pico-pro-site/carts/Pico-Pro-Editable-Games.zip). Open a `.pp` file in the desktop app and save a copy. Press F5 to run it and click the scene to locate assets. Return to the editor with Shift+Esc. Use `TAB 0` for colors and `TAB 4` for asset IDs. Editable carts use separate saves. Keep your original cart to resume existing progress.
 
 [Play Blocks](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp). Press Space to rotate, ↑ to drop and R to hold. Press Esc or P to pause online or on desktop.
 

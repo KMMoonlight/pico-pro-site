@@ -98,7 +98,7 @@
    button kbd{font-size:12px}
  }
  </style>
-  <div id="loading" role="status">正在载入《封神榜》…</div>
+  <div id="loading" role="status">正在载入《封神榜 · 伏魔三太子》…</div>
   <script>
     (() => {
       let lang = new URL(location.href).searchParams.get('lang')
@@ -111,7 +111,7 @@
   </script>
   <div class="site-bar">
     <a id="return" href="../index.html?lang=zh#arcade">← 游戏厅</a>
-    <a id="cart" href="../carts/fsb.pp" download="FSB.pp">下载卡带 ↓</a>
+    <a id="cart" href="../carts/fsb.pp" download="FSB-Editable.pp">下载可编辑版 ↓</a>
     <button id="lang" type="button">EN</button>
   </div>
   <main>
@@ -499,29 +499,34 @@
    })
    canvas.onpointercancel=()=>{tap=null;buttons=0}
 
-;(function localizePlayer() {
+;(function localizePlayer(enTitle, isSHSS) {
   const find = selector => document.querySelector(selector)
   const url = new URL(location.href)
   const pref = 'pico-pro-site.language'
   let lang = document.documentElement.lang
   const title = find('h1').innerHTML
+  const canvasLabel = find('canvas').getAttribute('aria-label')
+  const hints = [...document.querySelectorAll('aside span')]
+  const zhHints = hints.map(el => el.textContent)
+  const enHints = isSHSS
+    ? ['Arrows to move', 'Z to confirm', 'Enter for Start/Menu', 'Esc for quick saves']
+    : ['Arrows to move', 'Z to confirm', 'X to go back']
   const controls = [...document.querySelectorAll('[data-code]')]
   const labels = controls.map(button => button.getAttribute('aria-label'))
   const toggle = find('#lang')
   function setLanguage(en) {
     lang = en ? 'en' : 'zh'
     document.documentElement.lang = en ? 'en' : 'zh-CN'
-    document.title = en ? 'Fengshen Bang' : cart.name
-    find('h1').innerHTML = en ? 'Fengshen Bang' : title
+    document.title = en ? enTitle : cart.name
+    find('h1').innerHTML = en ? enTitle : title
     find('#return').textContent = en ? '← Arcade' : '← 游戏厅'
     find('#return').href = en ? '../index.en.html#arcade' : '../index.html?lang=zh#arcade'
-    find('#cart').textContent = en ? 'Download cart ↓' : '下载卡带 ↓'
+    find('#cart').textContent = en ? 'Get editable cart ↓' : '下载可编辑版 ↓'
     toggle.textContent = en ? '中文' : 'EN'
     toggle.lang = en ? 'zh-CN' : 'en'
     toggle.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English')
-    const hints = en ? ['Arrows to move', 'Z to confirm', 'X to go back'] : ['方向键移动或选择', 'Z 确认或翻页', 'X 返回']
-    document.querySelectorAll('aside span').forEach((span, i) => span.textContent = hints[i])
-    find('canvas').setAttribute('aria-label', en ? 'Fengshen Bang in Simplified Chinese. Press Enter to start.' : '封神榜，回车开始。方向键移动或选择，Z 确认或翻页，X 返回。')
+    hints.forEach((span, i) => span.textContent = (en ? enHints : zhHints)[i])
+    find('canvas').setAttribute('aria-label', en ? enTitle + ' in Simplified Chinese. Press Enter to start.' : canvasLabel)
     find('nav').setAttribute('aria-label', en ? 'Controls' : '操作')
     const english = {ArrowLeft:'Left',ArrowRight:'Right',ArrowDown:'Down',ArrowUp:'Up',KeyX:'Back',KeyZ:'OK',KeyM:'Start',Escape:'Pause'}
     controls.forEach((button,i) => {
@@ -540,7 +545,7 @@
     url.searchParams.set('lang', lang)
     if (location.protocol !== 'file:') history.replaceState(history.state, '', url)
   }
-})()
+})("Fengshen Bang",false)
     function frame(now) {
       requestAnimationFrame(frame)
       if (!ready || (single && !advance) || now - last < 16) return
