@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0b20">
-  <title>pico-pro · Pixel Game Studio & Arcade</title>
-  <meta name="description" content="Make pixel games in JavaScript with pico-pro. Play ten games in your browser, including Dusk Run and Sky Wick, or download the editable .pp cartridges.">
+  <title>pico-pro · Pixel Game Studio</title>
+  <meta name="description" content="Download pico-pro for macOS. Build pixel games with JavaScript, draw sprites and maps, create sounds and explore the API reference.">
   <meta property="og:image" content="https://kmmoonlight.github.io/pico-pro-site/images/night.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="zh-CN" href="index.html">
@@ -23,18 +23,12 @@
       <symbol id="download" viewBox="0 0 24 24">
         <path d="M10.5 2h3v10l4-4 2 2-7.5 7.5L4.5 10l2-2 4 4zM2 15h3v4h14v-4h3v7H2z"/>
       </symbol>
-      <symbol id="play" viewBox="0 0 16 16">
-        <path d="M3 1h2v1h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H9v1H7v1H5v1H3z"/>
-      </symbol>
+      <symbol id="book" viewBox="0 0 20 18"><path d="M1 1h7v1h4V1h7v15h-7v1H8v-1H1zm2 2v11h5v1h1V4H7V3zm14 0h-4v1h-2v11h1v-1h5z"/></symbol>
       <symbol id="heart" viewBox="0 0 11 10">
         <path fill="#ba285f" d="M1 2h4v1h1V2h4v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1z"/>
         <path fill="#ff527a" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v2h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V2h1z"/>
         <path fill="#ffb7c4" d="M2 1h2v1H2v1H1V2h1z"/>
       </symbol>
-      <symbol id="controller" viewBox="0 0 20 14">
-        <path fill-rule="evenodd" d="M3 1h5v1h4V1h5v1h1v2h1v3h1v6h-1v1h-3v-1h-1v-1h-1v-1H6v1H5v1H4v1H1v-1H0V7h1V4h1V2h1zM5 4v2H3v1.7h2v2h1.7v-2h2V6h-2V4zM15 4v2h2V4zM12 7v2h2V7z"/>
-      </symbol>
-      <symbol id="close" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l14 14M3 17 17 3"/></symbol>
       <symbol id="github" viewBox="0 0 24 24">
         <path d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0C17.3 5 18.3 5.4 18.3 5.4c.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.7 11.7 0 0 0 8-11.1C23.8 5.9 18.5.6 12 .6Z"/>
       </symbol>
@@ -48,7 +42,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="#home" aria-current="location">Home</a>
-        <a href="#arcade">Arcade</a>
+        <a href="#downloads">Downloads</a>
         <a href="guide.en.html" title="pico-pro user guide">Guide</a>
         <a class="repo" href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener" aria-label="GitHub">
           <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
@@ -60,7 +54,7 @@
     </div>
   </header>
   <main>
-    <section class="hero" aria-label="pico-pro for Mac">
+    <section class="hero" aria-label="pico-pro desktop">
       <div class="landscape" aria-hidden="true"></div>
       <div class="wrap intro">
         <div class="lives" aria-hidden="true"><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg></div>
@@ -73,86 +67,38 @@
         </h1>
         <p>Build pixel games in JavaScript.<br>Code, draw and compose on one cartridge.</p>
         <div class="actions">
-          <button class="btn primary" data-open="download-box"><svg aria-hidden="true"><use href="#download"/></svg>Download pico-pro</button>
-          <a class="btn secondary" href="#arcade"><svg aria-hidden="true"><use href="#play"/></svg>Play online</a>
+          <a class="btn primary" href="#downloads"><svg aria-hidden="true"><use href="#download"/></svg>Download pico-pro</a>
+          <a class="btn secondary" href="guide.en.html#api"><svg aria-hidden="true"><use href="#book"/></svg>API docs</a>
         </div>
-        <div class="version"><span>v1.0.2</span><i></i>macOS (Apple Silicon)</div>
+        <div class="version"><span>v1.0.2</span><i></i>macOS · Apple Silicon</div>
       </div>
     </section>
-    <section class="wrap arcade" id="arcade" aria-labelledby="library">
-      <div class="toolbar">
-        <h2 id="library"><svg aria-hidden="true"><use href="#controller"/></svg>Retro Arcade<span class="count" aria-live="polite">10</span></h2>
-        <div class="filters" role="group" aria-label="Filter games by genre">
-          <button data-genre="all" aria-pressed="true">All</button>
-          <button data-genre="arcade" aria-pressed="false">Arcade</button>
-          <button data-genre="action" aria-pressed="false">Action</button>
-          <button data-genre="shooter" aria-pressed="false">Shooter</button>
-          <button data-genre="puzzle" aria-pressed="false">Puzzle</button>
-        </div>
+    <section class="wrap downloads" id="downloads" aria-labelledby="platforms">
+      <div class="download-title">
+        <h2 id="platforms">Download for macOS</h2>
+        <a class="checksum" href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/SHA256SUMS">SHA-256 checksums</a>
       </div>
-      <noscript>Enable JavaScript to play, or <a href="https://github.com/KMMoonlight/pico-pro-site/releases/latest">download for Mac</a>.</noscript>
-      <div class="shelf"></div>
+      <div class="platforms" style="grid-template-columns:1fr">
+
+        <article>
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.85 1c.15 1.3-.53 2.76-1.34 3.64-.83.98-2.17 1.7-3.46 1.6-.17-1.23.47-2.61 1.25-3.5C14.17 1.74 15.7 1.05 16.85 1zM20.55 8.05a5.2 5.2 0 0 0 .83 9.27c-.4 1.18-1.06 2.4-1.88 3.51-.97 1.29-1.86 2.19-3.17 2.15-1.22-.02-1.77-.77-3.6-.77-1.7 0-2.38.75-3.57.78-1.3.04-2.29-.99-3.27-2.3-2.59-3.53-4.09-9.43-1.45-12.38a5.41 5.41 0 0 1 4.47-2.06c1.4 0 2.73.92 3.62.92.89 0 2.56-1.13 4.28-1.01a5.5 5.5 0 0 1 3.74 1.89z"/></svg>macOS <small>Apple Silicon</small></h3>
+          <p>Open the DMG and drag the app into Applications.</p>
+          <div class="files">
+            <a href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/pico-pro-1.0.2-macos-arm64.dmg" aria-label="Download macOS DMG"><svg aria-hidden="true"><use href="#download"/></svg>DMG</a>
+            <a href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/pico-pro-1.0.2-macos-arm64.zip" aria-label="Download macOS ZIP"><svg aria-hidden="true"><use href="#download"/></svg>ZIP</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="install-note">The Mac app is ad hoc signed and has not been notarized by Apple. <a href="guide.en.html#start">Installation guide</a></p>
     </section>
   </main>
   <footer><div class="wrap">
     <a class="brand" href="#home" aria-label="Back to pico-pro home">
       <img src="favicon.svg" width="24" height="21" alt=""><svg viewBox="0 0 61.5 10" aria-hidden="true"><use href="#pico"/><use href="#pro"/></svg>
     </a>
-    <button data-open="download-box">Download for Mac</button>
+    <a href="#downloads">Desktop downloads</a>
     <a href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener">GitHub</a>
   </div></footer>
-
-  <template id="game">
-    <button class="game">
-      <span class="cover"><span></span></span>
-      <span class="caption">
-        <span><strong></strong><small lang="en"></small></span>
-        <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
-      </span>
-    </button>
-  </template>
-
-  <dialog id="download-box" aria-labelledby="download-heading">
-    <div class="heading">
-      <h2 id="download-heading">Download pico-pro</h2>
-      <button class="close" aria-label="Close"><svg><use href="#close"/></svg></button>
-    </div>
-    <div class="content">
-      <h3>macOS · Apple Silicon</h3>
-      <p>Version 1.0.2 runs on Macs with Apple silicon. Open the DMG and drag pico-pro into Applications, or unzip the ZIP file.</p>
-      <div class="files">
-        <a class="btn primary" href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/pico-pro-1.0.2-macos-arm64.dmg"><svg><use href="#download"/></svg>Download DMG <small>4.6 MB</small></a>
-        <a class="btn secondary" href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/pico-pro-1.0.2-macos-arm64.zip"><svg><use href="#download"/></svg>Download ZIP <small>4.2 MB</small></a>
-      </div>
-      <p class="note">The app is ad hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer. <a href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/SHA256SUMS">Get SHA-256 checksums</a></p>
-      <p class="note">Games are available separately. <a href="downloads/arcade-vol-01-pp.zip" download>Download all ten cartridges</a> or <a href="#arcade" data-dismiss>play online</a>.</p>
-    </div>
-  </dialog>
-  <dialog id="player" aria-labelledby="game-heading">
-    <div class="heading">
-      <h2 id="game-heading"></h2>
-      <button class="close" aria-label="Exit game"><svg><use href="#close"/></svg></button>
-    </div>
-    <div class="console">
-      <div class="screen"></div>
-      <div class="controls" aria-label="Touch controls">
-        <div class="dpad">
-          <button data-key="ArrowUp" aria-label="Up">▲</button>
-          <button data-key="ArrowLeft" aria-label="Left">◀</button>
-          <button data-key="ArrowRight" aria-label="Right">▶</button>
-          <button data-key="ArrowDown" aria-label="Down">▼</button>
-        </div>
-        <button data-key="KeyP" aria-label="Pause">P</button>
-        <button data-key="KeyZ" aria-label="Z to start or retry">Z</button>
-        <button data-key="KeyX">X</button>
-      </div>
-      <div class="info">
-        <p class="goal"></p>
-        <h3>Controls</h3>
-        <div class="instructions"></div>
-        <a class="btn secondary" download><svg><use href="#download"/></svg>Get cartridge (.pp)</a>
-      </div>
-    </div>
-  </dialog>
 </body>
 </html>

@@ -23,18 +23,12 @@
       <symbol id="download" viewBox="0 0 24 24">
         <path d="M10.5 2h3v10l4-4 2 2-7.5 7.5L4.5 10l2-2 4 4zM2 15h3v4h14v-4h3v7H2z"/>
       </symbol>
-      <symbol id="play" viewBox="0 0 16 16">
-        <path d="M3 1h2v1h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H9v1H7v1H5v1H3z"/>
-      </symbol>
+      <symbol id="book" viewBox="0 0 20 18"><path d="M1 1h7v1h4V1h7v15h-7v1H8v-1H1zm2 2v11h5v1h1V4H7V3zm14 0h-4v1h-2v11h1v-1h5z"/></symbol>
       <symbol id="heart" viewBox="0 0 11 10">
         <path fill="#ba285f" d="M1 2h4v1h1V2h4v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1z"/>
         <path fill="#ff527a" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v2h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V2h1z"/>
         <path fill="#ffb7c4" d="M2 1h2v1H2v1H1V2h1z"/>
       </symbol>
-      <symbol id="controller" viewBox="0 0 20 14">
-        <path fill-rule="evenodd" d="M3 1h5v1h4V1h5v1h1v2h1v3h1v6h-1v1h-3v-1h-1v-1h-1v-1H6v1H5v1H4v1H1v-1H0V7h1V4h1V2h1zM5 4v2H3v1.7h2v2h1.7v-2h2V6h-2V4zM15 4v2h2V4zM12 7v2h2V7z"/>
-      </symbol>
-      <symbol id="close" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l14 14M3 17 17 3"/></symbol>
       <symbol id="github" viewBox="0 0 24 24">
         <path d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0C17.3 5 18.3 5.4 18.3 5.4c.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.7 11.7 0 0 0 8-11.1C23.8 5.9 18.5.6 12 .6Z"/>
       </symbol>
@@ -48,7 +42,7 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="index.en.html">Home</a>
-        <a href="index.en.html#arcade">Arcade</a>
+        <a href="index.en.html#downloads">Downloads</a>
         <a href="guide.en.html" aria-current="page" title="pico-pro user guide">Guide</a>
         <a class="repo" href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener" aria-label="GitHub">
           <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
@@ -74,15 +68,15 @@
     <article>
       <div class="title">
         <h1>pico-pro User Guide</h1>
-        <span>macOS · v1.0.2</span>
+        <span>v1.0.2</span>
       </div>
       <p class="lead">Make your first <code>.pp</code> cartridge with a ball you can move using the arrow keys. A single cartridge holds your code, sprites, maps and sound.</p>
       <p class="quick-api">Looking for a function? <a href="#api">Browse the API reference</a> or jump to <a href="#api-btn">btn()</a>, <a href="#api-spr">spr()</a> or <a href="#api-circfill">circfill()</a>.</p>
       <section id="start" class="split">
         <div>
           <h2>Get started</h2>
-          <p>On a Mac with Apple silicon, <a href="https://github.com/KMMoonlight/pico-pro-site/releases/latest">download pico-pro</a>. Open the DMG and drag the app into Applications. If you chose the ZIP file, unzip it first.</p>
-          <p class="hint">This release is ad hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.</p>
+          <p><a href="index.en.html#downloads">Download pico-pro for your system</a>.</p>
+          <p><strong>macOS (Apple silicon)</strong> · Open the DMG and drag pico-pro into Applications, or unzip the ZIP first. The app is ad hoc signed and has not been notarized by Apple.</p>
           <p>Launch pico-pro to open a blank project with a single <code>main.js</code> file. If you already have a project open, save with <kbd>⌘ S</kbd> and press <kbd>⌘ N</kbd> to start a new one.</p>
           <p>Already have a cartridge? Press <kbd>⌘ O</kbd> to open the <code>.pp</code> file, then <kbd>F5</kbd> to run it.</p>
         </div>
@@ -156,12 +150,12 @@ function draw() {
       </section>
       <section id="export">
         <h2>Export and share</h2>
-        <p>Save the project first. Press <kbd>Esc</kbd> in the editor to open the console. Type one of these commands and press Return. The app writes the result to the <code>exports</code> folder and reveals it in Finder.</p>
+        <p>Save the project first. Press <kbd>Esc</kbd> in the editor to open the console. Type one of these commands and press Return. The app writes the result to the <code>exports</code> folder and reveals it in your file manager.</p>
         <dl>
           <dt><code>export html</code></dt><dd>Make a single HTML file that anyone can play in a browser without installing pico-pro.</dd>
           <dt><code>export pp</code></dt><dd>Save an editable cartridge copy to share with another creator.</dd>
           <dt><code>export png</code></dt><dd>Embed the entire project in a <code>.pp.png</code> image cartridge. Send the original file. Image compression tools can strip the project data.</dd>
-          <dt><code>export native</code></dt><dd>Build a standalone player for the current operating system. Share the entire folder containing <code>pico-player</code> and <code>game.pp</code>.</dd>
+          <dt><code>export native</code></dt><dd>Build a standalone player for the current operating system. Share the entire folder containing <code>pico-player</code> (<code>pico-player.exe</code> on Windows) and <code>game.pp</code>.</dd>
         </dl>
       </section>
       <section id="help">
