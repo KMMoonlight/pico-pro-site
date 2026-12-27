@@ -46,7 +46,7 @@
       <nav aria-label="主导航">
         <a href="#home" aria-current="location">首页</a>
         <a href="#arcade">游戏厅</a>
-        <button data-open="guide">使用指南</button>
+        <a href="guide.html" title="pico-pro 使用指南">使用指南</a>
         <a class="repo" href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener" aria-label="GitHub">
           <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
         </a>
@@ -120,29 +120,6 @@
       </div>
       <p class="note">应用使用临时签名，未经 Apple 公证，macOS 可能会提示无法验证开发者。<a href="https://github.com/KMMoonlight/pico-pro-site/releases/download/v1.0.2/SHA256SUMS">获取 SHA256 校验值</a></p>
       <p class="note">游戏单独提供，可<a href="downloads/arcade-vol-01-pp.zip" download>下载十张卡带</a>或<a href="#arcade" data-dismiss>在线试玩</a>。</p>
-    </div>
-  </dialog>
-  <dialog id="guide" aria-labelledby="guide-heading">
-    <div class="heading">
-      <h2 id="guide-heading">使用指南</h2>
-      <button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
-    </div>
-    <div class="content guide-body">
-      <div>
-        <h3>在浏览器里玩</h3>
-        <p>点游戏封面，按 <kbd>Z</kbd> 开始或重试。按 <kbd>P</kbd> 暂停，<kbd>Esc</kbd> 退出。手机可以用画面下方的按键。</p>
-        <h3>在桌面版里改</h3>
-        <p>下载 <a href="downloads/arcade-vol-01-pp.zip" download>卡带合集</a>并解压。在 pico-pro 按 <kbd>⌘ O</kbd> 打开一张 <code>.pp</code> 卡带，按 <kbd>F5</kbd> 运行。按 <kbd>Esc</kbd> 回到编辑器。</p>
-        <p>试试打开《云间灯火》，把 <code>isles</code> 第一行里的平台宽度从 30 改到 40，再按 <kbd>F5</kbd> 看看起跳点的变化。</p>
-      </div>
-      <div class="tour">
-        <img width="400" height="400" src="images/editor.png" loading="lazy" alt="pico-pro 代码编辑器">
-        <div class="filters" role="group" aria-label="查看界面">
-          <button aria-pressed="true" data-screen="editor">代码</button>
-          <button aria-pressed="false" data-screen="sprite">精灵</button>
-          <button aria-pressed="false" data-screen="play">运行</button>
-        </div>
-      </div>
     </div>
   </dialog>
   <dialog id="player" aria-labelledby="game-heading">

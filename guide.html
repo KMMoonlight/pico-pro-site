@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b20">
+  <title>pico-pro 使用指南 · 桌面版</title>
+  <meta name="description" content="从空白项目开始，用 pico-pro 编写 JavaScript、绘制精灵和地图、编辑音效与音乐，保存 .pp 卡带并导出为离线网页。">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+
+  <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="pico" fill-rule="evenodd" d="M0 0h6v1h1v5H6v1H3v3H0zM3 2v3h1.5V2zM8 0h6v2h-1.5v6H14v2H8V8h1.5V2H8zM16 0h5v1h1v2h-2.8V2h-1.4v6h1.4V7H22v2h-1v1h-5V9h-1V1h1zM24 0h5v1h1v8h-1v1h-5V9h-1V1h1zM25.7 2v6h1.6V2z"/>
+      <path id="pro" fill-rule="evenodd" d="M31.5 4H37v2.3h-5.5zM38.5 0h6v1h1v5h-1v1h-3v3h-3zM41.5 2v3H43V2zM46.5 0h6v1h1v4h-1v1h-1v1h1v1h1v2h-2.7V8h-1V7h-.6v3h-2.7zM49.2 2v2.5h1.6V2zM55.5 0h5v1h1v8h-1v1h-5V9h-1V1h1zM57.2 2v6h1.6V2z"/>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M10.5 2h3v10l4-4 2 2-7.5 7.5L4.5 10l2-2 4 4zM2 15h3v4h14v-4h3v7H2z"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 16 16">
+        <path d="M3 1h2v1h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H9v1H7v1H5v1H3z"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 11 10">
+        <path fill="#ba285f" d="M1 2h4v1h1V2h4v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1z"/>
+        <path fill="#ff527a" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v2h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V2h1z"/>
+        <path fill="#ffb7c4" d="M2 1h2v1H2v1H1V2h1z"/>
+      </symbol>
+      <symbol id="controller" viewBox="0 0 20 14">
+        <path fill-rule="evenodd" d="M3 1h5v1h4V1h5v1h1v2h1v3h1v6h-1v1h-3v-1h-1v-1h-1v-1H6v1H5v1H4v1H1v-1H0V7h1V4h1V2h1zM5 4v2H3v1.7h2v2h1.7v-2h2V6h-2V4zM15 4v2h2V4zM12 7v2h2V7z"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l14 14M3 17 17 3"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0C17.3 5 18.3 5.4 18.3 5.4c.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.7 11.7 0 0 0 8-11.1C23.8 5.9 18.5.6 12 .6Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="pico-pro 首页">
+        <img src="favicon.svg" alt="" width="36" height="32">
+        <svg viewBox="0 0 61.5 10" aria-hidden="true"><use href="#pico"/><use href="#pro"/></svg>
+      </a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="index.html#arcade">游戏厅</a>
+        <a href="guide.html" aria-current="page" title="pico-pro 使用指南">使用指南</a>
+        <a class="repo" href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap manual">
+    <aside aria-label="指南目录">
+      <strong>指南目录</strong>
+      <a href="#start">安装与新建</a>
+      <a href="#code">编写与运行</a>
+      <a href="#art">精灵与地图</a>
+      <a href="#sound">音效与音乐</a>
+      <a href="#save">保存与打开</a>
+      <a href="#export">导出与分享</a>
+      <a href="#help">常用快捷键</a>
+    </aside>
+    <article>
+      <div class="title">
+        <h1>pico-pro 使用指南</h1>
+        <span>macOS · v1.0.2</span>
+      </div>
+      <p class="lead">从一个能用方向键控制的小球开始，做出第一张 <code>.pp</code> 卡带。代码、图像、地图和声音都保存在这一个文件里。</p>
+      <section id="start" class="split">
+        <div>
+          <h2>安装与新建</h2>
+          <p>在配备 Apple 芯片的 Mac 上，<a href="https://github.com/KMMoonlight/pico-pro-site/releases/latest">下载 pico-pro</a>，打开 DMG，将应用拖到“应用程序”。如果下载的是 ZIP，先解压再移动应用。</p>
+          <p class="hint">当前版本使用临时签名，未经 Apple 公证。macOS 可能提示无法验证开发者。</p>
+          <p>直接启动 pico-pro 会打开一个空白项目，里面只有一个 <code>main.js</code>。已有项目时，先按 <kbd>⌘ S</kbd> 保存，再按 <kbd>⌘ N</kbd> 新建。</p>
+          <p>手头已有卡带？按 <kbd>⌘ O</kbd> 打开 <code>.pp</code> 文件，按 <kbd>F5</kbd> 运行。</p>
+        </div>
+        <figure>
+          <a href="images/editor.png"><img src="images/editor.png" alt="pico-pro 代码编辑器中的 JavaScript 示例"></a>
+          <figcaption>代码编辑器 · 点击图片放大</figcaption>
+        </figure>
+      </section>
+      <section id="code">
+        <h2>编写与运行</h2>
+        <p>按 <kbd>⌘ 1</kbd> 切到代码编辑器，将下面的 JavaScript 粘贴到空白的 <code>main.js</code> 中。</p>
+        <div class="sample">
+          <div><span>main.js</span><button id="copy" hidden>复制代码</button></div>
+          <pre><code id="example">let x = 64
+
+function update(dt) {
+  if (btn('left'))  x -= 60 * dt
+  if (btn('right')) x += 60 * dt
+  x = mid(5, x, 122)
+  if (btnp('z')) x = 64
+}
+
+function draw() {
+  cls(1)
+  circfill(x, 64, 5, 10)
+}</code></pre>
+        </div>
+        <p>按 <kbd>F5</kbd> 或 <kbd>⌘ R</kbd> 运行。你会看到深紫色背景上的黄色小球。按住左右方向键移动，按 <kbd>Z</kbd> 回到中央。按 <kbd>P</kbd> 暂停，按 <kbd>Esc</kbd> 回到编辑器。</p>
+        <p><code>update(dt)</code> 负责更新位置，<code>dt</code> 是这一帧经过的秒数。<code>mid</code> 把球心限制在画面内。<code>draw()</code> 每帧先用 <code>cls(1)</code> 清屏，再画半径为 5 的圆。</p>
+        <p class="try">试一试　把两处 <code>60 * dt</code> 改成 <code>90 * dt</code>，再按 <kbd>F5</kbd>，小球会移动得更快。</p>
+      </section>
+      <section id="art">
+        <h2>精灵与地图</h2>
+        <p>先画一块可以反复使用的图案，再把它铺到地图上。下方截图来自示例项目，点击可查看原图。</p>
+        <div class="pictures">
+          <figure>
+            <a href="images/sprite.png"><img loading="lazy" src="images/sprite.png" alt="精灵编辑器的绘图区、调色板和图块列表"></a>
+            <h3><kbd>⌘ 2</kbd> 绘制精灵</h3>
+            <p>在底部选中 1 号图块，从右侧选颜色，在左侧画一个角色。左键绘制，右键擦除，按 <kbd>G</kbd> 切换网格。</p>
+          </figure>
+          <figure>
+            <a href="images/map.png"><img loading="lazy" src="images/map.png" alt="地图编辑器中用图块拼出的平台"></a>
+            <h3><kbd>⌘ 3</kbd> 拼出地图</h3>
+            <p>从底部选择图块，点按或拖动鼠标把它铺到地图上。用方向键移动视野，点右侧缩略图快速定位。</p>
+          </figure>
+        </div>
+        <p>回到 <code>draw()</code>，在 <code>cls(1)</code> 后加入 <code>map(0, 0, 0, 0, 16, 16)</code> 显示地图左上角的 16 × 16 格。把画圆的那一行换成 <code>spr(1, x - 4, 60)</code>，就能用方向键控制自己画的角色。</p>
+      </section>
+      <section id="sound" class="split">
+        <div>
+          <h2>音效与音乐</h2>
+          <h3><kbd>⌘ 4</kbd> 制作音效</h3>
+          <p>选中 0 号音效，在上方网格里画出音高，再在 <code>VOL</code> 区调节音量。按空格试听，按 <kbd>Tab</kbd> 切换到音符表。</p>
+          <p>给小球加一个复位音效。在 <code>update(dt)</code> 中，把处理 Z 键的那一行换成 <code>if (btnp('z')) { x = 64; sfx(0) }</code>。</p>
+          <h3><kbd>⌘ 5</kbd> 编排音乐</h3>
+          <p>在各段落的声道格中选择音效编号，按空格试听。要在启动时从第 0 段开始播放，在脚本顶层添加 <code>function init() { music(0) }</code>。</p>
+        </div>
+        <figure>
+          <a href="images/sfx.png"><img loading="lazy" src="images/sfx.png" alt="音效编辑器的音高网格和音量条"></a>
+          <figcaption>音效编辑器 · 音高与音量</figcaption>
+        </figure>
+      </section>
+      <section id="save">
+        <h2>保存与打开</h2>
+        <dl>
+          <dt>保存项目</dt><dd>按 <kbd>⌘ S</kbd>，首次保存时选择位置和文件名，例如 <code>Ball.pp</code>。之后按同一快捷键更新这张卡带。</dd>
+          <dt>保留原版</dt><dd>按 <kbd>⌘ ⇧ S</kbd> 另存一份，再在副本上修改。</dd>
+          <dt>重新打开</dt><dd>按 <kbd>⌘ O</kbd> 选择文件，或按 <kbd>⌘ L</kbd> 打开卡带库，输入名称筛选后按回车。</dd>
+          <dt>找回未保存的修改</dt><dd>在编辑器按 <kbd>Esc</kbd>，输入 <code>folder</code> 并回车。检查应用数据目录下的 <code>session.pp</code> 或 <code>backup-*.pp</code>，找到需要的副本后另存。</dd>
+        </dl>
+      </section>
+      <section id="export">
+        <h2>导出与分享</h2>
+        <p>先保存项目。在编辑器按 <kbd>Esc</kbd> 打开控制台，输入下列任一命令并按回车。导出完成后，应用会把文件写入 <code>exports</code> 文件夹，并在访达中显示。</p>
+        <dl>
+          <dt><code>export html</code></dt><dd>导出单个 HTML 文件，对方用浏览器打开就能运行，无需安装 pico-pro。</dd>
+          <dt><code>export pp</code></dt><dd>导出可继续编辑的卡带副本，适合与其他创作者协作。</dd>
+          <dt><code>export png</code></dt><dd>把完整项目嵌入 <code>.pp.png</code> 图片卡带。传送时保留原图，图片压缩工具可能会移除项目数据。</dd>
+          <dt><code>export native</code></dt><dd>导出当前系统的独立播放器。把包含 <code>pico-player</code> 和 <code>game.pp</code> 的整个目录一起打包。</dd>
+        </dl>
+      </section>
+      <section id="help">
+        <h2>常用快捷键</h2>
+        <dl>
+          <dt><kbd>F1</kbd></dt><dd>打开内置帮助，用左右方向键翻页。</dd>
+          <dt><kbd>⌘ 1</kbd> 至 <kbd>⌘ 5</kbd></dt><dd>依次切换到代码、精灵、地图、音效和音乐编辑器。</dd>
+          <dt><kbd>⌘ T</kbd> / <kbd>Ctrl Tab</kbd></dt><dd>新建脚本标签或切换到下一页脚本。</dd>
+          <dt><kbd>⌘ F</kbd> / <kbd>⌘ ⇧ F</kbd></dt><dd>在当前脚本或全部脚本中查找。</dd>
+          <dt><kbd>F5</kbd> / <kbd>⌘ R</kbd></dt><dd>运行或重新开始。</dd>
+          <dt><kbd>Esc</kbd></dt><dd>运行中返回编辑器，在编辑器中打开控制台，在控制台中返回编辑器。</dd>
+          <dt><kbd>F6</kbd> / <kbd>F7</kbd></dt><dd>运行时截图或开始、停止 GIF 录制。用控制台命令 <code>shots</code> 查看文件。</dd>
+          <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>运行时切换逐帧模式，或前进一帧。</dd>
+        </dl>
+        <p class="hint">这里的 ⌘ 表示 Mac 的 Command 键，⇧ 表示 Shift 键。pico-pro 也支持用 Ctrl 代替 ⌘。</p>
+      </section>
+      <div class="end"><a href="index.html">返回首页</a><a href="#top">回到顶部</a></div>
+    </article>
+  </main>
+</body>
+</html>

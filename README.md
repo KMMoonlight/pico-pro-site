@@ -1,6 +1,6 @@
 # pico-pro
 
-[进入像素游戏厅](https://kmmoonlight.github.io/pico-pro-site/) · [下载桌面版](https://github.com/KMMoonlight/pico-pro-site/releases/latest)
+[pico-pro 使用指南](https://kmmoonlight.github.io/pico-pro-site/guide.html) · [进入像素游戏厅](https://kmmoonlight.github.io/pico-pro-site/) · [下载桌面版](https://github.com/KMMoonlight/pico-pro-site/releases/latest)
 
 pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、精灵、地图、音效和音乐都可以保存在同一张 `.pp` 卡带里。
 

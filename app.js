@@ -38,12 +38,6 @@ for (const button of document.querySelectorAll('.filters button')) {
     for (const sibling of button.parentElement.children) {
       sibling.setAttribute('aria-pressed', String(sibling === button))
     }
-    if (button.dataset.screen) {
-      const image = $('.tour img')
-      image.src = 'images/' + button.dataset.screen + '.png'
-      image.alt = 'pico-pro ' + button.textContent + '界面'
-      return
-    }
     const category = button.textContent
     let total = 0
     for (const item of shelf.children) {

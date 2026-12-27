@@ -251,10 +251,6 @@ h3 { font-size: 1.075rem; margin-bottom: 9px; }
 .files { display: flex; margin: 22px 0 28px; }
 .files .btn { flex: 1; font-size: 1rem; padding: 0 10px; gap: 8px; }
 .files small { font: .82rem var(--mono); }
-#guide { width: min(94vw, 805px); }
-.guide-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center; }
-.tour img { width: 100%; height: auto; border-radius: 7px; aspect-ratio: 1; }
-.tour .filters { justify-content: center; margin-top: 15px; }
 kbd { font: 600 .875rem var(--mono); background: #302944; border: 1px solid #514267; border-radius: 4px; padding: 2px 6px; color: #fff; }
 #player { width: fit-content; }
 .console { display: grid; grid-template-columns: min(52vw, 75dvh, 560px) minmax(230px, 290px); }
@@ -296,7 +292,6 @@ kbd { font: 600 .875rem var(--mono); background: #302944; border: 1px solid #514
   .info { padding: 15px 19px 22px; }
 }
 @media (max-width: 700px) {
-  .guide-body { grid-template-columns: 1fr; }
   .content { padding: 18px; }
   .files { flex-direction: column; }
 }
