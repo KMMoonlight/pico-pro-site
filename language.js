@@ -28,7 +28,7 @@
       const active = chapter || document.querySelector('nav [aria-current="location"]')
       let hash = active?.hash || ''
       if ((chapter && scrollY < 80) || hash === '#home') hash = ''
-      if (!chapter && location.hash === '#downloads') hash = '#downloads'
+      if (!chapter && ['#downloads','#arcade'].includes(location.hash)) hash = location.hash
       if (hash === '#api') {
         const toolbar = document.querySelector('.lookup').getBoundingClientRect()
         const focused = [...document.querySelectorAll('.entry[open]:not([hidden])')].find(entry => {

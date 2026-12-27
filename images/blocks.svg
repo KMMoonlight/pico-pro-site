@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="dots" width="18" height="18" x="0" y="12" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#2c3443"/></pattern>
+    <rect id="cell" width="15" height="15"/>
+  </defs>
+  <rect width="180" height="120" fill="#0d1016"/>
+  <rect width="180" height="120" fill="url(#dots)"/>
+  <g transform="translate(2 14)">
+    <g fill="#aa8afa"><use href="#cell" x="72"/><use href="#cell" x="54" y="18"/><use href="#cell" x="72" y="18"/><use href="#cell" x="90" y="18"/></g>
+    <g fill="#56afff"><use href="#cell" x="0" y="36"/><use href="#cell" x="0" y="54"/><use href="#cell" x="0" y="72"/><use href="#cell" x="18" y="72"/></g>
+    <g fill="#ffcf52"><use href="#cell" x="36" y="72"/><use href="#cell" x="54" y="72"/><use href="#cell" x="36" y="90"/><use href="#cell" x="54" y="90"/></g>
+    <g fill="#ff6866"><use href="#cell" x="0" y="90"/><use href="#cell" x="18" y="90"/></g>
+    <g fill="#49dbac"><use href="#cell" x="90" y="90"/><use href="#cell" x="108" y="90"/><use href="#cell" x="126" y="90"/><use href="#cell" x="144" y="90"/></g>
+    <g fill="#ff9857"><use href="#cell" x="126" y="72"/><use href="#cell" x="144" y="72"/><use href="#cell" x="144" y="54"/><use href="#cell" x="144" y="36"/></g>
+    <g fill="#fc7bac"><use href="#cell" x="162" y="72"/><use href="#cell" x="162" y="90"/></g>
+  </g>
+</svg>
