@@ -6,6 +6,8 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 [1.1.0 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.1.0) 新增 256 × 256 画布、独立视窗和连续 PCM 音频。默认画布仍为 128 × 128。[拖动视窗试一试](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)。
 
+[在线试玩《封神榜 · 伏魔三太子》](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp)。简体中文版。网页上按回车开始，方向键移动，Z 确认，X 返回，Esc 或 P 暂停。出城后可在「辅助」中选择「储存」。网页版存档保存在当前浏览器，与桌面版分开。
+
 [在线试玩《方块》](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp)。空格旋转，↑ 直落，R 暂存。网页版和桌面版 1.1.0 都可按 Esc 或 P 暂停。
 
 [在线试玩《贪吃蛇》](https://kmmoonlight.github.io/pico-pro-site/play/snake.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp)。按方向键或滑动转向，按住空格加速。网页版和桌面版 1.1.0 都可按 Esc 或 P 暂停。
@@ -22,6 +24,8 @@ pico-pro is a fantasy console for making pixel games in JavaScript. A single `.p
 
 [Version 1.1.0](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.1.0) adds a 256 × 256 canvas, an independent viewport and streaming PCM audio. The default canvas remains 128 × 128. [Try the interactive demo](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display).
 
+[Play Fengshen Bang](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp). The game is in Simplified Chinese. Press Enter to start online, arrow keys to move, Z to confirm, X to go back and Esc or P to pause. Browser saves are separate from desktop saves.
+
 [Play Blocks](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp). Press Space to rotate, ↑ to drop and R to hold. Press Esc or P to pause online or in desktop version 1.1.0.
 
 [Play Snake](https://kmmoonlight.github.io/pico-pro-site/play/snake.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp). Use the arrow keys or swipe to turn. Hold Space to speed up. Press Esc or P to pause online or in desktop version 1.1.0.
@@ -29,3 +33,7 @@ pico-pro is a fantasy console for making pixel games in JavaScript. A single `.p
 - **Windows x64** · Unzip the archive and launch `pico-pro.exe`. The executable is unsigned.
 - **macOS (Apple silicon)** · Open the DMG and drag the app into Applications, or unzip the ZIP. Both downloads contain the same Developer ID–signed app, notarized by Apple.
 - **Linux x86_64** · Extract the TAR.GZ and run `./pico-pro`. Built on Ubuntu 24.04.
+
+## 字体许可 / Font license
+
+《封神榜》使用文泉驿点阵宋体的部分字形。Fengshen Bang includes glyphs from [WenQuanYi Bitmap Song 1.0 RC1](https://deb.debian.org/debian/pool/main/x/xfonts-wqy/xfonts-wqy_1.0.0~rc1.orig.tar.gz). Copyright © 2004–2010 The WenQuanYi Project Board of Trustees and Qianqian Fang. [GNU GPL v2 with font embedding exception](WenQuanYi.txt).
