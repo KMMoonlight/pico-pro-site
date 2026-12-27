@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0b20">
   <title>pico-pro 使用指南 · 桌面版</title>
-  <meta name="description" content="从空白项目开始，用 pico-pro 编写 JavaScript、绘制精灵和地图、编辑音效与音乐，保存 .pp 卡带并导出为离线网页。">
+  <meta name="description" content="pico-pro 桌面使用指南和 JavaScript API 文档。查询各函数的参数、返回值和示例，学习绘图、输入、音效、地图、存档和卡带导出。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
@@ -63,6 +63,7 @@
       <a href="#save">保存与打开</a>
       <a href="#export">导出与分享</a>
       <a href="#help">常用快捷键</a>
+      <a href="#api">API 文档</a>
     </aside>
     <article>
       <div class="title">
@@ -70,6 +71,7 @@
         <span>macOS · v1.0.2</span>
       </div>
       <p class="lead">从一个能用方向键控制的小球开始，做出第一张 <code>.pp</code> 卡带。代码、图像、地图和声音都保存在这一个文件里。</p>
+      <p class="quick-api">查找函数用法？<a href="#api">浏览 pico-pro API 文档</a>，或直接查看 <a href="#api-btn">btn()</a>、<a href="#api-spr">spr()</a>、<a href="#api-circfill">circfill()</a>。</p>
       <section id="start" class="split">
         <div>
           <h2>安装与新建</h2>
@@ -103,7 +105,7 @@ function draw() {
 }</code></pre>
         </div>
         <p>按 <kbd>F5</kbd> 或 <kbd>⌘ R</kbd> 运行。你会看到深紫色背景上的黄色小球。按住左右方向键移动，按 <kbd>Z</kbd> 回到中央。按 <kbd>P</kbd> 暂停，按 <kbd>Esc</kbd> 回到编辑器。</p>
-        <p><code>update(dt)</code> 负责更新位置，<code>dt</code> 是这一帧经过的秒数。<code>mid</code> 把球心限制在画面内。<code>draw()</code> 每帧先用 <code>cls(1)</code> 清屏，再画半径为 5 的圆。</p>
+        <p><a href="#api-update">update(dt)</a> 负责更新位置，<code>dt</code> 是这一帧经过的秒数。<a href="#api-btn">btn()</a> 检测持续按住的方向键，<a href="#api-btnp">btnp()</a> 检测按下 Z 键的时刻。<a href="#api-mid">mid()</a> 把球心限制在画面内。<a href="#api-draw">draw()</a> 每帧先用 <a href="#api-cls">cls(1)</a> 清屏，再用 <a href="#api-circfill">circfill()</a> 画半径为 5 的实心圆。</p>
         <p class="try">试一试　把两处 <code>60 * dt</code> 改成 <code>90 * dt</code>，再按 <kbd>F5</kbd>，小球会移动得更快。</p>
       </section>
       <section id="art">
@@ -169,6 +171,2094 @@ function draw() {
           <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>运行时切换逐帧模式，或前进一帧。</dd>
         </dl>
         <p class="hint">这里的 ⌘ 表示 Mac 的 Command 键，⇧ 表示 Shift 键。pico-pro 也支持用 Ctrl 代替 ⌘。</p>
+      </section>
+      <section id="api" aria-label="pico-pro API 文档">
+        <h2>pico-pro API 文档</h2>
+    <p>这里列出 109 个公开函数和 7 个生命周期回调。展开条目查看参数、返回值和示例。每个示例都可以单独粘贴到空白项目的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。</p>
+    <p class="hint">参数名后面的 <code>?</code> 表示可省略，<code>=</code> 后面是默认值，<code>...</code> 表示可传多个值。函数名区分大小写。示例中的 <code>log</code> 把结果写到控制台。</p>
+    <div class="api-browser">
+    <div class="lookup" hidden>
+      <div class="finder">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></g></svg>
+          <input type="search" id="query" autocomplete="off" aria-label="搜索 API" placeholder="搜索函数或用途">
+        </label>
+        <label class="categories"><select id="category" aria-label="按 API 分类">
+          <option value="">全部分类</option>
+          <option value="callbacks">生命周期回调</option>
+<option value="drawing">基础绘图</option>
+<option value="state">绘图状态与颜色</option>
+<option value="sprites">精灵与标记</option>
+<option value="maps">地图与图块</option>
+<option value="input">输入与状态</option>
+<option value="audio">音效与音乐</option>
+<option value="memory">内存与资源</option>
+<option value="save">本地存档</option>
+<option value="system">系统与调试</option>
+<option value="math">数学与随机数</option>
+<option value="arrays">数组与遍历</option>
+<option value="bits">位运算</option>
+<option value="text">字符串与转换</option>
+        </select></label>
+      </div>
+      <div class="results">
+        <span aria-live="polite" id="matches">共 116 项</span>
+        <button id="clear-search" hidden>清除筛选</button>
+        <button id="toggle-entries">全部展开</button>
+      </div>
+    </div>
+    <p hidden id="no-match">没有匹配的条目。试试更短的函数名，或清除筛选。</p>
+    <div class="api-group" data-category="callbacks">
+      <h3>生命周期回调 <small>7</small></h3>
+      <p>在脚本中定义这些函数，由引擎自动调用。初始化优先使用 init，其次是 _init。更新依次选择 update、_update60、_update，绘制优先使用 draw，其次是 _draw。每一组只采用第一个已定义的函数。</p>
+      <details class="entry" id="api-init" data-name="init">
+    <summary><code><b>init</b>()</code><span>启动或重新运行时初始化一次。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-init" aria-label="init 的固定链接"># init</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let score
+function init() {
+  score = 0
+}
+function draw() {
+  cls()
+  print('SCORE ' + score, 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-update" data-name="update">
+    <summary><code><b>update</b>(dt)</code><span>每秒更新 60 次游戏逻辑，随后绘制。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-update" aria-label="update 的固定链接"># update</a></div>
+      <dl><dt><code>dt</code></dt><dd>数值。本次更新的时间步长，单位为秒。这里是 1/60。</dd></dl>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let x = 0
+function update(dt) {
+  x = (x + 40 * dt) % 128
+}
+function draw() {
+  cls()
+  circfill(x, 64, 4, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-draw" data-name="draw">
+    <summary><code><b>draw</b>()</code><span>在本次逻辑更新后绘制一帧。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-draw" aria-label="draw 的固定链接"># draw</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  print('HELLO', 52, 60, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_init" data-name="_init">
+    <summary><code><b>_init</b>()</code><span>未定义 init 时使用的初始化入口。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-_init" aria-label="_init 的固定链接"># _init</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let level
+function _init() {
+  level = 1
+  log('LEVEL', level)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_update60" data-name="_update60">
+    <summary><code><b>_update60</b>(dt)</code><span>未定义 update 时使用的 60 Hz 更新入口。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-_update60" aria-label="_update60 的固定链接"># _update60</a></div>
+      <dl><dt><code>dt</code></dt><dd>数值。本次更新的时间步长，单位为秒。这里是 1/60。</dd></dl>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let ticks = 0
+function _update60(dt) {
+  ticks++
+}
+function draw() {
+  cls()
+  print(ticks, 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_update" data-name="_update">
+    <summary><code><b>_update</b>(dt)</code><span>以 30 Hz 更新，绘制也随之降至 30 Hz。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-_update" aria-label="_update 的固定链接"># _update</a></div>
+      <dl><dt><code>dt</code></dt><dd>数值。本次更新的时间步长，单位为秒。这里是 1/30。</dd></dl>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let seconds = 0
+function _update(dt) {
+  seconds += dt
+}
+function draw() {
+  cls()
+  print(flr(seconds), 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_draw" data-name="_draw">
+    <summary><code><b>_draw</b>()</code><span>未定义 draw 时使用的绘制入口。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-_draw" aria-label="_draw 的固定链接"># _draw</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>无需返回值，引擎会忽略返回值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function _draw() {
+  cls(1)
+  rectfill(32, 32, 95, 95, 12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="drawing">
+      <h3>基础绘图 <small>13</small></h3>
+      <p>画面为 128 × 128 像素，左上角为 (0, 0)。矩形和椭圆使用两个对角点，圆角矩形使用左上角和宽高。</p>
+      <details class="entry" id="api-cls" data-name="cls">
+    <summary><code><b>cls</b>(c = 0)</code><span>清空整个画面，同时复位文本光标和裁剪框。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-cls" aria-label="cls 的固定链接"># cls</a></div>
+      <dl><dt><code>c = 0</code></dt><dd>整数。背景色号，取低 4 位。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  circfill(64, 64, 8, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pset" data-name="pset">
+    <summary><code><b>pset</b>(x, y, c?)</code><span>在指定坐标绘制一个像素。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-pset" aria-label="pset 的固定链接"># pset</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  for (let i = 0; i &lt; 64; i++) {
+    pset(i + 32, i + 32, 10)
+  }
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pget" data-name="pget">
+    <summary><code><b>pget</b>(x, y)</code><span>读取画面像素，坐标受 camera 影响。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-pget" aria-label="pget 的固定链接"># pget</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd></dl>
+      <h4>返回值</h4><p>数值。画面中存储的色号（0～15），坐标越界时为 0。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  pset(20, 30, 12)
+  print(pget(20, 30), 8, 8) // 12
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-line" data-name="line">
+    <summary><code><b>line</b>(x, y, r, b, c?)</code><span>连接两个端点，也可以接着上一段继续画。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-line" aria-label="line 的固定链接"># line</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。第一个端点的纵坐标（像素）。</dd>
+<dt><code>r</code></dt><dd>数值。另一个端点的横坐标（像素），包含该端点。</dd>
+<dt><code>b</code></dt><dd>数值。另一个端点的纵坐标（像素），包含该端点。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <h4>补充说明</h4><dl><dt><code>line(x, y, c?)</code></dt><dd>从上一次的终点画到 (x, y)。没有上一个终点时，只记录本次坐标。</dd>
+<dt><code>line() / line(c)</code></dt><dd>清除上一个终点。传入色号时也设置画笔颜色。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  line(10, 96, 64, 16, 10)
+  line(118, 96, 12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rect" data-name="rect">
+    <summary><code><b>rect</b>(x, y, r, b, c?)</code><span>用两个对角点画矩形边框。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rect" aria-label="rect 的固定链接"># rect</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。第一个端点的纵坐标（像素）。</dd>
+<dt><code>r</code></dt><dd>数值。另一个端点的横坐标（像素），包含该端点。</dd>
+<dt><code>b</code></dt><dd>数值。另一个端点的纵坐标（像素），包含该端点。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  rect(16, 32, 111, 95, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rectfill" data-name="rectfill">
+    <summary><code><b>rectfill</b>(x, y, r, b, c?)</code><span>用两个对角点画实心矩形。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rectfill" aria-label="rectfill 的固定链接"># rectfill</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。第一个端点的纵坐标（像素）。</dd>
+<dt><code>r</code></dt><dd>数值。另一个端点的横坐标（像素），包含该端点。</dd>
+<dt><code>b</code></dt><dd>数值。另一个端点的纵坐标（像素），包含该端点。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  rectfill(8, 8, 119, 14, 3)
+  rectfill(8, 8, 79, 14, 14)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rrect" data-name="rrect">
+    <summary><code><b>rrect</b>(x, y, w, h, r = 0, c?)</code><span>绘制圆角矩形边框。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rrect" aria-label="rrect 的固定链接"># rrect</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>w</code></dt><dd>正整数。宽度（像素）。</dd>
+<dt><code>h</code></dt><dd>正整数。高度（像素）。</dd>
+<dt><code>r = 0</code></dt><dd>数值。圆角半径（像素），上限为短边的一半。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  rrect(12, 44, 104, 40, 8, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rrectfill" data-name="rrectfill">
+    <summary><code><b>rrectfill</b>(x, y, w, h, r = 0, c?)</code><span>画实心圆角矩形。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rrectfill" aria-label="rrectfill 的固定链接"># rrectfill</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>w</code></dt><dd>正整数。宽度（像素）。</dd>
+<dt><code>h</code></dt><dd>正整数。高度（像素）。</dd>
+<dt><code>r = 0</code></dt><dd>数值。圆角半径（像素），上限为短边的一半。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  rrectfill(32, 48, 64, 32, 6, 4)
+  print('START', 54, 61, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-circ" data-name="circ">
+    <summary><code><b>circ</b>(x, y, r = 4, c?)</code><span>画圆的轮廓，保留内部像素。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-circ" aria-label="circ 的固定链接"># circ</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。圆心横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。圆心纵坐标（像素）。</dd>
+<dt><code>r = 4</code></dt><dd>非负数。半径，单位为像素。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  circ(64, 64, 24, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-circfill" data-name="circfill">
+    <summary><code><b>circfill</b>(x, y, r = 4, c?)</code><span>画圆并填充内部，得到实心圆。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-circfill" aria-label="circfill 的固定链接"># circfill</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。圆心横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。圆心纵坐标（像素）。</dd>
+<dt><code>r = 4</code></dt><dd>非负数。半径，单位为像素。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  circfill(64, 64, 14, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-oval" data-name="oval">
+    <summary><code><b>oval</b>(x, y, r, b, c?)</code><span>在指定的外接矩形中画椭圆轮廓。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-oval" aria-label="oval 的固定链接"># oval</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。第一个端点的纵坐标（像素）。</dd>
+<dt><code>r</code></dt><dd>数值。另一个端点的横坐标（像素），包含该端点。</dd>
+<dt><code>b</code></dt><dd>数值。另一个端点的纵坐标（像素），包含该端点。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  oval(12, 40, 115, 87, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-ovalfill" data-name="ovalfill">
+    <summary><code><b>ovalfill</b>(x, y, r, b, c?)</code><span>在指定的外接矩形中画实心椭圆。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-ovalfill" aria-label="ovalfill 的固定链接"># ovalfill</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。第一个端点的纵坐标（像素）。</dd>
+<dt><code>r</code></dt><dd>数值。另一个端点的横坐标（像素），包含该端点。</dd>
+<dt><code>b</code></dt><dd>数值。另一个端点的纵坐标（像素），包含该端点。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(2)
+  ovalfill(38, 76, 90, 86, 0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-print" data-name="print">
+    <summary><code><b>print</b>(text, x?, y?, c?, scale = 1)</code><span>绘制文本，完成后将光标移到下一行起点。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-print" aria-label="print 的固定链接"># print</a></div>
+      <dl><dt><code>text</code></dt><dd>任意值。先转成字符串，内置字体以英文、数字和部分符号为主。</dd>
+<dt><code>x?</code></dt><dd>数值。起点横坐标（像素），默认取光标横坐标。</dd>
+<dt><code>y?</code></dt><dd>数值。起点纵坐标（像素），默认取光标纵坐标。</dd>
+<dt><code>c?</code></dt><dd>整数。绘制色号，通常为 0～15。省略时使用当前画笔颜色。</dd>
+<dt><code>scale = 1</code></dt><dd>正整数。字形放大倍数，最小为 1。</dd></dl>
+      <h4>返回值</h4><p>数值。最后一行绘制结束时的横坐标。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  let end = print('HP', 8, 8, 10, 2)
+  print(3, end + 4, 8, 12, 2)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="state">
+      <h3>绘图状态与颜色 <small>9</small></h3>
+      <p>画笔、相机、裁剪和调色板的状态可以跨帧保留。绘制界面前可用 camera() 恢复屏幕坐标。</p>
+      <details class="entry" id="api-camera" data-name="camera">
+    <summary><code><b>camera</b>(x = 0, y = 0)</code><span>将世界坐标 (x, y) 放在屏幕左上角。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-camera" aria-label="camera 的固定链接"># camera</a></div>
+      <dl><dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y = 0</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  camera(100, 20)
+  circfill(164, 84, 8, 10)
+  camera()
+  print('HUD', 2, 2)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-clip" data-name="clip">
+    <summary><code><b>clip</b>(x = 0, y = 0, w = 128, h = 128, intersect = false)</code><span>将绘制限制在屏幕上的矩形区域。调用 clip() 恢复全屏。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-clip" aria-label="clip 的固定链接"># clip</a></div>
+      <dl><dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y = 0</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>w = 128</code></dt><dd>数值。裁剪区域宽度（像素）。</dd>
+<dt><code>h = 128</code></dt><dd>数值。裁剪区域高度（像素）。</dd>
+<dt><code>intersect = false</code></dt><dd>布尔值。true 表示与原区域取交集，false 表示替换。</dd></dl>
+      <h4>返回值</h4><p>数组。原裁剪框 [左, 上, 右, 下]，右边和下边不包含在内。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  clip(0, 0, 64, 128)
+  circfill(64, 64, 40, 10)
+  clip()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cursor" data-name="cursor">
+    <summary><code><b>cursor</b>(x = 0, y = 0, c?)</code><span>设置后续 print 的起点，可同时切换画笔颜色。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-cursor" aria-label="cursor 的固定链接"># cursor</a></div>
+      <dl><dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y = 0</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>c?</code></dt><dd>整数。省略则保留当前颜色。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  cursor(8, 20, 10)
+  print('FIRST')
+  print('SECOND')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-color" data-name="color">
+    <summary><code><b>color</b>(c?)</code><span>设置默认画笔颜色。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-color" aria-label="color 的固定链接"># color</a></div>
+      <dl><dt><code>c?</code></dt><dd>整数。省略时设为白色，新卡带为 9，经典配色为 7。</dd></dl>
+      <h4>返回值</h4><p>数值。之前的画笔颜色。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  let previous = color(12)
+  circfill(44, 64, 12)
+  color(previous)
+  circfill(84, 64, 12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-fillp" data-name="fillp">
+    <summary><code><b>fillp</b>(p = 0)</code><span>设置重复的 4 × 4 填充图案，调用 fillp() 关闭。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-fillp" aria-label="fillp 的固定链接"># fillp</a></div>
+      <dl><dt><code>p = 0</code></dt><dd>数值。整数部分为 16 位掩码，最高位对应左上角。置位像素使用色值的高 4 位，加 0.5 可让这些像素透明。</dd></dl>
+      <h4>返回值</h4><p>数值。上一次的图案及模式值。</p>
+      <h4>补充说明</h4><dl><dt><code>模式位</code></dt><dd>另加 0.125 使图形使用次级调色板，另加 0.25 使精灵也使用图案和次级调色板。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  let old = fillp(0x5a5a)
+  rectfill(16, 16, 111, 111, 0xca)
+  fillp(old)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-palette" data-name="palette">
+    <summary><code><b>palette</b>(i, hex?)</code><span>读取或修改基础色号对应的 RGB 颜色。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-palette" aria-label="palette 的固定链接"># palette</a></div>
+      <dl><dt><code>i</code></dt><dd>整数。基础色号 0～15。</dd>
+<dt><code>hex?</code></dt><dd>字符串。格式为 #RRGGBB。省略或格式不符时只读取。</dd></dl>
+      <h4>返回值</h4><p>字符串。当前颜色，格式为小写 #rrggbb。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  palette(12, '#ff557c')
+  log(palette(12))
+}
+function draw() {
+  cls(12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pal" data-name="pal">
+    <summary><code><b>pal</b>(i, v, p = 0)</code><span>重映射绘制色、显示色或次级调色板。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-pal" aria-label="pal 的固定链接"># pal</a></div>
+      <dl><dt><code>i</code></dt><dd>整数。原色号 0～15。也可以传入映射对象。</dd>
+<dt><code>v</code></dt><dd>整数。目标色号。显示模式还支持 128～143，次级模式使用一个字节存放两种颜色。</dd>
+<dt><code>p = 0</code></dt><dd>整数。0 为绘制映射，1 为显示映射，2 为次级映射。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <h4>补充说明</h4><dl><dt><code>pal() / pal(p)</code></dt><dd>恢复全部映射或指定的一组映射。恢复绘制映射也会重置透明色。不会还原 palette 改过的 RGB。</dd>
+<dt><code>pal(mapping, p = 0)</code></dt><dd>mapping 是原色号到新色号的对象，例如 pal({ 1: 2, 3: 4 }, 1)。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  pal(10, 12)
+  circfill(40, 64, 12, 10)
+  pal()
+  circfill(88, 64, 12, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-palt" data-name="palt">
+    <summary><code><b>palt</b>(c, t)</code><span>设置精灵和地图的透明色，普通图形不受影响。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-palt" aria-label="palt 的固定链接"># palt</a></div>
+      <dl><dt><code>c</code></dt><dd>整数。要修改的色号 0～15。</dd>
+<dt><code>t</code></dt><dd>布尔值。true 为透明，false 为不透明。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <h4>补充说明</h4><dl><dt><code>palt() / palt(-1)</code></dt><dd>无参数时只有 0 号色透明。传 -1 时所有颜色都不透明。</dd>
+<dt><code>palt(mask)</code></dt><dd>16 位掩码，最高位对应 0 号色。新配色卡带单传 0～15 时，改为只有该色号透明。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  palt(0, false)
+  spr(0, 60, 60)
+  palt()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-reset" data-name="reset">
+    <summary><code><b>reset</b>()</code><span>重置画笔、调色板映射、相机、内存映射及其他绘图寄存器。不会重启卡带。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-reset" aria-label="reset 的固定链接"># reset</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  camera(20, 0)
+  clip(0, 0, 32, 32)
+  reset()
+  rect(0, 0, 127, 127, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="sprites">
+      <h3>精灵与标记 <small>7</small></h3>
+      <p>每个图块为 8 × 8 像素。精灵表按页向下延伸。例子直接写入像素，所以在空白项目中也能看到图块。</p>
+      <details class="entry" id="api-spr" data-name="spr">
+    <summary><code><b>spr</b>(id, x, y, w = 1, h = 1, fx = false, fy = false)</code><span>从精灵表绘制连续图块。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-spr" aria-label="spr 的固定链接"># spr</a></div>
+      <dl><dt><code>id</code></dt><dd>非负整数。精灵编号，从 0 开始，每行 16 个 8 × 8 图块。</dd>
+<dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>w = 1</code></dt><dd>正整数。源区域宽度，单位为图块。</dd>
+<dt><code>h = 1</code></dt><dd>正整数。源区域高度，单位为图块。</dd>
+<dt><code>fx = false</code></dt><dd>布尔值。是否水平翻转。</dd>
+<dt><code>fy = false</code></dt><dd>布尔值。是否垂直翻转。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+}
+function draw() {
+  cls(1)
+  spr(1, 60, 60)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sspr" data-name="sspr">
+    <summary><code><b>sspr</b>(sx, sy, sw, sh, x, y, w = sw, h = sh, fx = false, fy = false)</code><span>按像素截取精灵表区域，并缩放到目标矩形。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sspr" aria-label="sspr 的固定链接"># sspr</a></div>
+      <dl><dt><code>sx</code></dt><dd>整数。精灵表像素横坐标，范围 0～127。</dd>
+<dt><code>sy</code></dt><dd>非负整数。精灵表像素纵坐标，每 128 行为一页。</dd>
+<dt><code>sw</code></dt><dd>正整数。源宽度（像素）。</dd>
+<dt><code>sh</code></dt><dd>正整数。源高度（像素）。</dd>
+<dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>w = sw</code></dt><dd>整数。目标宽度（像素）。负值向左展开并反转水平翻转状态。</dd>
+<dt><code>h = sh</code></dt><dd>整数。目标高度（像素）。负值向上展开并反转垂直翻转状态。</dd>
+<dt><code>fx = false</code></dt><dd>布尔值。是否水平翻转。</dd>
+<dt><code>fy = false</code></dt><dd>布尔值。是否垂直翻转。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+}
+function draw() {
+  cls(1)
+  sspr(8, 0, 8, 8, 48, 48, 32, 32)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sget" data-name="sget">
+    <summary><code><b>sget</b>(x, y)</code><span>读取精灵表中的单个像素。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sget" aria-label="sget 的固定链接"># sget</a></div>
+      <dl><dt><code>x</code></dt><dd>整数。精灵表像素横坐标，范围 0～127。</dd>
+<dt><code>y</code></dt><dd>非负整数。精灵表像素纵坐标，每 128 行为一页。</dd></dl>
+      <h4>返回值</h4><p>数值。原始色号，不存在或越界时为 0。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sset(8, 0, 10)
+  log(sget(8, 0)) // 10
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sset" data-name="sset">
+    <summary><code><b>sset</b>(x, y, c)</code><span>写入精灵表像素，写到更高的页会扩展精灵容量。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sset" aria-label="sset 的固定链接"># sset</a></div>
+      <dl><dt><code>x</code></dt><dd>整数。精灵表像素横坐标，范围 0～127。</dd>
+<dt><code>y</code></dt><dd>非负整数。精灵表像素纵坐标，每 128 行为一页。</dd>
+<dt><code>c</code></dt><dd>整数。色号，保留低 4 位。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  for (let i = 0; i &lt; 8; i++) sset(i, i, 12)
+}
+function draw() {
+  cls(1)
+  sspr(0, 0, 8, 8, 32, 32, 64, 64)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-spritecount" data-name="spritecount">
+    <summary><code><b>spritecount</b>()</code><span>查询可用精灵槽位的总数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-spritecount" aria-label="spritecount 的固定链接"># spritecount</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。按每页 256 个槽位计算，包含尚未绘制的槽位。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('SPRITES', spritecount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-fget" data-name="fget">
+    <summary><code><b>fget</b>(id, bit?)</code><span>读取图块的标记位，常用于碰撞判定。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-fget" aria-label="fget 的固定链接"># fget</a></div>
+      <dl><dt><code>id</code></dt><dd>非负整数。精灵编号，从 0 开始，每行 16 个 8 × 8 图块。</dd>
+<dt><code>bit?</code></dt><dd>整数。标记位编号 0～7。省略时读取整个字节。</dd></dl>
+      <h4>返回值</h4><p>传入 bit 返回布尔值，否则返回 0～255 的整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  fset(3, 2, true)
+  log(fget(3, 2)) // true
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-fset" data-name="fset">
+    <summary><code><b>fset</b>(id, bit, v)</code><span>修改精灵的一位标记，也可以写入全部标记。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-fset" aria-label="fset 的固定链接"># fset</a></div>
+      <dl><dt><code>id</code></dt><dd>非负整数。精灵编号，从 0 开始，每行 16 个 8 × 8 图块。</dd>
+<dt><code>bit</code></dt><dd>整数。标记位编号 0～7。</dd>
+<dt><code>v</code></dt><dd>布尔值。true 置位，false 清除。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <h4>补充说明</h4><dl><dt><code>fset(id, flags)</code></dt><dd>只传两个参数时将第二个参数作为整个标记字节，保留低 8 位。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  fset(1, 0)
+  fset(1, 2, true)
+  log(fget(1)) // 4
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="maps">
+      <h3>地图与图块 <small>8</small></h3>
+      <p>地图坐标以格为单位，屏幕坐标以像素为单位。每格对应 8 × 8 像素。地图编号和图块编号是不同的索引。</p>
+      <details class="entry" id="api-mapbank" data-name="mapbank">
+    <summary><code><b>mapbank</b>(i?)</code><span>查询或切换当前地图。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mapbank" aria-label="mapbank 的固定链接"># mapbank</a></div>
+      <dl><dt><code>i?</code></dt><dd>非负整数。地图编号，省略时使用当前地图。</dd></dl>
+      <h4>返回值</h4><p>成功时返回地图编号，编号无效时返回 false。编号 0 也是有效结果。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const first = mapbank()
+  mapnew(20, 12)
+  mapbank(first)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mapnew" data-name="mapnew">
+    <summary><code><b>mapnew</b>(width = 128, height = 64)</code><span>创建一张空地图并切换到它。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mapnew" aria-label="mapnew 的固定链接"># mapnew</a></div>
+      <dl><dt><code>width = 128</code></dt><dd>正整数。地图宽度（格）。</dd>
+<dt><code>height = 64</code></dt><dd>正整数。地图高度（格）。</dd></dl>
+      <h4>返回值</h4><p>新地图的编号。尺寸无效时返回 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const level = mapnew(32, 24)
+  log(level, mapsize())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mapsize" data-name="mapsize">
+    <summary><code><b>mapsize</b>(i?)</code><span>查询指定地图的尺寸。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mapsize" aria-label="mapsize 的固定链接"># mapsize</a></div>
+      <dl><dt><code>i?</code></dt><dd>非负整数。地图编号，省略时使用当前地图。</dd></dl>
+      <h4>返回值</h4><p>数组 [宽度, 高度]，单位为格。不存在时返回 null。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  mapnew(24, 16)
+  let [w, h] = mapsize()
+  log(w, h) // 24 16
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mapcount" data-name="mapcount">
+    <summary><code><b>mapcount</b>()</code><span>查询当前卡带的地图总数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mapcount" aria-label="mapcount 的固定链接"># mapcount</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。包括运行时创建的地图。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  for (let i = 0; i &lt; mapcount(); i++) {
+    log(i, mapsize(i))
+  }
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mget" data-name="mget">
+    <summary><code><b>mget</b>(x, y, i?)</code><span>读取地图某一格中的图块编号。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mget" aria-label="mget 的固定链接"># mget</a></div>
+      <dl><dt><code>x</code></dt><dd>非负整数。地图列号，从 0 开始，单位为格。</dd>
+<dt><code>y</code></dt><dd>非负整数。地图行号，从 0 开始，单位为格。</dd>
+<dt><code>i?</code></dt><dd>非负整数。地图编号，省略时使用当前地图。</dd></dl>
+      <h4>返回值</h4><p>数值。空格或无效位置返回 0。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  mset(2, 3, 17)
+  log(mget(2, 3)) // 17
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mset" data-name="mset">
+    <summary><code><b>mset</b>(x, y, n, i?)</code><span>写入地图格子，超出原尺寸时按需扩展地图。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mset" aria-label="mset 的固定链接"># mset</a></div>
+      <dl><dt><code>x</code></dt><dd>非负整数。地图列号，从 0 开始，单位为格。</dd>
+<dt><code>y</code></dt><dd>非负整数。地图行号，从 0 开始，单位为格。</dd>
+<dt><code>n</code></dt><dd>非负整数。图块编号，0 通常表示空格。</dd>
+<dt><code>i?</code></dt><dd>非负整数。地图编号，省略时使用当前地图。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const level = mapnew(16, 16)
+  mset(30, 4, 2, level)
+  log(mapsize(level)) // 31,16
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-map" data-name="map">
+    <summary><code><b>map</b>(mx = 0, my = 0, x = 0, y = 0, w?, h?, layer = 0, world?)</code><span>把地图区域绘制到屏幕，默认跳过 0 号图块。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-map" aria-label="map 的固定链接"># map</a></div>
+      <dl><dt><code>mx = 0</code></dt><dd>非负整数。地图列号，从 0 开始，单位为格。</dd>
+<dt><code>my = 0</code></dt><dd>非负整数。地图行号，从 0 开始，单位为格。</dd>
+<dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
+<dt><code>y = 0</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
+<dt><code>w?</code></dt><dd>整数。绘制列数，默认从 mx 到地图右边界。</dd>
+<dt><code>h?</code></dt><dd>整数。绘制行数，默认从 my 到地图下边界。</dd>
+<dt><code>layer = 0</code></dt><dd>整数。标记位掩码。0 表示不过滤，否则图块至少要有一个对应标记。</dd>
+<dt><code>world?</code></dt><dd>非负整数。地图编号，省略时使用当前地图。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+  for (let i = 0; i &lt; 16; i++) mset(i, 12, 1)
+}
+function draw() {
+  cls(1)
+  map(0, 0, 0, 0, 16, 16)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-tline" data-name="tline">
+    <summary><code><b>tline</b>(x, y, r, b, mx, my, dx = 0.125, dy = 0, layer = 0)</code><span>沿一条屏幕线段从当前地图采样纹理。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-tline" aria-label="tline 的固定链接"># tline</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
+<dt><code>y</code></dt><dd>数值。第一个端点的纵坐标（像素）。</dd>
+<dt><code>r</code></dt><dd>数值。另一个端点的横坐标（像素），包含该端点。</dd>
+<dt><code>b</code></dt><dd>数值。另一个端点的纵坐标（像素），包含该端点。</dd>
+<dt><code>mx</code></dt><dd>数值。起始采样列，单位为格，允许小数。</dd>
+<dt><code>my</code></dt><dd>数值。起始采样行，单位为格，允许小数。</dd>
+<dt><code>dx = 0.125</code></dt><dd>数值。每前进一像素时采样列的增量，单位为格。</dd>
+<dt><code>dy = 0</code></dt><dd>数值。每前进一像素时采样行的增量，单位为格。</dd>
+<dt><code>layer = 0</code></dt><dd>整数。标记位掩码。0 表示不过滤，否则图块至少要有一个对应标记。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+  mapnew(1, 1)
+  mset(0, 0, 1)
+}
+function draw() {
+  cls(1)
+  tline(8, 90, 119, 38, 0, 0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="input">
+      <h3>输入与状态 <small>6</small></h3>
+      <p>玩家 0 默认用方向键或 WASD，动作键为 Z 和 X，空格也可触发 Z。以下输入示例可直接放入空白项目运行。</p>
+      <details class="entry" id="api-btn" data-name="btn">
+    <summary><code><b>btn</b>(key?, p = 0)</code><span>检测按键当前是否按住。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-btn" aria-label="btn 的固定链接"># btn</a></div>
+      <dl><dt><code>key?</code></dt><dd>字符串或整数。left、right、up、down、z、x 依次对应 0～5。省略时读取所有玩家。</dd>
+<dt><code>p = 0</code></dt><dd>整数。玩家编号 0～3，只有指定 key 时才使用。</dd></dl>
+      <h4>返回值</h4><p>指定按键时返回布尔值，不传按键时返回 24 位掩码，每位玩家占 6 位，玩家 0 在最低位。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  if (btn('z')) print('HELD', 50, 60)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-btnp" data-name="btnp">
+    <summary><code><b>btnp</b>(key?, p = 0)</code><span>检测本次按下或自动重复事件。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-btnp" aria-label="btnp 的固定链接"># btnp</a></div>
+      <dl><dt><code>key?</code></dt><dd>字符串或整数。left、right、up、down、z、x 依次对应 0～5。省略时读取所有玩家。</dd>
+<dt><code>p = 0</code></dt><dd>整数。玩家编号 0～3，只有指定 key 时才使用。</dd></dl>
+      <h4>返回值</h4><p>指定按键时返回布尔值，不传按键时返回 24 位掩码，每位玩家占 6 位，玩家 0 在最低位。</p>
+      <h4>补充说明</h4><dl><dt><code>长按</code></dt><dd>默认长按 30 个 60 Hz 时钟周期后开始重复，之后每 8 个周期一次。用 poke(0x5f5c, 255) 可关闭自动重复。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let count = 0
+function update(dt) {
+  if (btnp('x')) count++
+}
+function draw() {
+  cls()
+  print(count, 60, 60)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-menuitem" data-name="menuitem">
+    <summary><code><b>menuitem</b>(i, title?, fn?)</code><span>在暂停菜单中添加、替换或删除一项。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-menuitem" aria-label="menuitem 的固定链接"># menuitem</a></div>
+      <dl><dt><code>i</code></dt><dd>正整数。菜单项编号，按编号升序显示。</dd>
+<dt><code>title?</code></dt><dd>字符串。标题最多保留 26 个 UTF-16 代码单元。省略或传 null 则删除这一项。</dd>
+<dt><code>fn?</code></dt><dd>函数。添加时必填，接收玩家 0 的按键掩码，返回 true 时保持菜单打开。</dd></dl>
+      <h4>返回值</h4><p>布尔值。编号合法且注册或删除成功时为 true。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  menuitem(1, 'Restart', () =&gt; run())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-stat" data-name="stat">
+    <summary><code><b>stat</b>(i)</code><span>按编号查询运行状态。读取字符会消耗键盘队列中的第一个字符。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-stat" aria-label="stat 的固定链接"># stat</a></div>
+      <dl><dt><code>i</code></dt><dd>整数。状态编号，见下表。</dd></dl>
+      <h4>返回值</h4><p>根据编号返回数值、布尔值、字符串或 null。未知编号返回 0。</p>
+      <h4>补充说明</h4><dl><dt><code>0 / 1</code></dt><dd>虚拟内存大小（KiB，含扩展页）/ 上一次时钟周期耗时相对于 60 Hz 预算的比例。</dd>
+<dt><code>4 / 6</code></dt><dd>最近一次主动粘贴的文本 / 启动参数字符串。</dd>
+<dt><code>7 / 8</code></dt><dd>实际帧率 / 目标帧率。</dd>
+<dt><code>16～19 / 20～23</code></dt><dd>声道 0～3 的音效编号 / 步号，空闲为 -1。46～49 和 50～53 分别是别名。</dd>
+<dt><code>24 / 25 / 26</code></dt><dd>当前音乐段编号（无则 -1）/ 已播放段数 / 当前段已经过的 60 Hz 周期数。54～56 为别名。</dd>
+<dt><code>30 / 31</code></dt><dd>键盘队列是否非空 / 取出一个字符，队列空时返回空字符串。</dd>
+<dt><code>32 / 33 / 34 / 36</code></dt><dd>鼠标横坐标 / 纵坐标 / 按钮掩码 / 本次更新累计的滚轮量。</dd>
+<dt><code>57</code></dt><dd>音乐轨道是否处于播放状态。</dd>
+<dt><code>80～85 / 90～95</code></dt><dd>UTC / 本地时间，依次为年、月、日、时、分、秒。月份从 1 开始。</dd>
+<dt><code>100 / 110</code></dt><dd>固定返回 null / 是否开启逐帧模式。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  print('FPS ' + stat(7), 4, 4)
+  circfill(stat(32), stat(33), 3, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-time" data-name="time">
+    <summary><code><b>time</b>()</code><span>读取从本次启动开始的游戏时间，暂停时不前进。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-time" aria-label="time 的固定链接"># time</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。单位为秒，按 60 Hz 时钟累计。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  print('SEC ' + flr(time()), 4, 4)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-t" data-name="t">
+    <summary><code><b>t</b>()</code><span>time() 的简写，可用于周期动画。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-t" aria-label="t 的固定链接"># t</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。从启动开始累计的游戏秒数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function draw() {
+  cls()
+  circfill(64 + cos(t()) * 30, 64, 5, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="audio">
+      <h3>音效与音乐 <small>12</small></h3>
+      <p>一个音效由若干步组成，音乐段落为每个声道指定一个音效。运行时创建的音效和段落只影响本次运行。</p>
+      <details class="entry" id="api-sfx" data-name="sfx">
+    <summary><code><b>sfx</b>(id, channel = -1, offset = 0, count?, tempo = 0)</code><span>播放整段音效、截取部分步数，或控制正在播放的音效。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sfx" aria-label="sfx 的固定链接"># sfx</a></div>
+      <dl><dt><code>id</code></dt><dd>整数。非负数指定音效编号，-1 停止播放，-2 释放循环并继续播放剩余部分。</dd>
+<dt><code>channel = -1</code></dt><dd>整数。非负数指定声道，-1 自动分配，停止或释放时 -1 表示所有声道。-2 会停止所有正在播放此 id 的声道。</dd>
+<dt><code>offset = 0</code></dt><dd>非负整数。起始步号，从 0 开始。</dd>
+<dt><code>count?</code></dt><dd>非负整数。播放步数，默认直到末尾。截取片段会移除循环。</dd>
+<dt><code>tempo = 0</code></dt><dd>数值。0 使用原速度，正数为每步的 60 Hz 周期数。非零时声道按音乐声道管理。</dd></dl>
+      <h4>返回值</h4><p>成功播放时返回名义时长（60 Hz 周期数，不含重复循环）。停止、释放或没有可播放内容时返回 undefined。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+}
+function update(dt) {
+  if (btnp('z')) sfx(0, 0)
+  if (btnp('x')) sfx(-1, 0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfxdata" data-name="sfxdata">
+    <summary><code><b>sfxdata</b>(id)</code><span>读取音效定义的副本。修改后需要用 sfxset 写回。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sfxdata" aria-label="sfxdata 的固定链接"># sfxdata</a></div>
+      <dl><dt><code>id</code></dt><dd>非负整数。音效编号，从 0 开始。</dd></dl>
+      <h4>返回值</h4><p>对象，字段见 sfxset。编号不存在时返回 null。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  const fx = sfxdata(0)
+  fx.speed = 3
+  sfxset(1, fx)
+  sfx(1)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfxset" data-name="sfxset">
+    <summary><code><b>sfxset</b>(id, data)</code><span>创建或替换运行时音效。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sfxset" aria-label="sfxset 的固定链接"># sfxset</a></div>
+      <dl><dt><code>id</code></dt><dd>非负整数。音效编号，从 0 开始。</dd>
+<dt><code>data</code></dt><dd>对象。必须提供非空 notes 数组。其余字段可省略，具体范围见下表。</dd></dl>
+      <h4>返回值</h4><p>布尔值。写入成功为 true，编号、数组长度或字段值无效时为 false。</p>
+      <h4>补充说明</h4><dl><dt><code>notes</code></dt><dd>每步的音高编号，整数 0～95，-1 表示休止。下面三个可选数组都要与 notes 等长。</dd>
+<dt><code>volume</code></dt><dd>每步音量 0～7，默认 5。</dd>
+<dt><code>effect</code></dt><dd>每步效果编号 0～7，默认 0。</dd>
+<dt><code>instrument</code></dt><dd>每步乐器编号 -1～15，默认 -1 使用 wave，8～15 指向自定义波表。</dd>
+<dt><code>wave</code></dt><dd>默认 square。可选 triangle、tilted、sawtooth、square、pulse、organ、noise、phaser、sine。</dd>
+<dt><code>speed</code></dt><dd>每步持续的 60 Hz 周期数，整数 1～255，默认 5。</dd>
+<dt><code>loop_start / loop_end</code></dt><dd>循环起点和不含终点的结束位置，整数 0～步数，均默认 0。终点大于起点时循环。终点为 0 且起点大于 0 时，起点用作播放截止位置。</dd>
+<dt><code>filters</code></dt><dd>滤波效果位掩码，整数 0～255，默认 0。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  let ok = sfxset(0, {
+    notes: [60, -1],
+    volume: [3, 0],
+    wave: 'triangle', speed: 4
+  })
+  if (ok) sfx(0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-soundId" data-name="soundId">
+    <summary><code><b>soundId</b>(ch)</code><span>查询声道正在使用的音效编号。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-soundId" aria-label="soundId 的固定链接"># soundId</a></div>
+      <dl><dt><code>ch</code></dt><dd>非负整数。声道编号，从 0 开始。</dd></dl>
+      <h4>返回值</h4><p>数值。没有活动音效时为 -1。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  sfx(0, 2)
+  log(soundId(2)) // 0
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-soundStep" data-name="soundStep">
+    <summary><code><b>soundStep</b>(ch)</code><span>查询当前播放到的音效步号。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-soundStep" aria-label="soundStep 的固定链接"># soundStep</a></div>
+      <dl><dt><code>ch</code></dt><dd>非负整数。声道编号，从 0 开始。</dd></dl>
+      <h4>返回值</h4><p>数值。步号从 0 开始，包含播放起始偏移。空闲时为 -1。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  sfx(0, 1)
+  log(soundStep(1)) // 0
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfxcount" data-name="sfxcount">
+    <summary><code><b>sfxcount</b>()</code><span>查询音效槽位数量。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sfxcount" aria-label="sfxcount 的固定链接"># sfxcount</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。包含空槽位，运行时写入更高编号会增加此值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('SFX', sfxcount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-wavecount" data-name="wavecount">
+    <summary><code><b>wavecount</b>()</code><span>查询卡带的自定义波表数量。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-wavecount" aria-label="wavecount 的固定链接"># wavecount</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。不计内置波形。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('WAVES', wavecount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-music" data-name="music">
+    <summary><code><b>music</b>(start = 0, repeat = true, mask?)</code><span>从指定段落开始播放音乐，或停止音乐。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-music" aria-label="music 的固定链接"># music</a></div>
+      <dl><dt><code>start = 0</code></dt><dd>整数。起始段号，-1 表示停止。</dd>
+<dt><code>repeat = true</code></dt><dd>布尔值或数值。布尔值控制遇到缺失段落时是否从起点重播。传数值表示淡入或淡出的毫秒数，此时不自动重播。</dd>
+<dt><code>mask?</code></dt><dd>非负整数或数组。位掩码的第 i 位选择声道 i，也可传入声道编号数组。省略时使用全部声道。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <h4>补充说明</h4><dl><dt><code>music(-1, 500)</code></dt><dd>用 500 毫秒淡出当前音乐。音乐段落自身的循环标记与 repeat 分开处理。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  patternset(0, [0], 4)
+  music(0, false, [0])
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pattern" data-name="pattern">
+    <summary><code><b>pattern</b>(row)</code><span>读取音乐段落的副本。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-pattern" aria-label="pattern 的固定链接"># pattern</a></div>
+      <dl><dt><code>row</code></dt><dd>非负整数。音乐段落编号，从 0 开始。</dd></dl>
+      <h4>返回值</h4><p>对象 { cells, flags }，分别为声道音效数组和标记。未定义的段落或卡带中的空段返回 null。patternset 写入的段落会按原样返回。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  patternset(0, [0, -1], 4)
+  let p = pattern(0)
+  log(p.cells[0], p.flags) // 0 4
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-patternset" data-name="patternset">
+    <summary><code><b>patternset</b>(row, cells, flags = 0)</code><span>创建或替换一个音乐段落。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-patternset" aria-label="patternset 的固定链接"># patternset</a></div>
+      <dl><dt><code>row</code></dt><dd>非负整数。音乐段落编号，从 0 开始。</dd>
+<dt><code>cells</code></dt><dd>非空整数数组。每项对应一个声道的音效编号，-1 表示留空。数组长度可扩展声道数。</dd>
+<dt><code>flags = 0</code></dt><dd>整数位掩码。1 标记循环起点，2 跳回循环起点，4 在本段结束后停止，可用按位或组合。</dd></dl>
+      <h4>返回值</h4><p>布尔值。写入成功为 true，段号或声道数据无效时为 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  const ok = patternset(0, [0, -1], 4)
+  if (ok) music(0, false)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-patterncount" data-name="patterncount">
+    <summary><code><b>patterncount</b>()</code><span>查询音乐段落槽位数量。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-patterncount" aria-label="patterncount 的固定链接"># patterncount</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。包含空段落和运行时扩展的段落。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('ROWS', patterncount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-channels" data-name="channels">
+    <summary><code><b>channels</b>()</code><span>查询音乐编排使用的声道数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-channels" aria-label="channels 的固定链接"># channels</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>数值。包含 patternset 扩展的声道，不代表当前正在发声的数量。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('CHANNELS', channels())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="memory">
+      <h3>内存与资源 <small>10</small></h3>
+      <p>地址按字节计算，多字节数采用小端序。0x0000～0xffff 为兼容窗口，0x10000 起为按需分配的扩展页。示例使用扩展区，避免改写画面和原有素材。</p>
+      <details class="entry" id="api-peek" data-name="peek">
+    <summary><code><b>peek</b>(a, n?)</code><span>读取一个字节或一段连续字节。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-peek" aria-label="peek 的固定链接"># peek</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。起始字节地址，十六进制可写成 0x10000。</dd>
+<dt><code>n?</code></dt><dd>非负整数。读取字节数，省略时只返回单个值。</dd></dl>
+      <h4>返回值</h4><p>不传 n 时为 0～255 的整数，传 n 时为数值数组。未写入的扩展内存读作 0。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 7, 9)
+  log(peek(0x10000)) // 7
+  log(peek(0x10000, 2)) // 7,9
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-poke" data-name="poke">
+    <summary><code><b>poke</b>(a, ...values)</code><span>从起始地址依次写入字节。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-poke" aria-label="poke 的固定链接"># poke</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。起始字节地址，十六进制可写成 0x10000。</dd>
+<dt><code>...values</code></dt><dd>可变数量的数值。每项写入一个字节，保留低 8 位。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 12, 34)
+  log(peek(0x10001)) // 34
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-peek2" data-name="peek2">
+    <summary><code><b>peek2</b>(a)</code><span>读取连续两个字节组成的无符号整数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-peek2" aria-label="peek2 的固定链接"># peek2</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。起始字节地址，十六进制可写成 0x10000。</dd></dl>
+      <h4>返回值</h4><p>整数，范围 0～65535。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 0x34, 0x12)
+  log(peek2(0x10000)) // 4660
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-poke2" data-name="poke2">
+    <summary><code><b>poke2</b>(a, ...values)</code><span>依次写入 16 位整数，低字节在前。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-poke2" aria-label="poke2 的固定链接"># poke2</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。起始字节地址，十六进制可写成 0x10000。</dd>
+<dt><code>...values</code></dt><dd>可变数量的整数。每项占两个字节，保留低 16 位。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke2(0x10000, 500, 1024)
+  log(peek2(0x10002)) // 1024
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-peek4" data-name="peek4">
+    <summary><code><b>peek4</b>(a)</code><span>将连续四个字节解码为定点数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-peek4" aria-label="peek4 的固定链接"># peek4</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。起始字节地址，十六进制可写成 0x10000。</dd></dl>
+      <h4>返回值</h4><p>有符号 16.16 定点数，整数部分范围为 -32768～32767。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke4(0x10000, -1.25)
+  log(peek4(0x10000)) // -1.25
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-poke4" data-name="poke4">
+    <summary><code><b>poke4</b>(a, ...values)</code><span>把数值写成四字节定点数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-poke4" aria-label="poke4 的固定链接"># poke4</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。起始字节地址，十六进制可写成 0x10000。</dd>
+<dt><code>...values</code></dt><dd>可变数量的数值。每项乘以 65536 并取整，写入低 32 位。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke4(0x10000, 3.5, -2.25)
+  log(peek4(0x10004)) // -2.25
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-memcpy" data-name="memcpy">
+    <summary><code><b>memcpy</b>(dst, src, count)</code><span>复制内存，源与目标区域允许重叠。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-memcpy" aria-label="memcpy 的固定链接"># memcpy</a></div>
+      <dl><dt><code>dst</code></dt><dd>整数。写入内存的起始字节地址。</dd>
+<dt><code>src</code></dt><dd>整数。读取内存的起始字节地址。</dd>
+<dt><code>count</code></dt><dd>非负整数。要处理的字节数。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 1, 2, 3)
+  memcpy(0x10001, 0x10000, 3)
+  log(peek(0x10000, 4)) // 1,1,2,3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-memset" data-name="memset">
+    <summary><code><b>memset</b>(dst, value, count)</code><span>用同一个字节填充一段内存。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-memset" aria-label="memset 的固定链接"># memset</a></div>
+      <dl><dt><code>dst</code></dt><dd>整数。写入内存的起始字节地址。</dd>
+<dt><code>value</code></dt><dd>整数。填充值，保留低 8 位。</dd>
+<dt><code>count</code></dt><dd>非负整数。要处理的字节数。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  memset(0x10000, 8, 3)
+  log(peek(0x10000, 3)) // 8,8,8
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-reload" data-name="reload">
+    <summary><code><b>reload</b>(dst = 0, src = 0, n = 0x4300)</code><span>从卡带资源及本地覆盖层重新载入内存。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-reload" aria-label="reload 的固定链接"># reload</a></div>
+      <dl><dt><code>dst = 0</code></dt><dd>整数。写入内存的起始字节地址。</dd>
+<dt><code>src = 0</code></dt><dd>整数。卡带资源中的起始字节地址。跳过 0x4300～0xffff。</dd>
+<dt><code>n = 0x4300</code></dt><dd>非负整数。要处理的字节数。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const original = peek(0)
+  poke(0, 255)
+  reload(0, 0, 1)
+  log(peek(0) === original) // true
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cstore" data-name="cstore">
+    <summary><code><b>cstore</b>(dst = 0, src = 0, n = 0x4300)</code><span>把内存写入本地持久资源覆盖层，保留原始卡带文件。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-cstore" aria-label="cstore 的固定链接"># cstore</a></div>
+      <dl><dt><code>dst = 0</code></dt><dd>整数。覆盖层目标地址。可写 0～0x42ff 及 0x10000 起的扩展区。</dd>
+<dt><code>src = 0</code></dt><dd>整数。读取内存的起始字节地址。</dd>
+<dt><code>n = 0x4300</code></dt><dd>非负整数。要处理的字节数。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <h4>补充说明</h4><dl><dt><code>持久化</code></dt><dd>示例会保存一个字节。只在测试卡带运行。下次启动同一卡带，已保存的覆盖数据会重新载入。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const a = 0x10000
+  poke(a, 42)
+  cstore(a, a, 1)
+  poke(a, 0)
+  reload(a, a, 1)
+  log(peek(a)) // 42
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="save">
+      <h3>本地存档 <small>3</small></h3>
+      <p>在 init 中选定一次存档标识，随后读写数值槽位。修改在帧末提交。离线网页需要浏览器允许本地存储。</p>
+      <details class="entry" id="api-cartdata" data-name="cartdata">
+    <summary><code><b>cartdata</b>(id)</code><span>选择并加载本次运行使用的存档。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-cartdata" aria-label="cartdata 的固定链接"># cartdata</a></div>
+      <dl><dt><code>id</code></dt><dd>字符串。长度 1～64，只允许英文字母、数字、下划线和短横线。建议每个项目使用独立标识。</dd></dl>
+      <h4>返回值</h4><p>布尔值。首次选择有效标识时为 true，已选择或格式无效时为 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  if (cartdata('sample_score')) log(dget(0))
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-dget" data-name="dget">
+    <summary><code><b>dget</b>(i)</code><span>读取存档数值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-dget" aria-label="dget 的固定链接"># dget</a></div>
+      <dl><dt><code>i</code></dt><dd>非负整数。存档槽位编号，从 0 开始。</dd></dl>
+      <h4>返回值</h4><p>数值。未选择存档、编号无效或槽位未写入时返回 0。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  cartdata('sample_score')
+  let best = dget(0)
+  log('BEST', best)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-dset" data-name="dset">
+    <summary><code><b>dset</b>(i, v)</code><span>保存数值，下次用同一标识读取。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-dset" aria-label="dset 的固定链接"># dset</a></div>
+      <dl><dt><code>i</code></dt><dd>非负整数。存档槽位编号，从 0 开始。</dd>
+<dt><code>v</code></dt><dd>有限数值。0～63 号槽按 16.16 定点数写入，64 号起使用 JavaScript 数值。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  cartdata('sample_visits')
+  dset(64, dget(64) + 1)
+  log('VISITS', dget(64))
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="system">
+      <h3>系统与调试 <small>8</small></h3>
+      <p>控制游戏运行、配置窗口并写入日志。桌面编辑器和网页播放器处理系统命令的能力不同。</p>
+      <details class="entry" id="api-extcmd" data-name="extcmd">
+    <summary><code><b>extcmd</b>(name, value = "")</code><span>向宿主发送命令，或在运行时打开暂停菜单。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-extcmd" aria-label="extcmd 的固定链接"># extcmd</a></div>
+      <dl><dt><code>name</code></dt><dd>字符串。命令名区分大小写，见下表。</dd>
+<dt><code>value = ""</code></dt><dd>可选参数。转成字符串后传给宿主，通常用于窗口标题或文件名。</dd></dl>
+      <h4>返回值</h4><p>布尔值。运行时识别到命令时为 true，未知命令为 false。返回 true 不保证宿主支持或已执行。</p>
+      <h4>补充说明</h4><dl><dt><code>pause</code></dt><dd>打开暂停菜单。</dd>
+<dt><code>set_title</code></dt><dd>用 value 设置游戏标题。空字符串恢复默认标题。</dd>
+<dt><code>reset / go_back / shutdown</code></dt><dd>重启、退出或停止。独立播放器可退出应用，网页导出会停止当前游戏。</dd>
+<dt><code>label / set_filename</code></dt><dd>桌面版选择当前帧作为图片卡带封面，或设置后续捕获的文件名。</dd>
+<dt><code>screen / rec / rec_frames</code></dt><dd>桌面版截图、开始抽帧 GIF 录制或逐帧 GIF 录制。</dd>
+<dt><code>video / audio_rec / audio_end</code></dt><dd>桌面版结束 GIF 录制、开始录制游戏声音或结束录音。</dd>
+<dt><code>folder</code></dt><dd>桌面版定位应用数据目录。</dd>
+<dt><code>捕获权限</code></dt><dd>脚本调用 screen、rec、rec_frames、audio_rec 或 folder 前，需要在桌面控制台对可信卡带执行 captures on。用 captures off 关闭。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  extcmd('set_title', 'Demo')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-run" data-name="run">
+    <summary><code><b>run</b>()</code><span>请求重新启动当前卡带，等同于 extcmd("reset")。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-run" aria-label="run 的固定链接"># run</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>布尔值 true，表示已发出重启请求。</p>
+      <h4>补充说明</h4><dl><dt><code>调用时机</code></dt><dd>避免在初始化时无条件调用，否则会反复重启。</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function update(dt) {
+  if (btnp('x')) run()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-stop" data-name="stop">
+    <summary><code><b>stop</b>()</code><span>请求结束游戏并返回编辑器，等同于 extcmd("go_back")。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-stop" aria-label="stop 的固定链接"># stop</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>布尔值 true，表示已发出停止请求。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function update(dt) {
+  if (btnp('x')) stop()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-log" data-name="log">
+    <summary><code><b>log</b>(...values)</code><span>输出调试信息。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-log" aria-label="log 的固定链接"># log</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的任意值。依次转为字符串，以空格连接。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('SCORE', 120)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.log" data-name="console.log">
+    <summary><code><b>console.log</b>(...values)</code><span>以控制台接口输出日志。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-console.log" aria-label="console.log 的固定链接"># console.log</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的任意值。依次转为字符串，以空格连接。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  console.log('PLAYER', 64, 32)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.info" data-name="console.info">
+    <summary><code><b>console.info</b>(...values)</code><span>输出提示信息，与 log 使用相同通道。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-console.info" aria-label="console.info 的固定链接"># console.info</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的任意值。依次转为字符串，以空格连接。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  console.info('READY', mapcount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.warn" data-name="console.warn">
+    <summary><code><b>console.warn</b>(...values)</code><span>记录警告，不会暂停游戏。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-console.warn" aria-label="console.warn 的固定链接"># console.warn</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的任意值。依次转为字符串，以空格连接。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  if (mget(0, 0) === 0) console.warn('EMPTY TILE')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.error" data-name="console.error">
+    <summary><code><b>console.error</b>(...values)</code><span>记录错误信息，不会抛出异常。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-console.error" aria-label="console.error 的固定链接"># console.error</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的任意值。依次转为字符串，以空格连接。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  if (!mapsize(999)) console.error('NO MAP')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="math">
+      <h3>数学与随机数 <small>13</small></h3>
+      <p>三角函数用一整圈表示 1，四分之一圈表示 0.25。屏幕纵坐标向下递增，因此 sin(0.25) 为 -1。</p>
+      <details class="entry" id="api-flr" data-name="flr">
+    <summary><code><b>flr</b>(x)</code><span>向下取整。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-flr" aria-label="flr 的固定链接"># flr</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。要计算的输入。</dd></dl>
+      <h4>返回值</h4><p>不大于 x 的最大整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(flr(-1.2)) // -2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-ceil" data-name="ceil">
+    <summary><code><b>ceil</b>(x)</code><span>向上取整。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-ceil" aria-label="ceil 的固定链接"># ceil</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。要计算的输入。</dd></dl>
+      <h4>返回值</h4><p>不小于 x 的最小整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(ceil(1.2)) // 2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-abs" data-name="abs">
+    <summary><code><b>abs</b>(x)</code><span>求绝对值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-abs" aria-label="abs 的固定链接"># abs</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。要计算的输入。</dd></dl>
+      <h4>返回值</h4><p>非负数值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(abs(20 - 64)) // 44
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-min" data-name="min">
+    <summary><code><b>min</b>(...values)</code><span>求最小值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-min" aria-label="min 的固定链接"># min</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的数值，可用展开语法传入数组中的所有元素。</dd></dl>
+      <h4>返回值</h4><p>最小的数值。无参数时返回 Infinity。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(min(4, 2, 9)) // 2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-max" data-name="max">
+    <summary><code><b>max</b>(...values)</code><span>求最大值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-max" aria-label="max 的固定链接"># max</a></div>
+      <dl><dt><code>...values</code></dt><dd>任意数量的数值，可用展开语法传入数组中的所有元素。</dd></dl>
+      <h4>返回值</h4><p>最大的数值。无参数时返回 -Infinity。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(max(40, 68, 7)) // 68
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mid" data-name="mid">
+    <summary><code><b>mid</b>(a, b, c)</code><span>返回三个数中大小居中的值，常用来限制范围。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-mid" aria-label="mid 的固定链接"># mid</a></div>
+      <dl><dt><code>a</code></dt><dd>数值。第一个值，常作为下限。</dd>
+<dt><code>b</code></dt><dd>数值。第二个值，常作为待限制的值。</dd>
+<dt><code>c</code></dt><dd>数值。第三个值，常作为上限。</dd></dl>
+      <h4>返回值</h4><p>数值。三个参数的中位数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(mid(0, 150, 127)) // 127
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sgn" data-name="sgn">
+    <summary><code><b>sgn</b>(x)</code><span>判断数值的正负。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sgn" aria-label="sgn 的固定链接"># sgn</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。要计算的输入。</dd></dl>
+      <h4>返回值</h4><p>负数返回 -1，零和正数返回 1。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(sgn(-7), sgn(0)) // -1 1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sqrt" data-name="sqrt">
+    <summary><code><b>sqrt</b>(x)</code><span>求平方根。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sqrt" aria-label="sqrt 的固定链接"># sqrt</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。通常为非负数。</dd></dl>
+      <h4>返回值</h4><p>非负平方根，负数返回 NaN。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(sqrt(3 * 3 + 4 * 4)) // 5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rnd" data-name="rnd">
+    <summary><code><b>rnd</b>(n = 1)</code><span>生成伪随机数，或从数组中随机取一项。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rnd" aria-label="rnd 的固定链接"># rnd</a></div>
+      <dl><dt><code>n = 1</code></dt><dd>数值或数组。数值作为随机值的乘数，数组作为候选项。</dd></dl>
+      <h4>返回值</h4><p>数值输入返回 [0, 1) 中的随机数乘以 n。数组输入返回随机元素，空数组返回 undefined。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(flr(rnd(6)) + 1) // 1～6
+  log(rnd(['A', 'B', 'C']))
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-srand" data-name="srand">
+    <summary><code><b>srand</b>(n)</code><span>设置 rnd 的种子，便于复现测试。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-srand" aria-label="srand 的固定链接"># srand</a></div>
+      <dl><dt><code>n</code></dt><dd>数值。转换为无符号 32 位整数作为种子。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  srand(42)
+  const a = rnd()
+  srand(42)
+  log(a === rnd()) // true
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sin" data-name="sin">
+    <summary><code><b>sin</b>(x)</code><span>求屏幕坐标系中的正弦值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sin" aria-label="sin 的固定链接"># sin</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。角度的单位是圈，1 对应 360°。</dd></dl>
+      <h4>返回值</h4><p>数值。等于 -Math.sin(x * 2 * Math.PI)。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(sin(0.25)) // -1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cos" data-name="cos">
+    <summary><code><b>cos</b>(x)</code><span>求余弦值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-cos" aria-label="cos 的固定链接"># cos</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。角度的单位是圈，1 对应 360°。</dd></dl>
+      <h4>返回值</h4><p>数值。等于 Math.cos(x * 2 * Math.PI)。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(cos(0.5)) // -1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-atan2" data-name="atan2">
+    <summary><code><b>atan2</b>(x, y)</code><span>从向量求方向，先传横向分量。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-atan2" aria-label="atan2 的固定链接"># atan2</a></div>
+      <dl><dt><code>x</code></dt><dd>数值。横向位移，右为正。</dd>
+<dt><code>y</code></dt><dd>数值。纵向位移，下为正。</dd></dl>
+      <h4>返回值</h4><p>数值。以圈为单位，范围 [0, 1)。向右为 0，向上为 0.25。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(atan2(0, -1)) // 0.25
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="arrays">
+      <h3>数组与遍历 <small>5</small></h3>
+      <p>数组下标从 0 开始。add、del 和 deli 直接修改传入的数组。</p>
+      <details class="entry" id="api-add" data-name="add">
+    <summary><code><b>add</b>(a, v, i?)</code><span>在指定位置插入元素，默认追加到末尾。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-add" aria-label="add 的固定链接"># add</a></div>
+      <dl><dt><code>a</code></dt><dd>数组。要操作的目标数组。</dd>
+<dt><code>v</code></dt><dd>任意值。要插入的元素。</dd>
+<dt><code>i?</code></dt><dd>整数。插入下标，默认为数组长度。负数从末尾向前计算。</dd></dl>
+      <h4>返回值</h4><p>刚刚插入的元素。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const coins = [1, 3]
+  add(coins, 2, 1)
+  log(coins) // 1,2,3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-del" data-name="del">
+    <summary><code><b>del</b>(a, v)</code><span>删除第一个匹配指定值的元素。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-del" aria-label="del 的固定链接"># del</a></div>
+      <dl><dt><code>a</code></dt><dd>数组。要操作的目标数组。</dd>
+<dt><code>v</code></dt><dd>任意值。使用 indexOf 匹配，对象按引用比较。</dd></dl>
+      <h4>返回值</h4><p>被移除的元素，找不到时为 undefined。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const keys = ['red', 'blue']
+  log(del(keys, 'red')) // red
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-deli" data-name="deli">
+    <summary><code><b>deli</b>(a, i?)</code><span>按下标移除一个元素，默认删除末项。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-deli" aria-label="deli 的固定链接"># deli</a></div>
+      <dl><dt><code>a</code></dt><dd>数组。要操作的目标数组。</dd>
+<dt><code>i?</code></dt><dd>整数。默认是数组长度减一，负下标遵循 splice 规则。</dd></dl>
+      <h4>返回值</h4><p>被移除的元素，没有可移除元素时为 undefined。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const stack = [1, 2, 3]
+  log(deli(stack)) // 3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-all" data-name="all">
+    <summary><code><b>all</b>(a)</code><span>按顺序获取数组中的值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-all" aria-label="all 的固定链接"># all</a></div>
+      <dl><dt><code>a</code></dt><dd>数组。要操作的目标数组。</dd></dl>
+      <h4>返回值</h4><p>可迭代的值迭代器，可配合 for…of。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  let total = 0
+  for (const n of all([2, 3])) total += n
+  log(total) // 5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-foreach" data-name="foreach">
+    <summary><code><b>foreach</b>(a, fn)</code><span>按下标顺序为每个已有元素执行一次函数。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-foreach" aria-label="foreach 的固定链接"># foreach</a></div>
+      <dl><dt><code>a</code></dt><dd>数组。要操作的目标数组。</dd>
+<dt><code>fn</code></dt><dd>函数。依次接收元素、下标、原数组。返回值会被忽略。</dd></dl>
+      <h4>返回值</h4><p>无返回值（undefined）。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  foreach(['A', 'B'], (item, i) =&gt; {
+    log(i, item)
+  })
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="bits">
+      <h3>位运算 <small>9</small></h3>
+      <p>运算使用 JavaScript 的 32 位整数规则。位移和旋转只取位数的低 5 位，相当于按 32 取模。</p>
+      <details class="entry" id="api-band" data-name="band">
+    <summary><code><b>band</b>(a, b)</code><span>按位与。两个对应位都为 1 时结果位为 1。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-band" aria-label="band 的固定链接"># band</a></div>
+      <dl><dt><code>a</code></dt><dd>左操作数。整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>右操作数。整数。按 32 位二进制补码参与运算。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(band(6, 3)) // 2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-bor" data-name="bor">
+    <summary><code><b>bor</b>(a, b)</code><span>按位或。两个对应位中至少一个为 1 时结果位为 1。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-bor" aria-label="bor 的固定链接"># bor</a></div>
+      <dl><dt><code>a</code></dt><dd>左操作数。整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>右操作数。整数。按 32 位二进制补码参与运算。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(bor(6, 3)) // 7
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-bxor" data-name="bxor">
+    <summary><code><b>bxor</b>(a, b)</code><span>按位异或。两个对应位不同时结果位为 1。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-bxor" aria-label="bxor 的固定链接"># bxor</a></div>
+      <dl><dt><code>a</code></dt><dd>左操作数。整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>右操作数。整数。按 32 位二进制补码参与运算。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(bxor(6, 3)) // 5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-bnot" data-name="bnot">
+    <summary><code><b>bnot</b>(a)</code><span>按位取反，交换每一位的 0 和 1。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-bnot" aria-label="bnot 的固定链接"># bnot</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。按 32 位二进制补码参与运算。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(bnot(0)) // -1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-shl" data-name="shl">
+    <summary><code><b>shl</b>(a, b)</code><span>向左移位，低位补 0。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-shl" aria-label="shl 的固定链接"># shl</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>整数。移动的位数，通常为 0～31。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(shl(1, 4)) // 16
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-shr" data-name="shr">
+    <summary><code><b>shr</b>(a, b)</code><span>算术右移，高位保留符号。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-shr" aria-label="shr 的固定链接"># shr</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>整数。移动的位数，通常为 0～31。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(shr(-8, 2)) // -2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-lshr" data-name="lshr">
+    <summary><code><b>lshr</b>(a, b)</code><span>逻辑右移，高位补 0。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-lshr" aria-label="lshr 的固定链接"># lshr</a></div>
+      <dl><dt><code>a</code></dt><dd>整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>整数。移动的位数，通常为 0～31。</dd></dl>
+      <h4>返回值</h4><p>无符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(lshr(-1, 1)) // 2147483647
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rotl" data-name="rotl">
+    <summary><code><b>rotl</b>(n, b)</code><span>循环左移，从高位移出的位回到低位。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rotl" aria-label="rotl 的固定链接"># rotl</a></div>
+      <dl><dt><code>n</code></dt><dd>整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>整数。移动的位数，通常为 0～31。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(rotl(0x80000001, 1)) // 3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rotr" data-name="rotr">
+    <summary><code><b>rotr</b>(n, b)</code><span>循环右移，从低位移出的位回到高位。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-rotr" aria-label="rotr 的固定链接"># rotr</a></div>
+      <dl><dt><code>n</code></dt><dd>整数。按 32 位二进制补码参与运算。</dd>
+<dt><code>b</code></dt><dd>整数。移动的位数，通常为 0～31。</dd></dl>
+      <h4>返回值</h4><p>有符号 32 位整数。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(rotr(1, 1)) // -2147483648
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="text">
+      <h3>字符串与转换 <small>6</small></h3>
+      <p>字符串下标从 0 开始，按 UTF-16 代码单元计数。部分字符占两个代码单元。</p>
+      <details class="entry" id="api-tostr" data-name="tostr">
+    <summary><code><b>tostr</b>(value?)</code><span>用 JavaScript 的 String 规则转换为文本。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-tostr" aria-label="tostr 的固定链接"># tostr</a></div>
+      <dl><dt><code>value?</code></dt><dd>任意值。省略时得到空字符串。</dd></dl>
+      <h4>返回值</h4><p>字符串。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log('HP ' + tostr(3)) // HP 3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-tonum" data-name="tonum">
+    <summary><code><b>tonum</b>(value?)</code><span>用 JavaScript 的 Number 规则转换为数值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-tonum" aria-label="tonum 的固定链接"># tonum</a></div>
+      <dl><dt><code>value?</code></dt><dd>任意值。省略时得到 0。</dd></dl>
+      <h4>返回值</h4><p>数值。不能解析的文本返回 NaN。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(tonum('12.5') + 1) // 13.5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-chr" data-name="chr">
+    <summary><code><b>chr</b>(...codes)</code><span>用一个或多个 UTF-16 代码单元组成字符串。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-chr" aria-label="chr 的固定链接"># chr</a></div>
+      <dl><dt><code>...codes</code></dt><dd>任意数量的整数。每项取低 16 位。</dd></dl>
+      <h4>返回值</h4><p>字符串。无参数时为空字符串。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(chr(80, 80)) // PP
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-ord" data-name="ord">
+    <summary><code><b>ord</b>(s, i = 0)</code><span>读取指定位置的 UTF-16 代码单元。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-ord" aria-label="ord 的固定链接"># ord</a></div>
+      <dl><dt><code>s</code></dt><dd>字符串。待查询的文本。</dd>
+<dt><code>i = 0</code></dt><dd>整数。代码单元下标。</dd></dl>
+      <h4>返回值</h4><p>整数 0～65535。越界时为 NaN。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(ord('ABC', 1)) // 66
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sub" data-name="sub">
+    <summary><code><b>sub</b>(s, a?, b?)</code><span>按范围截取子串，遵循 slice 规则。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-sub" aria-label="sub 的固定链接"># sub</a></div>
+      <dl><dt><code>s</code></dt><dd>字符串。原始文本。</dd>
+<dt><code>a?</code></dt><dd>整数。起始下标，默认 0。负数从末尾计算。</dd>
+<dt><code>b?</code></dt><dd>整数。结束下标，不包含此位置。默认到末尾，负数从末尾计算。</dd></dl>
+      <h4>返回值</h4><p>字符串。范围为空时返回空字符串。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  log(sub('pico-pro', 5, 8)) // pro
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-split" data-name="split">
+    <summary><code><b>split</b>(s, sep = ',')</code><span>按分隔符拆分字符串。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-split" aria-label="split 的固定链接"># split</a></div>
+      <dl><dt><code>s</code></dt><dd>字符串。要拆分的文本。</dd>
+<dt><code>sep = ','</code></dt><dd>字符串或正则表达式。默认以英文逗号分隔。</dd></dl>
+      <h4>返回值</h4><p>数组。默认保留空字段，数字文本不会自动转为数值。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  const pair = split('16:32', ':')
+  log(tonum(pair[1])) // 32
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+    </div>
       </section>
       <div class="end"><a href="index.html">返回首页</a><a href="#top">回到顶部</a></div>
     </article>
