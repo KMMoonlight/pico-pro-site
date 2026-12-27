@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0b20">
   <title>pico-pro User Guide &amp; JavaScript API</title>
-  <meta name="description" content="Build your first pico-pro game on Windows, macOS or Linux. Learn the editors, keyboard shortcuts and export options, then explore the JavaScript API with parameters, return values and runnable examples.">
+  <meta name="description" content="Build your first pico-pro game on Windows, macOS or Linux. Set a custom resolution, learn keyboard shortcuts and export your game, then explore the JavaScript API with parameters, return values and runnable examples.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="zh-CN" href="guide.html">
   <link rel="alternate" hreflang="en" href="guide.en.html">
@@ -59,7 +59,7 @@
       <strong>Contents</strong>
       <a href="#start">Get started</a>
       <a href="#code">Write &amp; run</a>
-      <a href="#display">Canvas &amp; viewport</a>
+      <a href="#display">Custom resolution</a>
       <a href="#art">Sprites &amp; maps</a>
       <a href="#sound">Sound &amp; music</a>
       <a href="#save">Save &amp; open</a>
@@ -70,7 +70,7 @@
     <article>
       <div class="title">
         <h1>pico-pro User Guide</h1>
-        <span>v1.1.0</span>
+        <span>v1.2.0</span>
       </div>
       <p class="lead">Make your first <code>.pp</code> cartridge with a ball you can move using the arrow keys. A single cartridge holds your code, sprites, maps and sound.</p>
       <p class="quick-api">Looking for a function? <a href="#api">Browse the API reference</a> or jump to <a href="#api-btn">btn()</a>, <a href="#api-spr">spr()</a> or <a href="#api-circfill">circfill()</a>.</p>
@@ -113,9 +113,49 @@ function draw() {
         <p class="try">Try changing both occurrences of <code>60 * dt</code> to <code>90 * dt</code>. Press <kbd>F5</kbd> again to see the ball move faster.</p>
       </section>
       <section id="display">
-        <h2>Canvas &amp; viewport</h2>
-        <p>New cartridges start at 128 × 128. Call <a href="#api-resolution">resolution(256)</a> in <code>init()</code> to draw and display the full 256 × 256 canvas. The four colored squares below share one continuous coordinate system.</p>
-        <p>Call <a href="#api-viewport">viewport(x, y)</a> to show a 128 × 128 region at its original pixel size. Its top-left corner can move from 0 to 128 on either axis. Call <code>viewport()</code> to see the whole canvas again. Use <code>resolution(128)</code> to switch back to the smaller drawing surface.</p>
+        <h2>Custom resolution</h2>
+        <p>To start at 160 × 144 pixels, call <a href="#api-resolution">resolution(160, 144)</a> once in <code>init()</code>. The first number sets the width and the second sets the height. Each accepts an integer from 1 to 4096. The desktop and HTML players preserve the aspect ratio.</p>
+        <p>Try a preset or enter your own dimensions. Copy the code into a blank <code>main.js</code> and press <kbd>F5</kbd>. The planet stays centered because <a href="#api-screensize">screensize()</a> returns both dimensions.</p>
+        <div class="size-lab">
+          <div class="size-controls" role="group" aria-label="Canvas size in pixels" hidden>
+            <div class="size-fields">
+              <label>Width<input id="canvas-w" type="number" min="1" max="4096" step="1" value="160" inputmode="numeric" required aria-describedby="size-error"></label>
+              <span aria-hidden="true">×</span>
+              <label>Height<input id="canvas-h" type="number" min="1" max="4096" step="1" value="144" inputmode="numeric" required aria-describedby="size-error"></label>
+            </div>
+            <div class="size-presets">
+              <button type="button" data-size="160,144">160×144</button>
+              <button type="button" data-size="320,180">320×180</button>
+              <button type="button" data-size="144,160">144×160</button>
+            </div>
+            <div class="size-preview"><canvas id="size-canvas" width="160" height="144" aria-label="Planet on the resized canvas"></canvas></div>
+            <output for="canvas-w canvas-h" aria-live="polite"></output>
+            <span id="size-error" role="alert" hidden>Enter whole numbers from 1 to 4096.</span>
+          </div>
+          <div class="sample">
+            <div><span>main.js</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+            <pre><code id="size-code">function init() {
+  resolution(160, 144)
+}
+
+function draw() {
+  const [w, h] = screensize()
+  const x = flr(w / 2), y = flr(h / 2)
+  cls(1)
+  for (let i = 1; i &lt;= 60; i++)
+    pset(i * 73 % w, i * 47 % h, 7)
+  ovalfill(x-24, y-24, x+24, y+24, 8)
+  ovalfill(x-23, y-23, x+17, y+17, 14)
+  ovalfill(x-17, y-18, x-6, y-11, 15)
+  ovalfill(x-39, y-2, x+39, y+4, 9)
+  ovalfill(x-38, y-2, x+38, y+1, 10)
+}</code></pre>
+          </div>
+        </div>
+        <p>New cartridges start at 128 × 128. The shortcuts <code>resolution(128)</code> and <code>resolution(256)</code> select square canvases. Calling <code>resolution()</code> returns the current width. Invalid sizes return <code>false</code> and leave the canvas unchanged.</p>
+        <p>Use ordinary drawing commands for sprites, text and shapes. For an indexed image, pass <a href="#api-present">present(pixels, palette)</a> a <code>Uint8Array</code> with one byte per pixel and a palette of up to 256 RGB colors. A 160 × 144 frame takes 23,040 bytes. Older cartridges can keep using <a href="#api-present256">present256()</a>.</p>
+        <h3 id="viewport">Move the viewport</h3>
+        <p>Use <a href="#api-viewport">viewport(x, y)</a> to show a 128 × 128 region. Both canvas dimensions must be at least 128, with at least one larger than 128. On a 160 × 144 canvas, the top-left corner can move from (0, 0) to (32, 16). The 256 × 256 example below allows 128 pixels of travel on each axis. Call <code>viewport()</code> to restore the full view.</p>
         <div class="view-demo" hidden>
           <p id="pan-help">Drag the frame, tap a spot or focus the canvas and use the arrow keys.</p>
           <div class="view-pair">
@@ -131,7 +171,6 @@ function draw() {
           <div class="view-controls"><output for="pan-map"></output><button type="button">Center</button></div>
         </div>
         <p><a href="#api-camera">camera()</a> changes where you draw. Moving the viewport only changes what you see. With <code>viewport(64, 64)</code>, <code>resolution()</code> still returns 256. If <a href="#api-stat">stat(32) and stat(33)</a> report a mouse position of (10, 20), that point is (74, 84) on the canvas.</p>
-        <p>Already have an indexed image and a palette? Use <a href="#api-present256">present256()</a> to submit a complete frame.</p>
       </section>
       <section id="art">
         <h2>Sprites and maps</h2>
@@ -200,7 +239,7 @@ function draw() {
       </section>
       <section id="api" aria-label="pico-pro API reference">
         <h2>pico-pro API reference</h2>
-    <p>Explore 113 public functions and 7 lifecycle callbacks. Expand an entry for its parameters, return value and example. Paste any one example into a blank project’s <code>main.js</code> and press <kbd>F5</kbd> to run it.</p>
+    <p>Explore 115 public functions and 7 lifecycle callbacks. Expand an entry for its parameters, return value and example. Paste any one example into a blank project’s <code>main.js</code> and press <kbd>F5</kbd> to run it.</p>
     <p class="hint">A <code>?</code> marks an optional parameter, <code>=</code> gives the default value and <code>...</code> accepts multiple values. Names are case-sensitive. The examples use <code>log</code> to write to the console.</p>
     <div class="api-browser">
     <div class="lookup" hidden>
@@ -228,7 +267,7 @@ function draw() {
         </select></label>
       </div>
       <div class="results">
-        <span aria-live="polite" id="matches">120 entries</span>
+        <span aria-live="polite" id="matches">122 entries</span>
         <button id="clear-search" hidden>Clear filters</button>
         <button id="toggle-entries">Expand all</button>
       </div>
@@ -361,35 +400,57 @@ function draw() {
   </details>
     </div>
 <div class="api-group" data-category="drawing">
-      <h3>Drawing <small>16</small></h3>
-      <p>The default screen is 128 × 128 pixels. Switch to 256 × 256 for a larger canvas. Coordinates start at (0, 0) in the top left. Rectangles and ellipses take two opposite corners. Rounded rectangles take a top-left corner, a width and a height.</p>
+      <h3>Drawing <small>18</small></h3>
+      <p>The canvas starts at 128 × 128 pixels. Set its width and height independently. Coordinates start at (0, 0) in the top left. Rectangles and ellipses take two opposite corners. Rounded rectangles take a top-left corner, a width and a height.</p>
       <details class="entry" id="api-resolution" data-name="resolution">
-    <summary><code><b>resolution</b>(size?)</code><span>Query or switch the drawing resolution. Changing the size resets the viewport, camera, cursor and clip. Each canvas retains its pixels. Sprite sheets and maps keep their dimensions.</span></summary>
+    <summary><code><b>resolution</b>(width?, height?)</code><span>Set a custom resolution, usually once in init(). Omit both arguments to read the current canvas width.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-resolution" aria-label="Permalink to resolution"># resolution</a></div>
-      <dl><dt><code>size?</code></dt><dd>Integer. The side length of the square canvas, either 128 or 256. Omit to query the current size.</dd></dl>
-      <h4>Return value</h4><p>The current side length. Invalid sizes return false and leave the screen unchanged.</p>
+      <dl><dt><code>width?</code></dt><dd>Integer. Canvas width in pixels, from 1 to 4096.</dd>
+<dt><code>height?</code></dt><dd>Integer. Canvas height in pixels, from 1 to 4096. The single-argument form accepts only 128 or 256 and selects a square canvas.</dd></dl>
+      <h4>Return value</h4><p>The current width on success. Invalid arguments return false and leave the canvas and drawing state unchanged.</p>
+      <h4>Notes</h4><dl><dt><code>Resizing</code></dt><dd>Resizing resets the viewport, camera, text cursor, line start and clipping region. Sprite sheets and maps keep their dimensions.</dd>
+<dt><code>Pixel retention</code></dt><dd>The 128 × 128 and 256 × 256 presets retain their pixels separately. Switching to any other size creates a blank canvas. Setting the current size again preserves its pixels.</dd></dl>
       <div class="sample">
         <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
         <pre><code>function init() {
-  resolution(256)
+  resolution(160, 144)
 }
 function draw() {
   cls(1)
-  rect(0, 0, 255, 255, 9)
-  circfill(192, 192, 16, 10)
-  print(resolution(), 8, 8)
+  circfill(80, 72, 16, 10)
+  pset(159, 143, 7)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-screensize" data-name="screensize">
+    <summary><code><b>screensize</b>()</code><span>Read the full canvas dimensions. Moving the viewport or resizing the player window leaves these values unchanged.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-screensize" aria-label="Permalink to screensize"># screensize</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>An array of two integers, [width, height], in pixels.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  resolution(320, 180)
+}
+function draw() {
+  const [w, h] = screensize()
+  cls(1)
+  print(w + ' X ' + h, 8, 8, 7)
+  circfill(w / 2, h / 2, 12, 10)
 }</code></pre>
       </div>
     </div>
   </details>
 <details class="entry" id="api-viewport" data-name="viewport">
-    <summary><code><b>viewport</b>(x?, y?)</code><span>Move a 128 × 128 window over the 256 × 256 canvas at native pixel size. Drawing and camera coordinates stay unchanged. Mouse positions are relative to the window. Omit both arguments to show the whole canvas.</span></summary>
+    <summary><code><b>viewport</b>(x?, y?)</code><span>Move a 128 × 128 window over a larger canvas. Drawing and camera coordinates stay unchanged. Mouse positions are relative to the window. Omit both arguments to show the whole canvas.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-viewport" aria-label="Permalink to viewport"># viewport</a></div>
-      <dl><dt><code>x?</code></dt><dd>Number. Left edge, rounded down and limited to 0–128.</dd>
-<dt><code>y?</code></dt><dd>Number. Top edge, rounded down and limited to 0–128. For a 256 × 240 submitted image the visible region stops at 112.</dd></dl>
-      <h4>Return value</h4><p>True on success. Moving the window returns false if the 256 canvas is inactive or a coordinate is invalid.</p>
+      <dl><dt><code>x?</code></dt><dd>Number. Left edge, rounded down and clamped between 0 and the canvas width minus 128.</dd>
+<dt><code>y?</code></dt><dd>Number. Top edge, rounded down and clamped between 0 and the canvas height minus 128. For a 256 × 240 submitted image the visible region stops at 112.</dd></dl>
+      <h4>Return value</h4><p>True on success. Moving the viewport requires both dimensions to be at least 128 and one to exceed 128. Invalid dimensions or coordinates return false.</p>
       <div class="sample">
         <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
         <pre><code>let x = 64, y = 64
@@ -412,8 +473,30 @@ function update(dt) {
       </div>
     </div>
   </details>
+<details class="entry" id="api-present" data-name="present">
+    <summary><code><b>present</b>(pixels, palette)</code><span>Display one indexed frame at the current canvas size. Call this in draw(). The underlying canvas pixels and drawing state stay intact.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-present" aria-label="Permalink to present"># present</a></div>
+      <dl><dt><code>pixels</code></dt><dd>Uint8Array of length width × height. Each byte holds a color index. Pixel (x, y) is at pixels[y * width + x].</dd>
+<dt><code>palette</code></dt><dd>Array of 1 to 256 RGB integers in index order, such as 0xffcc55.</dd></dl>
+      <h4>Return value</h4><p>True on success. An invalid buffer or palette type or length returns false.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>const image = new Uint8Array(160 * 144)
+function init() {
+  resolution(160, 144)
+  for (let y = 0; y &lt; 144; y++) {
+    image[y * 160 + y] = 1
+  }
+}
+function draw() {
+  present(image, [0x101020, 0xffcc55])
+}</code></pre>
+      </div>
+    </div>
+  </details>
 <details class="entry" id="api-present256" data-name="present256">
-    <summary><code><b>present256</b>(pixels, palette)</code><span>Submit one indexed frame directly. For standard drawing, use resolution(). This call leaves drawing coordinates and canvas contents unchanged.</span></summary>
+    <summary><code><b>present256</b>(pixels, palette)</code><span>Legacy interface for 256 × 256 or 256 × 240 indexed frames. Use present() for custom canvas sizes.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-present256" aria-label="Permalink to present256"># present256</a></div>
       <dl><dt><code>pixels</code></dt><dd>Uint8Array. One color index per pixel in row order. Use 256 × 256 or 256 × 240 entries.</dd>

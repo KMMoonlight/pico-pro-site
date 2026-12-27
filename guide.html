@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0d0b20">
   <title>pico-pro 使用指南 · 桌面版</title>
-  <meta name="description" content="pico-pro 桌面使用指南和 JavaScript API 文档。查询各函数的参数、返回值和示例，学习绘图、输入、音效、地图、存档和卡带导出。">
+  <meta name="description" content="pico-pro 桌面使用指南和 JavaScript API 文档。查询各函数的参数、返回值和示例，学习自定义分辨率、绘图、输入、音效、地图、存档和卡带导出。">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="zh-CN" href="guide.html">
   <link rel="alternate" hreflang="en" href="guide.en.html">
@@ -59,7 +59,7 @@
       <strong>指南目录</strong>
       <a href="#start">安装与新建</a>
       <a href="#code">编写与运行</a>
-      <a href="#display">画布与视窗</a>
+      <a href="#display">自定义分辨率</a>
       <a href="#art">精灵与地图</a>
       <a href="#sound">音效与音乐</a>
       <a href="#save">保存与打开</a>
@@ -70,7 +70,7 @@
     <article>
       <div class="title">
         <h1>pico-pro 使用指南</h1>
-        <span>v1.1.0</span>
+        <span>v1.2.0</span>
       </div>
       <p class="lead">从一个能用方向键控制的小球开始，做出第一张 <code>.pp</code> 卡带。代码、图像、地图和声音都保存在这一个文件里。</p>
       <p class="quick-api">查找函数用法？<a href="#api">浏览 pico-pro API 文档</a>，或直接查看 <a href="#api-btn">btn()</a>、<a href="#api-spr">spr()</a>、<a href="#api-circfill">circfill()</a>。</p>
@@ -113,9 +113,49 @@ function draw() {
         <p class="try">试一试　把两处 <code>60 * dt</code> 改成 <code>90 * dt</code>，再按 <kbd>F5</kbd>，小球会移动得更快。</p>
       </section>
       <section id="display">
-        <h2>画布与视窗</h2>
-        <p>新卡带默认使用 128 × 128 画布。在 <code>init()</code> 中调用 <a href="#api-resolution">resolution(256)</a>，就能绘制并显示完整的 256 × 256 画面。下图的四块颜色区域共用一套连续坐标。</p>
-        <p>调用 <a href="#api-viewport">viewport(x, y)</a>，可按原像素显示其中 128 × 128 的区域。视窗左上角的横纵坐标都在 0 到 128 之间。调用 <code>viewport()</code> 恢复整幅显示，调用 <code>resolution(128)</code> 则切回小画布。</p>
+        <h2>自定义分辨率</h2>
+        <p>在 <code>init()</code> 里调用一次 <a href="#api-resolution">resolution(160, 144)</a>，就能直接使用 160 × 144 像素的画布。第一个参数是宽度，第二个是高度，都接受 1 到 4096 的整数。桌面版和导出的网页都会保持画面比例。</p>
+        <p>选一个预设或输入宽高，再把示例复制到空白的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。代码用 <a href="#api-screensize">screensize()</a> 同时读取宽高，让星球在不同尺寸下都居中。</p>
+        <div class="size-lab">
+          <div class="size-controls" role="group" aria-label="画布尺寸（像素）" hidden>
+            <div class="size-fields">
+              <label>宽度<input id="canvas-w" type="number" min="1" max="4096" step="1" value="160" inputmode="numeric" required aria-describedby="size-error"></label>
+              <span aria-hidden="true">×</span>
+              <label>高度<input id="canvas-h" type="number" min="1" max="4096" step="1" value="144" inputmode="numeric" required aria-describedby="size-error"></label>
+            </div>
+            <div class="size-presets">
+              <button type="button" data-size="160,144">160×144</button>
+              <button type="button" data-size="320,180">320×180</button>
+              <button type="button" data-size="144,160">144×160</button>
+            </div>
+            <div class="size-preview"><canvas id="size-canvas" width="160" height="144" aria-label="自定义画布上的星球"></canvas></div>
+            <output for="canvas-w canvas-h" aria-live="polite"></output>
+            <span id="size-error" role="alert" hidden>宽高都要是 1 到 4096 的整数。</span>
+          </div>
+          <div class="sample">
+            <div><span>main.js</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+            <pre><code id="size-code">function init() {
+  resolution(160, 144)
+}
+
+function draw() {
+  const [w, h] = screensize()
+  const x = flr(w / 2), y = flr(h / 2)
+  cls(1)
+  for (let i = 1; i &lt;= 60; i++)
+    pset(i * 73 % w, i * 47 % h, 7)
+  ovalfill(x-24, y-24, x+24, y+24, 8)
+  ovalfill(x-23, y-23, x+17, y+17, 14)
+  ovalfill(x-17, y-18, x-6, y-11, 15)
+  ovalfill(x-39, y-2, x+39, y+4, 9)
+  ovalfill(x-38, y-2, x+38, y+1, 10)
+}</code></pre>
+          </div>
+        </div>
+        <p>新卡带默认使用 128 × 128 画布。单参数写法 <code>resolution(128)</code> 和 <code>resolution(256)</code> 分别选择两种方形画布。无参数的 <code>resolution()</code> 返回当前宽度。传入无效尺寸时，函数返回 <code>false</code>，画布保持原样。</p>
+        <p>精灵、文字和形状可以直接绘制。如果已有索引色图像，可用 <a href="#api-present">present(pixels, palette)</a> 提交整帧。像素数据使用每像素一字节的 <code>Uint8Array</code>，调色板最多包含 256 个 RGB 色值。160 × 144 的一帧需要 23,040 字节。旧卡带仍可使用 <a href="#api-present256">present256()</a>。</p>
+        <h3 id="viewport">移动视窗</h3>
+        <p>用 <a href="#api-viewport">viewport(x, y)</a> 显示画布中 128 × 128 的区域。画布宽高都要至少为 128，且至少一边大于 128。在 160 × 144 的画布上，视窗左上角可以从 (0, 0) 移到 (32, 16)。下方示例使用 256 × 256 画布，两个方向都能移动 128 像素。调用 <code>viewport()</code> 恢复整幅显示。</p>
         <div class="view-demo" hidden>
           <p id="pan-help">拖动白框或点按画布，也可以选中画布后按方向键移动视窗。</p>
           <div class="view-pair">
@@ -131,7 +171,6 @@ function draw() {
           <div class="view-controls"><output for="pan-map"></output><button type="button">居中</button></div>
         </div>
         <p><a href="#api-camera">camera()</a> 改变绘制位置，移动视窗只改变可见区域。例如，设置 <code>viewport(64, 64)</code> 后，<code>resolution()</code> 仍返回 256。若 <a href="#api-stat">stat(32) 和 stat(33)</a> 读出的鼠标位置是 (10, 20)，对应的画布坐标就是 (74, 84)。</p>
-        <p>如果已经准备好索引色图像和调色板，可用 <a href="#api-present256">present256()</a> 直接提交整帧画面。</p>
       </section>
       <section id="art">
         <h2>精灵与地图</h2>
@@ -200,7 +239,7 @@ function draw() {
       </section>
       <section id="api" aria-label="pico-pro API 文档">
         <h2>pico-pro API 文档</h2>
-    <p>这里列出 113 个公开函数和 7 个生命周期回调。展开条目查看参数、返回值和示例。每个示例都可以单独粘贴到空白项目的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。</p>
+    <p>这里列出 115 个公开函数和 7 个生命周期回调。展开条目查看参数、返回值和示例。每个示例都可以单独粘贴到空白项目的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。</p>
     <p class="hint">参数名后面的 <code>?</code> 表示可省略，<code>=</code> 后面是默认值，<code>...</code> 表示可传多个值。函数名区分大小写。示例中的 <code>log</code> 把结果写到控制台。</p>
     <div class="api-browser">
     <div class="lookup" hidden>
@@ -228,7 +267,7 @@ function draw() {
         </select></label>
       </div>
       <div class="results">
-        <span aria-live="polite" id="matches">共 120 项</span>
+        <span aria-live="polite" id="matches">共 122 项</span>
         <button id="clear-search" hidden>清除筛选</button>
         <button id="toggle-entries">全部展开</button>
       </div>
@@ -361,35 +400,57 @@ function draw() {
   </details>
     </div>
 <div class="api-group" data-category="drawing">
-      <h3>基础绘图 <small>16</small></h3>
-      <p>默认画面为 128 × 128 像素，可切换为 256 × 256。左上角为 (0, 0)。矩形和椭圆使用两个对角点，圆角矩形使用左上角和宽高。</p>
+      <h3>基础绘图 <small>18</small></h3>
+      <p>默认画布为 128 × 128 像素，可以分别设置宽高。左上角为 (0, 0)。矩形和椭圆使用两个对角点，圆角矩形使用左上角和宽高。</p>
       <details class="entry" id="api-resolution" data-name="resolution">
-    <summary><code><b>resolution</b>(size?)</code><span>查询或切换当前卡带的绘图分辨率。实际改变尺寸时视窗、相机、光标和裁剪区域复位，两种画布各自保留像素。精灵表和地图尺寸不变。</span></summary>
+    <summary><code><b>resolution</b>(width?, height?)</code><span>设置自定义分辨率。通常在 init() 里调用一次。省略两个参数时查询当前画布的宽度。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-resolution" aria-label="resolution 的固定链接"># resolution</a></div>
-      <dl><dt><code>size?</code></dt><dd>整数。128 或 256，表示正方形画布的边长。省略则只查询。</dd></dl>
-      <h4>返回值</h4><p>当前边长。参数无效时返回 false，画面保持不变。</p>
+      <dl><dt><code>width?</code></dt><dd>整数。画布宽度，单位为像素，取值 1 到 4096。</dd>
+<dt><code>height?</code></dt><dd>整数。画布高度，取值 1 到 4096。仅传一个参数时只接受 128 或 256，分别选择对应的方形画布。</dd></dl>
+      <h4>返回值</h4><p>成功时返回当前宽度。参数无效时返回 false，画布和绘图状态保持不变。</p>
+      <h4>补充说明</h4><dl><dt><code>切换尺寸</code></dt><dd>切换尺寸会重置视窗、相机、光标、连线起点和裁剪区域。精灵表和地图尺寸不变。</dd>
+<dt><code>像素保留</code></dt><dd>128 × 128 和 256 × 256 各自保留像素。切换到其他尺寸会新建空白画布。重复设置当前尺寸会保留画面。</dd></dl>
       <div class="sample">
         <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
         <pre><code>function init() {
-  resolution(256)
+  resolution(160, 144)
 }
 function draw() {
   cls(1)
-  rect(0, 0, 255, 255, 9)
-  circfill(192, 192, 16, 10)
-  print(resolution(), 8, 8)
+  circfill(80, 72, 16, 10)
+  pset(159, 143, 7)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-screensize" data-name="screensize">
+    <summary><code><b>screensize</b>()</code><span>读取完整画布的宽度和高度。移动视窗或缩放播放器窗口不会改变这两个值。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-screensize" aria-label="screensize 的固定链接"># screensize</a></div>
+      <p>无参数。</p>
+      <h4>返回值</h4><p>包含两个整数的数组 [宽度, 高度]，单位为像素。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  resolution(320, 180)
+}
+function draw() {
+  const [w, h] = screensize()
+  cls(1)
+  print(w + ' X ' + h, 8, 8, 7)
+  circfill(w / 2, h / 2, 12, 10)
 }</code></pre>
       </div>
     </div>
   </details>
 <details class="entry" id="api-viewport" data-name="viewport">
-    <summary><code><b>viewport</b>(x?, y?)</code><span>在 256 × 256 画布上移动 128 × 128 视窗，逐像素显示选区。绘图和相机坐标不变，鼠标位置相对于视窗。省略两个参数恢复整幅显示。</span></summary>
+    <summary><code><b>viewport</b>(x?, y?)</code><span>在大画布上移动 128 × 128 视窗。绘图和相机坐标不变，鼠标位置相对于视窗。省略两个参数恢复整幅显示。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-viewport" aria-label="viewport 的固定链接"># viewport</a></div>
-      <dl><dt><code>x?</code></dt><dd>数值。视窗左上角的横坐标，向下取整后限制在 0 到 128。</dd>
-<dt><code>y?</code></dt><dd>数值。左上角的纵坐标，取整和范围同 x。提交 256 × 240 的图像时显示区域最多下移 112 像素。</dd></dl>
-      <h4>返回值</h4><p>成功返回 true。未启用 256 画布或坐标无效时，移动请求返回 false。</p>
+      <dl><dt><code>x?</code></dt><dd>数值。左上角横坐标，向下取整后限制在 0 到画布宽度减 128 之间。</dd>
+<dt><code>y?</code></dt><dd>数值。左上角纵坐标，向下取整后限制在 0 到画布高度减 128 之间。提交 256 × 240 图像时最多下移 112 像素。</dd></dl>
+      <h4>返回值</h4><p>成功返回 true。移动时要求宽高均至少为 128，且至少一边大于 128。画布不满足条件或坐标无效时返回 false。</p>
       <div class="sample">
         <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
         <pre><code>let x = 64, y = 64
@@ -412,8 +473,30 @@ function update(dt) {
       </div>
     </div>
   </details>
+<details class="entry" id="api-present" data-name="present">
+    <summary><code><b>present</b>(pixels, palette)</code><span>直接显示一帧与画布同尺寸的索引色图像。在 draw() 中提交，保留底层画布的像素和绘图状态。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-present" aria-label="present 的固定链接"># present</a></div>
+      <dl><dt><code>pixels</code></dt><dd>Uint8Array。长度等于宽 × 高，每个字节存一个颜色索引。坐标 (x, y) 对应 pixels[y * 宽度 + x]。</dd>
+<dt><code>palette</code></dt><dd>数组。按索引排列的 1 至 256 个 RGB 整数，如 0xffcc55。</dd></dl>
+      <h4>返回值</h4><p>接受本帧时返回 true。像素数据或调色板的类型、长度无效时返回 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>const image = new Uint8Array(160 * 144)
+function init() {
+  resolution(160, 144)
+  for (let y = 0; y &lt; 144; y++) {
+    image[y * 160 + y] = 1
+  }
+}
+function draw() {
+  present(image, [0x101020, 0xffcc55])
+}</code></pre>
+      </div>
+    </div>
+  </details>
 <details class="entry" id="api-present256" data-name="present256">
-    <summary><code><b>present256</b>(pixels, palette)</code><span>直接提交当前帧的索引色图像。常规绘图只需使用 resolution()。此函数不改变绘图坐标或画布内容。</span></summary>
+    <summary><code><b>present256</b>(pixels, palette)</code><span>兼容旧卡带的固定宽度整帧接口，接受 256 × 256 或 256 × 240 图像。自定义画布请使用 present()。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-present256" aria-label="present256 的固定链接"># present256</a></div>
       <dl><dt><code>pixels</code></dt><dd>Uint8Array。按行排列，每个字节是一个颜色索引。长度为 256 × 256 或 256 × 240。</dd>
@@ -704,7 +787,7 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-clip" data-name="clip">
-    <summary><code><b>clip</b>(x = 0, y = 0, w?, h?, intersect = false)</code><span>将绘制限制在画布上的矩形区域。宽高默认取当前画布边长。调用 clip() 解除裁剪。</span></summary>
+    <summary><code><b>clip</b>(x = 0, y = 0, w?, h?, intersect = false)</code><span>将绘制限制在画布上的矩形区域。宽高默认取当前画布的宽度和高度。调用 clip() 解除裁剪。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-clip" aria-label="clip 的固定链接"># clip</a></div>
       <dl><dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>

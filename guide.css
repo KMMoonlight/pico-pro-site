@@ -235,3 +235,69 @@ html[lang=en] .manual .sample span { font-size: .9rem; }
   html[lang=en] .search svg { display: none; }
   html[lang=en] .results { flex-wrap: wrap; }
 }
+
+/* Resolution playground */
+.size-lab {
+  display: grid;
+  grid-template-columns: minmax(286px, 4fr) minmax(0, 5fr);
+  gap: 18px;
+  margin-block: 22px;
+}
+.size-lab .sample { min-width: 0; margin: 0; }
+.size-lab .sample:only-child, .size-controls[hidden] + .sample { grid-column: 1/-1; }
+.size-lab pre { padding: 14px 16px; line-height: 1.54; }
+.size-lab code { font-size: .9rem; }
+.size-controls {
+  padding: 16px;
+  border: 1px solid #433859;
+  border-radius: 9px;
+  background: var(--panel);
+}
+.size-controls:not([hidden]) { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.size-fields, .size-presets { display: flex; align-items: end; justify-content: center; gap: 10px; width: 100%; }
+.size-fields label { flex: 1; font-size: .91rem; color: #d8d2ec; }
+.size-fields span { line-height: 38px; color: var(--muted); }
+.size-fields input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font: 1rem var(--mono);
+  color: var(--white);
+  background: #100e23;
+  border: 1px solid #554971;
+  border-radius: 5px;
+  padding: 8px 10px;
+}
+.size-fields input:invalid { border-color: #ff89a6; }
+.size-presets { gap: 6px; }
+.size-presets button {
+  flex: 1;
+  min-height: 35px;
+  font: .85rem var(--mono);
+  border: 1px solid #554971;
+  border-radius: 6px;
+  color: #c8c2de;
+}
+.size-presets button:hover { color: white; border-color: #b5afcf; }
+.size-presets button[aria-pressed=true] { color: #ff9cb4; border-color: #ff7299; background: #47223f; }
+.size-preview {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  border-radius: 6px;
+  background: radial-gradient(#3a3357 1px, transparent 1px) 0 0 / 12px 12px, #100e23;
+}
+.size-preview canvas { display: block; max-width: 100%; max-height: 270px; height: auto; object-fit: contain; image-rendering: pixelated; }
+.size-controls output { color: #a4ecdf; font: .92rem var(--mono); }
+#size-error { color: #ff9cb4; font-size: .86rem; text-align: center; }
+.size-lab button:disabled { opacity: .5; cursor: default; }
+#viewport { scroll-margin-top: 90px; }
+@media (max-width: 816px) {
+  .size-lab { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .size-controls { padding: 12px; }
+  .size-preview canvas { max-height: 230px; }
+  .size-lab pre { padding: 12px 10px; }
+  .size-lab code { font-size: clamp(.71rem, 3.6vw, .9rem); }
+}

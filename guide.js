@@ -209,3 +209,79 @@ function setupViewportDemo() {
   demo.hidden = false
 }
 setupViewportDemo()
+
+// Only the two numeric dimensions are editable. The code and canvas share
+// the same draw() function, inserted by the static site builder.
+function setupSizeDemo() {
+  const panel = document.querySelector('.size-controls')
+  if (!panel) return
+  const canvas = panel.querySelector('canvas')
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  const code = document.getElementById('size-code')
+  const original = code.textContent
+  const [width, height] = panel.querySelectorAll('input')
+  const presets = panel.querySelectorAll('button')
+  const output = panel.querySelector('output')
+  const error = document.getElementById('size-error')
+  const copy = code.closest('.sample').querySelector('button')
+  const palette = {1:'#1d2b53', 7:'#fff1e8', 8:'#ff004d', 9:'#ffa300', 10:'#ffec27', 14:'#ff77a8', 15:'#ffccaa'}
+  const screensize = () => [canvas.width, canvas.height]
+  const flr = Math.floor
+  function cls(c) {
+    ctx.fillStyle = palette[c]
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+  }
+  function pset(x, y, c) {
+    ctx.fillStyle = palette[c]
+    ctx.fillRect(x, y, 1, 1)
+  }
+  function ovalfill(left, top, right, bottom, c) {
+    const rx = (right - left) / 2, ry = (bottom - top) / 2
+    const cx = left + rx
+    ctx.fillStyle = palette[c]
+    for (let y = -ry; y <= ry; y++) {
+      const dx = rx * Math.sqrt(1 - (y / ry) ** 2)
+      const start = Math.round(cx - dx)
+      ctx.fillRect(start, top + ry + y, Math.round(cx + dx) - start + 1, 1)
+    }
+  }
+  function draw() {
+    const [w, h] = screensize()
+    const x = flr(w / 2), y = flr(h / 2)
+    cls(1)
+    for (let i = 1; i <= 60; i++)
+      pset(i * 73 % w, i * 47 % h, 7)
+    ovalfill(x-24, y-24, x+24, y+24, 8)
+    ovalfill(x-23, y-23, x+17, y+17, 14)
+    ovalfill(x-17, y-18, x-6, y-11, 15)
+    ovalfill(x-39, y-2, x+39, y+4, 9)
+    ovalfill(x-38, y-2, x+38, y+1, 10)
+  }
+
+  function resize() {
+    const w = width.valueAsNumber, h = height.valueAsNumber
+    const valid = width.validity.valid && height.validity.valid
+    for (const preset of presets)
+      preset.setAttribute('aria-pressed', String(valid && preset.dataset.size === [w,h].join()))
+    error.hidden = valid
+    output.hidden = copy.disabled = !valid
+    if (!valid) return
+    canvas.width = w
+    canvas.height = h
+    canvas.style.width = Math.min(100, 100 * w / h) + '%'
+    draw()
+    code.textContent = original.replace('resolution(160, 144)', `resolution(${w}, ${h})`)
+    output.textContent = w + ' × ' + h + ' px'
+  }
+  for (const preset of presets) preset.addEventListener('click', () => {
+    const [w,h] = preset.dataset.size.split(',')
+    width.value = w
+    height.value = h
+    resize()
+  })
+  panel.addEventListener('input', resize)
+  resize()
+  panel.hidden = false
+}
+setupSizeDemo()
