@@ -62,7 +62,7 @@
 
     :root {--side:min(100vw,calc(100dvh - 138px),768px)}
     body {grid-template-rows:48px auto;justify-items:center}
-    header {display:flex;align-items:center;width:min(95vw,max(340px,var(--side)));gap:16px;font-size:14px}
+    header {display:flex;align-items:center;width:min(95vw,max(340px,var(--side)));gap:16px;font:14px system-ui,sans-serif}
     header a {display:flex;align-items:center;gap:6px;color:#c5cfde;text-decoration:none;font-weight:550}
     header svg {width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
     #title {border-left:1px solid #394555;padding-left:16px;color:#f0f4fc;font-size:16px}
@@ -442,7 +442,7 @@
       pad.setAttribute('aria-label',english?'Controls':'操作')
       for (const b of pad.children) {
         const text=translations[b.dataset.key][Number(english)]
-        b.lastChild.textContent=text
+        if(b.lastChild.nodeType===Node.TEXT_NODE) b.lastChild.textContent=text
         b.setAttribute('aria-label',text)
         if(b.dataset.key==='Space') b.querySelector('kbd').textContent=english?'Space':'空格'
       }

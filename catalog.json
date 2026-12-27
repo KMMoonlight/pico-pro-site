@@ -2,5 +2,9 @@
   {
     "name": "方块 / Blocks",
     "url": "https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp"
+  },
+  {
+    "name": "贪吃蛇 / Snake",
+    "url": "https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp"
   }
 ]
