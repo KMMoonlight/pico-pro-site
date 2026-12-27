@@ -59,6 +59,7 @@
       <strong>Contents</strong>
       <a href="#start">Get started</a>
       <a href="#code">Write &amp; run</a>
+      <a href="#display">Canvas &amp; viewport</a>
       <a href="#art">Sprites &amp; maps</a>
       <a href="#sound">Sound &amp; music</a>
       <a href="#save">Save &amp; open</a>
@@ -69,7 +70,7 @@
     <article>
       <div class="title">
         <h1>pico-pro User Guide</h1>
-        <span>v1.0.2</span>
+        <span>v1.1.0</span>
       </div>
       <p class="lead">Make your first <code>.pp</code> cartridge with a ball you can move using the arrow keys. A single cartridge holds your code, sprites, maps and sound.</p>
       <p class="quick-api">Looking for a function? <a href="#api">Browse the API reference</a> or jump to <a href="#api-btn">btn()</a>, <a href="#api-spr">spr()</a> or <a href="#api-circfill">circfill()</a>.</p>
@@ -111,6 +112,27 @@ function draw() {
         <p><a href="#api-update">update(dt)</a> moves the ball. The value <code>dt</code> is the time step in seconds. <a href="#api-btn">btn()</a> checks which arrow key you’re holding, while <a href="#api-btnp">btnp()</a> detects a press of Z. <a href="#api-mid">mid()</a> keeps the center within bounds. Each frame, <a href="#api-draw">draw()</a> clears the screen with <a href="#api-cls">cls(1)</a> and calls <a href="#api-circfill">circfill()</a> to draw a solid circle with a radius of 5 pixels.</p>
         <p class="try">Try changing both occurrences of <code>60 * dt</code> to <code>90 * dt</code>. Press <kbd>F5</kbd> again to see the ball move faster.</p>
       </section>
+      <section id="display">
+        <h2>Canvas &amp; viewport</h2>
+        <p>New cartridges start at 128 × 128. Call <a href="#api-resolution">resolution(256)</a> in <code>init()</code> to draw and display the full 256 × 256 canvas. The four colored squares below share one continuous coordinate system.</p>
+        <p>Call <a href="#api-viewport">viewport(x, y)</a> to show a 128 × 128 region at its original pixel size. Its top-left corner can move from 0 to 128 on either axis. Call <code>viewport()</code> to see the whole canvas again. Use <code>resolution(128)</code> to switch back to the smaller drawing surface.</p>
+        <div class="view-demo" hidden>
+          <p id="pan-help">Drag the frame, tap a spot or focus the canvas and use the arrow keys.</p>
+          <div class="view-pair">
+            <figure>
+              <canvas id="pan-map" width="256" height="256" tabindex="0" aria-label="Move the viewport" aria-describedby="pan-help"></canvas>
+              <figcaption>Canvas · 256 × 256</figcaption>
+            </figure>
+            <figure>
+              <canvas id="pan-output" width="128" height="128" aria-label="Visible region"></canvas>
+              <figcaption>Viewport · 128 × 128</figcaption>
+            </figure>
+          </div>
+          <div class="view-controls"><output for="pan-map"></output><button type="button">Center</button></div>
+        </div>
+        <p><a href="#api-camera">camera()</a> changes where you draw. Moving the viewport only changes what you see. With <code>viewport(64, 64)</code>, <code>resolution()</code> still returns 256. If <a href="#api-stat">stat(32) and stat(33)</a> report a mouse position of (10, 20), that point is (74, 84) on the canvas.</p>
+        <p>Already have an indexed image and a palette? Use <a href="#api-present256">present256()</a> to submit a complete frame.</p>
+      </section>
       <section id="art">
         <h2>Sprites and maps</h2>
         <p>Draw a reusable tile, then paint it onto a map. Click any screenshot from the sample project to see it at full size.</p>
@@ -136,6 +158,7 @@ function draw() {
           <p>To play the sound when the ball resets, replace the Z key line in <code>update(dt)</code> with <code>if (btnp('z')) { x = 64; sfx(0) }</code>.</p>
           <h3><kbd>⌘ 5</kbd> Arrange music</h3>
           <p>Choose an effect ID in each channel cell of a pattern and press Space to preview. To start at pattern 0 when the game launches, add <code>function init() { music(0) }</code> at the top level of the script.</p>
+          <p>For continuous audio at 60 frames per second, call <a href="#api-pcm">pcm(samples)</a> once per frame with a <code>Float32Array</code> of 800 mono samples at 48 kHz.</p>
         </div>
         <figure>
           <a href="images/sfx.png"><img loading="lazy" src="images/sfx.png" alt="Pitch grid and volume bars in the sound effect editor"></a>
@@ -169,7 +192,7 @@ function draw() {
           <dt><kbd>⌘ T</kbd> / <kbd>Ctrl Tab</kbd></dt><dd>Create a script tab or switch to the next script.</dd>
           <dt><kbd>⌘ F</kbd> / <kbd>⌘ ⇧ F</kbd></dt><dd>Search the current script or all scripts.</dd>
           <dt><kbd>F5</kbd> / <kbd>⌘ R</kbd></dt><dd>Run or restart the cartridge.</dd>
-          <dt><kbd>Esc</kbd></dt><dd>Leave a running game for the editor. In the editor, toggle the console.</dd>
+          <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>Press P to pause or resume. Esc normally returns to the editor. Cartridges with <code>pause_on_escape</code> set to <code>true</code>, including Blocks and Snake, also use Esc to pause. Press <kbd>Shift + Esc</kbd> to return to the editor. In the editor, Esc toggles the console.</dd>
           <dt><kbd>F6</kbd> / <kbd>F7</kbd></dt><dd>Take a screenshot or start and stop GIF recording during play. Use <code>shots</code> in the console to see the files.</dd>
           <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>Toggle single-frame mode or advance one frame during play.</dd>
         </dl>
@@ -177,7 +200,7 @@ function draw() {
       </section>
       <section id="api" aria-label="pico-pro API reference">
         <h2>pico-pro API reference</h2>
-    <p>Explore 109 public functions and 7 lifecycle callbacks. Expand an entry for its parameters, return value and example. Paste any one example into a blank project’s <code>main.js</code> and press <kbd>F5</kbd> to run it.</p>
+    <p>Explore 113 public functions and 7 lifecycle callbacks. Expand an entry for its parameters, return value and example. Paste any one example into a blank project’s <code>main.js</code> and press <kbd>F5</kbd> to run it.</p>
     <p class="hint">A <code>?</code> marks an optional parameter, <code>=</code> gives the default value and <code>...</code> accepts multiple values. Names are case-sensitive. The examples use <code>log</code> to write to the console.</p>
     <div class="api-browser">
     <div class="lookup" hidden>
@@ -205,7 +228,7 @@ function draw() {
         </select></label>
       </div>
       <div class="results">
-        <span aria-live="polite" id="matches">116 entries</span>
+        <span aria-live="polite" id="matches">120 entries</span>
         <button id="clear-search" hidden>Clear filters</button>
         <button id="toggle-entries">Expand all</button>
       </div>
@@ -338,10 +361,80 @@ function draw() {
   </details>
     </div>
 <div class="api-group" data-category="drawing">
-      <h3>Drawing <small>13</small></h3>
-      <p>The screen is 128 × 128 pixels. Coordinates start at (0, 0) in the top left. Rectangles and ellipses take two opposite corners. Rounded rectangles take a top-left corner, a width and a height.</p>
-      <details class="entry" id="api-cls" data-name="cls">
-    <summary><code><b>cls</b>(c = 0)</code><span>Clear the screen and reset the text cursor and clipping area.</span></summary>
+      <h3>Drawing <small>16</small></h3>
+      <p>The default screen is 128 × 128 pixels. Switch to 256 × 256 for a larger canvas. Coordinates start at (0, 0) in the top left. Rectangles and ellipses take two opposite corners. Rounded rectangles take a top-left corner, a width and a height.</p>
+      <details class="entry" id="api-resolution" data-name="resolution">
+    <summary><code><b>resolution</b>(size?)</code><span>Query or switch the drawing resolution. Changing the size resets the viewport, camera, cursor and clip. Each canvas retains its pixels. Sprite sheets and maps keep their dimensions.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-resolution" aria-label="Permalink to resolution"># resolution</a></div>
+      <dl><dt><code>size?</code></dt><dd>Integer. The side length of the square canvas, either 128 or 256. Omit to query the current size.</dd></dl>
+      <h4>Return value</h4><p>The current side length. Invalid sizes return false and leave the screen unchanged.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  resolution(256)
+}
+function draw() {
+  cls(1)
+  rect(0, 0, 255, 255, 9)
+  circfill(192, 192, 16, 10)
+  print(resolution(), 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-viewport" data-name="viewport">
+    <summary><code><b>viewport</b>(x?, y?)</code><span>Move a 128 × 128 window over the 256 × 256 canvas at native pixel size. Drawing and camera coordinates stay unchanged. Mouse positions are relative to the window. Omit both arguments to show the whole canvas.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-viewport" aria-label="Permalink to viewport"># viewport</a></div>
+      <dl><dt><code>x?</code></dt><dd>Number. Left edge, rounded down and limited to 0–128.</dd>
+<dt><code>y?</code></dt><dd>Number. Top edge, rounded down and limited to 0–128. For a 256 × 240 submitted image the visible region stops at 112.</dd></dl>
+      <h4>Return value</h4><p>True on success. Moving the window returns false if the 256 canvas is inactive or a coordinate is invalid.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let x = 64, y = 64
+function init() {
+  resolution(256)
+  cls(1)
+  rectfill(128, 0, 255, 127, 8)
+  rectfill(0, 128, 127, 255, 12)
+  rectfill(128, 128, 255, 255, 10)
+}
+function update(dt) {
+  if (btn('left')) x--
+  if (btn('right')) x++
+  if (btn('up')) y--
+  if (btn('down')) y++
+  x = mid(0, x, 128)
+  y = mid(0, y, 128)
+  viewport(x, y)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-present256" data-name="present256">
+    <summary><code><b>present256</b>(pixels, palette)</code><span>Submit one indexed frame directly. For standard drawing, use resolution(). This call leaves drawing coordinates and canvas contents unchanged.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-present256" aria-label="Permalink to present256"># present256</a></div>
+      <dl><dt><code>pixels</code></dt><dd>Uint8Array. One color index per pixel in row order. Use 256 × 256 or 256 × 240 entries.</dd>
+<dt><code>palette</code></dt><dd>Array of 1 to 256 RGB integers in index order, such as 0xffcc55.</dd></dl>
+      <h4>Return value</h4><p>True if the frame was accepted, false for an invalid format.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>const image = new Uint8Array(256 * 256)
+function init() {
+  for (let y = 96; y &lt; 160; y++) {
+    image.fill(1, y * 256 + 96, y * 256 + 160)
+  }
+}
+function draw() {
+  present256(image, [0x101020, 0xffcc55])
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cls" data-name="cls">
+    <summary><code><b>cls</b>(c = 0)</code><span>Clear the active canvas and reset the text cursor and clipping area.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-cls" aria-label="Permalink to cls"># cls</a></div>
       <dl><dt><code>c = 0</code></dt><dd>Integer. Background color index. Only the low four bits are used.</dd></dl>
@@ -375,12 +468,12 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-pget" data-name="pget">
-    <summary><code><b>pget</b>(x, y)</code><span>Read a screen pixel relative to the camera.</span></summary>
+    <summary><code><b>pget</b>(x, y)</code><span>Read a canvas pixel relative to the camera.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-pget" aria-label="Permalink to pget"># pget</a></div>
       <dl><dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
 <dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd></dl>
-      <h4>Return value</h4><p>The stored color index (0–15), or 0 outside the screen.</p>
+      <h4>Return value</h4><p>The stored color index (0–15), or 0 outside the canvas.</p>
       <div class="sample">
         <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
         <pre><code>function draw() {
@@ -590,9 +683,9 @@ function draw() {
     </div>
 <div class="api-group" data-category="state">
       <h3>Color & camera <small>9</small></h3>
-      <p>Pen, camera, clipping and palette settings can persist across frames. Call camera() to return to screen coordinates before drawing a score or menu.</p>
+      <p>Pen, camera, clipping and palette settings can persist across frames. Call camera() to return to canvas coordinates before drawing a score or menu.</p>
       <details class="entry" id="api-camera" data-name="camera">
-    <summary><code><b>camera</b>(x = 0, y = 0)</code><span>Place world position (x, y) at the top left of the screen.</span></summary>
+    <summary><code><b>camera</b>(x = 0, y = 0)</code><span>Place world position (x, y) at the top left of the canvas.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-camera" aria-label="Permalink to camera"># camera</a></div>
       <dl><dt><code>x = 0</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
@@ -611,13 +704,13 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-clip" data-name="clip">
-    <summary><code><b>clip</b>(x = 0, y = 0, w = 128, h = 128, intersect = false)</code><span>Limit drawing to a screen rectangle. Call clip() to restore the full screen.</span></summary>
+    <summary><code><b>clip</b>(x = 0, y = 0, w?, h?, intersect = false)</code><span>Limit drawing to a rectangle on the canvas. Width and height default to the current canvas size. Call clip() to remove clipping.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-clip" aria-label="Permalink to clip"># clip</a></div>
       <dl><dt><code>x = 0</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
 <dt><code>y = 0</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
-<dt><code>w = 128</code></dt><dd>Number. Width of the clipping area in pixels.</dd>
-<dt><code>h = 128</code></dt><dd>Number. Height of the clipping area in pixels.</dd>
+<dt><code>w?</code></dt><dd>Number. Width of the clipping area in pixels.</dd>
+<dt><code>h?</code></dt><dd>Number. Height of the clipping area in pixels.</dd>
 <dt><code>intersect = false</code></dt><dd>Boolean. Use true to intersect with the previous area or false to replace it.</dd></dl>
       <h4>Return value</h4><p>The previous clipping bounds as [left, top, right, bottom]. The right and bottom edges are excluded.</p>
       <div class="sample">
@@ -912,7 +1005,7 @@ function draw() {
     </div>
 <div class="api-group" data-category="maps">
       <h3>Maps & tiles <small>8</small></h3>
-      <p>Map positions use cells, while screen coordinates use pixels. Each cell covers 8 × 8 pixels. A map index selects a map. A tile index selects a sprite.</p>
+      <p>Map positions use cells, while canvas coordinates use pixels. Each cell covers 8 × 8 pixels. A map index selects a map. A tile index selects a sprite.</p>
       <details class="entry" id="api-mapbank" data-name="mapbank">
     <summary><code><b>mapbank</b>(i?)</code><span>Read or change the active map.</span></summary>
     <div class="reference">
@@ -1140,7 +1233,7 @@ function draw() {
 <dt><code>16–19 / 20–23</code></dt><dd>Sound IDs and step indices for channels 0–3. Idle channels return -1. Indices 46–49 and 50–53 are aliases.</dd>
 <dt><code>24 / 25 / 26</code></dt><dd>Current music pattern (-1 if idle), number of patterns played and 60 Hz ticks elapsed in this pattern. Indices 54–56 are aliases.</dd>
 <dt><code>30 / 31</code></dt><dd>Whether the keyboard queue has text, and the next character removed from the queue. An empty queue yields an empty string.</dd>
-<dt><code>32 / 33 / 34 / 36</code></dt><dd>Mouse x, mouse y, button mask and accumulated scroll amount for this update.</dd>
+<dt><code>32 / 33 / 34 / 36</code></dt><dd>Mouse x and y relative to the viewport, button mask and accumulated scroll amount for this update.</dd>
 <dt><code>57</code></dt><dd>Whether a music track is playing.</dd>
 <dt><code>80–85 / 90–95</code></dt><dd>UTC and local time, respectively. Each range gives year, month, day, hour, minute and second. Months start at 1.</dd>
 <dt><code>100 / 110</code></dt><dd>Index 100 always returns null. Index 110 reports whether single-frame mode is enabled.</dd></dl>
@@ -1186,9 +1279,29 @@ function draw() {
   </details>
     </div>
 <div class="api-group" data-category="audio">
-      <h3>Sound & music <small>12</small></h3>
+      <h3>Sound & music <small>13</small></h3>
       <p>A sound effect consists of steps. A music pattern assigns an effect to each channel. Effects and patterns created in code last for the current run.</p>
-      <details class="entry" id="api-sfx" data-name="sfx">
+      <details class="entry" id="api-pcm" data-name="pcm">
+    <summary><code><b>pcm</b>(samples)</code><span>Submit a block of mono audio at 48 kHz. The last call in each frame takes effect. Press Z in the example to play a 0.1-second beep.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-pcm" aria-label="Permalink to pcm"># pcm</a></div>
+      <dl><dt><code>samples</code></dt><dd>Float32Array of 800 samples with values from −1 to 1.</dd></dl>
+      <h4>Return value</h4><p>True for a valid block at 60 frames per second, otherwise false.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let left = 0
+function update(dt) {
+  if (btnp('z')) left = 4800
+  const samples = new Float32Array(800)
+  for (let i = 0; i &lt; 800 &amp;&amp; left &gt; 0; i++, left--) {
+    samples[i] = Math.sin(left * Math.PI / 50) * 0.15 * left / 4800
+  }
+  pcm(samples)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfx" data-name="sfx">
     <summary><code><b>sfx</b>(id, channel = -1, offset = 0, count?, tempo = 0)</code><span>Play a sound effect, play a range of steps or control playback.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-sfx" aria-label="Permalink to sfx"># sfx</a></div>

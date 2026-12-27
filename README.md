@@ -4,9 +4,11 @@
 
 pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、精灵、地图、音效和音乐都可以保存在同一张 `.pp` 卡带里。打开应用即可新建项目，按 F5 运行，按 Esc 返回编辑器。
 
-[在线试玩《方块》](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp)。空格旋转，↑ 直落，R 暂存。网页版按 Esc 暂停，桌面版 1.0.2 按 P 暂停。
+[1.1.0 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.1.0) 新增 256 × 256 画布、独立视窗和连续 PCM 音频。默认画布仍为 128 × 128。[拖动视窗试一试](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)。
 
-[在线试玩《贪吃蛇》](https://kmmoonlight.github.io/pico-pro-site/play/snake.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp)。按方向键或滑动转向，按住空格加速。网页版按 Esc 暂停，桌面版 1.0.2 按 P 暂停。
+[在线试玩《方块》](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp)。空格旋转，↑ 直落，R 暂存。网页版和桌面版 1.1.0 都可按 Esc 或 P 暂停。
+
+[在线试玩《贪吃蛇》](https://kmmoonlight.github.io/pico-pro-site/play/snake.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp)。按方向键或滑动转向，按住空格加速。网页版和桌面版 1.1.0 都可按 Esc 或 P 暂停。
 
 - Windows x64　解压 ZIP 后运行 `pico-pro.exe`。应用未签名。
 - macOS（Apple 芯片）　打开 DMG 并将应用拖到“应用程序”，也可下载 ZIP。两个安装包中的应用均已使用 Developer ID 签名并通过 Apple 公证。
@@ -18,9 +20,11 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 pico-pro is a fantasy console for making pixel games in JavaScript. A single `.pp` cartridge holds your code, sprites, maps, sound effects and music. Launch the app to start a project, press F5 to run it and Esc to return to the editor.
 
-[Play Blocks](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp). Press Space to rotate, ↑ to drop and R to hold. Pause with Esc in the browser or P in desktop version 1.0.2.
+[Version 1.1.0](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.1.0) adds a 256 × 256 canvas, an independent viewport and streaming PCM audio. The default canvas remains 128 × 128. [Try the interactive demo](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display).
 
-[Play Snake](https://kmmoonlight.github.io/pico-pro-site/play/snake.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp). Use the arrow keys or swipe to turn. Hold Space to speed up. Pause with Esc in the browser or P in desktop version 1.0.2.
+[Play Blocks](https://kmmoonlight.github.io/pico-pro-site/play/blocks.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/blocks.pp). Press Space to rotate, ↑ to drop and R to hold. Press Esc or P to pause online or in desktop version 1.1.0.
+
+[Play Snake](https://kmmoonlight.github.io/pico-pro-site/play/snake.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/snake.pp). Use the arrow keys or swipe to turn. Hold Space to speed up. Press Esc or P to pause online or in desktop version 1.1.0.
 
 - **Windows x64** · Unzip the archive and launch `pico-pro.exe`. The executable is unsigned.
 - **macOS (Apple silicon)** · Open the DMG and drag the app into Applications, or unzip the ZIP. Both downloads contain the same Developer ID–signed app, notarized by Apple.

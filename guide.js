@@ -124,3 +124,88 @@ document.addEventListener('click', event => {
   if (link && link.hash === location.hash) revealEntry()
 })
 revealEntry()
+
+// Both views read the same pixels. The highlight only belongs on the overview.
+function setupViewportDemo() {
+  const demo = document.querySelector('.view-demo')
+  if (!demo) return
+  const map = demo.querySelector('#pan-map')
+  const overview = map.getContext('2d')
+  const visible = demo.querySelector('#pan-output').getContext('2d')
+  const scene = document.createElement('canvas')
+  scene.width = scene.height = 256
+  const ctx = scene.getContext('2d')
+  if (!ctx || !visible || !overview) return
+
+  const tiles = [
+    ['#522a57', '#ff668d', ['.##..##.', '########', '########', '########', '.######.', '..####..', '...##...']],
+    ['#253571', '#ffd571', ['...##...', '...##...', '########', '.######.', '..####..', '.######.', '.##..##.']],
+    ['#13464a', '#64f4bd', ['...##...', '..####..', '.######.', '..####..', '.######.', '########', '...##...']],
+    ['#3c2a75', '#77dafa', ['..####..', '.######.', '########', '########', '.######.', '..####..', '...##...']]
+  ]
+  tiles.forEach(([base, ink, rows], index) => {
+    const ox = index % 2 * 128, oy = Math.floor(index / 2) * 128
+    ctx.fillStyle = base
+    ctx.fillRect(ox, oy, 128, 128)
+    ctx.fillStyle = '#ffffff36'
+    for (let i = 8; i < 128; i += 16) {
+      for (let j = 8; j < 128; j += 16) ctx.fillRect(ox+i, oy+j, 2, 2)
+    }
+    const x0 = ox ? 144 : 80, y0 = oy ? 144 : 80
+    for (const shadow of [true, false]) {
+      ctx.fillStyle = shadow ? '#100e26' : ink
+      rows.forEach((row, j) => [...row].forEach((pixel, i) => {
+        if (pixel === '#') ctx.fillRect(x0+i*4, y0+j*4+(shadow ? 4 : 0), 4, 4)
+      }))
+    }
+    ctx.fillStyle = '#ffffffb0'
+    ctx.fillRect(x0+8, y0+4, 4, 4)
+  })
+
+  const output = demo.querySelector('output')
+  let x, y
+  const clamp = n => Math.max(0, Math.min(128, Math.floor(n)))
+  function pan(left, top) {
+    x = clamp(left)
+    y = clamp(top)
+    visible.drawImage(scene, x, y, 128, 128, 0, 0, 128, 128)
+    overview.drawImage(scene, 0, 0)
+    overview.fillStyle = '#05041b88'
+    overview.fillRect(0, 0, 256, 256)
+    overview.drawImage(visible.canvas, x, y)
+    overview.strokeStyle = '#fff'
+    overview.lineWidth = 2
+    overview.strokeRect(x+1, y+1, 126, 126)
+    output.value = `viewport(${x}, ${y})`
+  }
+
+  function position(event) {
+    const box = map.getBoundingClientRect()
+    return [(event.clientX-box.left)*256/box.width, (event.clientY-box.top)*256/box.height]
+  }
+  let dx, dy
+  map.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return
+    const [px, py] = position(event)
+    const inside = px >= x && px < x+128 && py >= y && py < y+128
+    dx = inside ? px-x : 64
+    dy = inside ? py-y : 64
+    map.setPointerCapture(event.pointerId)
+    pan(px-dx, py-dy)
+  })
+  map.addEventListener('pointermove', event => {
+    if (!event.isPrimary || !map.hasPointerCapture(event.pointerId)) return
+    const [px, py] = position(event)
+    pan(px-dx, py-dy)
+  })
+  map.addEventListener('keydown', event => {
+    const delta = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[event.key]
+    if (!delta) return
+    event.preventDefault()
+    pan(x+delta[0], y+delta[1])
+  })
+  demo.querySelector('button').addEventListener('click', () => pan(64, 64))
+  pan(64, 64)
+  demo.hidden = false
+}
+setupViewportDemo()

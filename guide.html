@@ -59,6 +59,7 @@
       <strong>指南目录</strong>
       <a href="#start">安装与新建</a>
       <a href="#code">编写与运行</a>
+      <a href="#display">画布与视窗</a>
       <a href="#art">精灵与地图</a>
       <a href="#sound">音效与音乐</a>
       <a href="#save">保存与打开</a>
@@ -69,7 +70,7 @@
     <article>
       <div class="title">
         <h1>pico-pro 使用指南</h1>
-        <span>v1.0.2</span>
+        <span>v1.1.0</span>
       </div>
       <p class="lead">从一个能用方向键控制的小球开始，做出第一张 <code>.pp</code> 卡带。代码、图像、地图和声音都保存在这一个文件里。</p>
       <p class="quick-api">查找函数用法？<a href="#api">浏览 pico-pro API 文档</a>，或直接查看 <a href="#api-btn">btn()</a>、<a href="#api-spr">spr()</a>、<a href="#api-circfill">circfill()</a>。</p>
@@ -111,6 +112,27 @@ function draw() {
         <p><a href="#api-update">update(dt)</a> 负责更新位置，<code>dt</code> 是这一帧经过的秒数。<a href="#api-btn">btn()</a> 检测持续按住的方向键，<a href="#api-btnp">btnp()</a> 检测按下 Z 键的时刻。<a href="#api-mid">mid()</a> 把球心限制在画面内。<a href="#api-draw">draw()</a> 每帧先用 <a href="#api-cls">cls(1)</a> 清屏，再用 <a href="#api-circfill">circfill()</a> 画半径为 5 的实心圆。</p>
         <p class="try">试一试　把两处 <code>60 * dt</code> 改成 <code>90 * dt</code>，再按 <kbd>F5</kbd>，小球会移动得更快。</p>
       </section>
+      <section id="display">
+        <h2>画布与视窗</h2>
+        <p>新卡带默认使用 128 × 128 画布。在 <code>init()</code> 中调用 <a href="#api-resolution">resolution(256)</a>，就能绘制并显示完整的 256 × 256 画面。下图的四块颜色区域共用一套连续坐标。</p>
+        <p>调用 <a href="#api-viewport">viewport(x, y)</a>，可按原像素显示其中 128 × 128 的区域。视窗左上角的横纵坐标都在 0 到 128 之间。调用 <code>viewport()</code> 恢复整幅显示，调用 <code>resolution(128)</code> 则切回小画布。</p>
+        <div class="view-demo" hidden>
+          <p id="pan-help">拖动白框或点按画布，也可以选中画布后按方向键移动视窗。</p>
+          <div class="view-pair">
+            <figure>
+              <canvas id="pan-map" width="256" height="256" tabindex="0" aria-label="移动视窗" aria-describedby="pan-help"></canvas>
+              <figcaption>画布 · 256 × 256</figcaption>
+            </figure>
+            <figure>
+              <canvas id="pan-output" width="128" height="128" aria-label="视窗内的画面"></canvas>
+              <figcaption>视窗 · 128 × 128</figcaption>
+            </figure>
+          </div>
+          <div class="view-controls"><output for="pan-map"></output><button type="button">居中</button></div>
+        </div>
+        <p><a href="#api-camera">camera()</a> 改变绘制位置，移动视窗只改变可见区域。例如，设置 <code>viewport(64, 64)</code> 后，<code>resolution()</code> 仍返回 256。若 <a href="#api-stat">stat(32) 和 stat(33)</a> 读出的鼠标位置是 (10, 20)，对应的画布坐标就是 (74, 84)。</p>
+        <p>如果已经准备好索引色图像和调色板，可用 <a href="#api-present256">present256()</a> 直接提交整帧画面。</p>
+      </section>
       <section id="art">
         <h2>精灵与地图</h2>
         <p>先画一块可以反复使用的图案，再把它铺到地图上。下方截图来自示例项目，点击可查看原图。</p>
@@ -136,6 +158,7 @@ function draw() {
           <p>给小球加一个复位音效。在 <code>update(dt)</code> 中，把处理 Z 键的那一行换成 <code>if (btnp('z')) { x = 64; sfx(0) }</code>。</p>
           <h3><kbd>⌘ 5</kbd> 编排音乐</h3>
           <p>在各段落的声道格中选择音效编号，按空格试听。要在启动时从第 0 段开始播放，在脚本顶层添加 <code>function init() { music(0) }</code>。</p>
+          <p>要连续播放自己生成的声音，在每秒 60 帧的模式下，每帧调用一次 <a href="#api-pcm">pcm(samples)</a>，传入包含 800 个采样的 <code>Float32Array</code>。采样率为 48 kHz，单声道。</p>
         </div>
         <figure>
           <a href="images/sfx.png"><img loading="lazy" src="images/sfx.png" alt="音效编辑器的音高网格和音量条"></a>
@@ -169,7 +192,7 @@ function draw() {
           <dt><kbd>⌘ T</kbd> / <kbd>Ctrl Tab</kbd></dt><dd>新建脚本标签或切换到下一页脚本。</dd>
           <dt><kbd>⌘ F</kbd> / <kbd>⌘ ⇧ F</kbd></dt><dd>在当前脚本或全部脚本中查找。</dd>
           <dt><kbd>F5</kbd> / <kbd>⌘ R</kbd></dt><dd>运行或重新开始。</dd>
-          <dt><kbd>Esc</kbd></dt><dd>运行中返回编辑器，在编辑器中打开控制台，在控制台中返回编辑器。</dd>
+          <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>按 P 暂停或继续，Esc 默认返回编辑器。《方块》和《贪吃蛇》等将 <code>pause_on_escape</code> 设为 <code>true</code> 的卡带也可用 Esc 暂停，此时按 <kbd>Shift + Esc</kbd> 返回编辑器。在编辑器中按 Esc 可打开或关闭控制台。</dd>
           <dt><kbd>F6</kbd> / <kbd>F7</kbd></dt><dd>运行时截图或开始、停止 GIF 录制。用控制台命令 <code>shots</code> 查看文件。</dd>
           <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>运行时切换逐帧模式，或前进一帧。</dd>
         </dl>
@@ -177,7 +200,7 @@ function draw() {
       </section>
       <section id="api" aria-label="pico-pro API 文档">
         <h2>pico-pro API 文档</h2>
-    <p>这里列出 109 个公开函数和 7 个生命周期回调。展开条目查看参数、返回值和示例。每个示例都可以单独粘贴到空白项目的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。</p>
+    <p>这里列出 113 个公开函数和 7 个生命周期回调。展开条目查看参数、返回值和示例。每个示例都可以单独粘贴到空白项目的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。</p>
     <p class="hint">参数名后面的 <code>?</code> 表示可省略，<code>=</code> 后面是默认值，<code>...</code> 表示可传多个值。函数名区分大小写。示例中的 <code>log</code> 把结果写到控制台。</p>
     <div class="api-browser">
     <div class="lookup" hidden>
@@ -205,7 +228,7 @@ function draw() {
         </select></label>
       </div>
       <div class="results">
-        <span aria-live="polite" id="matches">共 116 项</span>
+        <span aria-live="polite" id="matches">共 120 项</span>
         <button id="clear-search" hidden>清除筛选</button>
         <button id="toggle-entries">全部展开</button>
       </div>
@@ -338,10 +361,80 @@ function draw() {
   </details>
     </div>
 <div class="api-group" data-category="drawing">
-      <h3>基础绘图 <small>13</small></h3>
-      <p>画面为 128 × 128 像素，左上角为 (0, 0)。矩形和椭圆使用两个对角点，圆角矩形使用左上角和宽高。</p>
-      <details class="entry" id="api-cls" data-name="cls">
-    <summary><code><b>cls</b>(c = 0)</code><span>清空整个画面，同时复位文本光标和裁剪框。</span></summary>
+      <h3>基础绘图 <small>16</small></h3>
+      <p>默认画面为 128 × 128 像素，可切换为 256 × 256。左上角为 (0, 0)。矩形和椭圆使用两个对角点，圆角矩形使用左上角和宽高。</p>
+      <details class="entry" id="api-resolution" data-name="resolution">
+    <summary><code><b>resolution</b>(size?)</code><span>查询或切换当前卡带的绘图分辨率。实际改变尺寸时视窗、相机、光标和裁剪区域复位，两种画布各自保留像素。精灵表和地图尺寸不变。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-resolution" aria-label="resolution 的固定链接"># resolution</a></div>
+      <dl><dt><code>size?</code></dt><dd>整数。128 或 256，表示正方形画布的边长。省略则只查询。</dd></dl>
+      <h4>返回值</h4><p>当前边长。参数无效时返回 false，画面保持不变。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>function init() {
+  resolution(256)
+}
+function draw() {
+  cls(1)
+  rect(0, 0, 255, 255, 9)
+  circfill(192, 192, 16, 10)
+  print(resolution(), 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-viewport" data-name="viewport">
+    <summary><code><b>viewport</b>(x?, y?)</code><span>在 256 × 256 画布上移动 128 × 128 视窗，逐像素显示选区。绘图和相机坐标不变，鼠标位置相对于视窗。省略两个参数恢复整幅显示。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-viewport" aria-label="viewport 的固定链接"># viewport</a></div>
+      <dl><dt><code>x?</code></dt><dd>数值。视窗左上角的横坐标，向下取整后限制在 0 到 128。</dd>
+<dt><code>y?</code></dt><dd>数值。左上角的纵坐标，取整和范围同 x。提交 256 × 240 的图像时显示区域最多下移 112 像素。</dd></dl>
+      <h4>返回值</h4><p>成功返回 true。未启用 256 画布或坐标无效时，移动请求返回 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let x = 64, y = 64
+function init() {
+  resolution(256)
+  cls(1)
+  rectfill(128, 0, 255, 127, 8)
+  rectfill(0, 128, 127, 255, 12)
+  rectfill(128, 128, 255, 255, 10)
+}
+function update(dt) {
+  if (btn('left')) x--
+  if (btn('right')) x++
+  if (btn('up')) y--
+  if (btn('down')) y++
+  x = mid(0, x, 128)
+  y = mid(0, y, 128)
+  viewport(x, y)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-present256" data-name="present256">
+    <summary><code><b>present256</b>(pixels, palette)</code><span>直接提交当前帧的索引色图像。常规绘图只需使用 resolution()。此函数不改变绘图坐标或画布内容。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-present256" aria-label="present256 的固定链接"># present256</a></div>
+      <dl><dt><code>pixels</code></dt><dd>Uint8Array。按行排列，每个字节是一个颜色索引。长度为 256 × 256 或 256 × 240。</dd>
+<dt><code>palette</code></dt><dd>数组。按索引排列的 1 至 256 个 RGB 整数，如 0xffcc55。</dd></dl>
+      <h4>返回值</h4><p>接受本帧时返回 true，格式不符时返回 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>const image = new Uint8Array(256 * 256)
+function init() {
+  for (let y = 96; y &lt; 160; y++) {
+    image.fill(1, y * 256 + 96, y * 256 + 160)
+  }
+}
+function draw() {
+  present256(image, [0x101020, 0xffcc55])
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cls" data-name="cls">
+    <summary><code><b>cls</b>(c = 0)</code><span>清空当前画布，同时复位文本光标和裁剪框。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-cls" aria-label="cls 的固定链接"># cls</a></div>
       <dl><dt><code>c = 0</code></dt><dd>整数。背景色号，取低 4 位。</dd></dl>
@@ -375,12 +468,12 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-pget" data-name="pget">
-    <summary><code><b>pget</b>(x, y)</code><span>读取画面像素，坐标受 camera 影响。</span></summary>
+    <summary><code><b>pget</b>(x, y)</code><span>读取画布像素，坐标受 camera 影响。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-pget" aria-label="pget 的固定链接"># pget</a></div>
       <dl><dt><code>x</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
 <dt><code>y</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd></dl>
-      <h4>返回值</h4><p>数值。画面中存储的色号（0～15），坐标越界时为 0。</p>
+      <h4>返回值</h4><p>数值。画布中存储的色号（0～15），坐标越界时为 0。</p>
       <div class="sample">
         <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
         <pre><code>function draw() {
@@ -590,9 +683,9 @@ function draw() {
     </div>
 <div class="api-group" data-category="state">
       <h3>绘图状态与颜色 <small>9</small></h3>
-      <p>画笔、相机、裁剪和调色板的状态可以跨帧保留。绘制界面前可用 camera() 恢复屏幕坐标。</p>
+      <p>画笔、相机、裁剪和调色板的状态可以跨帧保留。绘制界面前可用 camera() 恢复画布坐标。</p>
       <details class="entry" id="api-camera" data-name="camera">
-    <summary><code><b>camera</b>(x = 0, y = 0)</code><span>将世界坐标 (x, y) 放在屏幕左上角。</span></summary>
+    <summary><code><b>camera</b>(x = 0, y = 0)</code><span>将世界坐标 (x, y) 放在画布左上角。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-camera" aria-label="camera 的固定链接"># camera</a></div>
       <dl><dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
@@ -611,13 +704,13 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-clip" data-name="clip">
-    <summary><code><b>clip</b>(x = 0, y = 0, w = 128, h = 128, intersect = false)</code><span>将绘制限制在屏幕上的矩形区域。调用 clip() 恢复全屏。</span></summary>
+    <summary><code><b>clip</b>(x = 0, y = 0, w?, h?, intersect = false)</code><span>将绘制限制在画布上的矩形区域。宽高默认取当前画布边长。调用 clip() 解除裁剪。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-clip" aria-label="clip 的固定链接"># clip</a></div>
       <dl><dt><code>x = 0</code></dt><dd>数值。横坐标，单位为像素，向右递增。</dd>
 <dt><code>y = 0</code></dt><dd>数值。纵坐标，单位为像素，向下递增。</dd>
-<dt><code>w = 128</code></dt><dd>数值。裁剪区域宽度（像素）。</dd>
-<dt><code>h = 128</code></dt><dd>数值。裁剪区域高度（像素）。</dd>
+<dt><code>w?</code></dt><dd>数值。裁剪区域宽度（像素）。</dd>
+<dt><code>h?</code></dt><dd>数值。裁剪区域高度（像素）。</dd>
 <dt><code>intersect = false</code></dt><dd>布尔值。true 表示与原区域取交集，false 表示替换。</dd></dl>
       <h4>返回值</h4><p>数组。原裁剪框 [左, 上, 右, 下]，右边和下边不包含在内。</p>
       <div class="sample">
@@ -912,7 +1005,7 @@ function draw() {
     </div>
 <div class="api-group" data-category="maps">
       <h3>地图与图块 <small>8</small></h3>
-      <p>地图坐标以格为单位，屏幕坐标以像素为单位。每格对应 8 × 8 像素。地图编号和图块编号是不同的索引。</p>
+      <p>地图坐标以格为单位，画布坐标以像素为单位。每格对应 8 × 8 像素。地图编号和图块编号是不同的索引。</p>
       <details class="entry" id="api-mapbank" data-name="mapbank">
     <summary><code><b>mapbank</b>(i?)</code><span>查询或切换当前地图。</span></summary>
     <div class="reference">
@@ -1014,7 +1107,7 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-map" data-name="map">
-    <summary><code><b>map</b>(mx = 0, my = 0, x = 0, y = 0, w?, h?, layer = 0, world?)</code><span>把地图区域绘制到屏幕，默认跳过 0 号图块。</span></summary>
+    <summary><code><b>map</b>(mx = 0, my = 0, x = 0, y = 0, w?, h?, layer = 0, world?)</code><span>把地图区域绘制到画布，默认跳过 0 号图块。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-map" aria-label="map 的固定链接"># map</a></div>
       <dl><dt><code>mx = 0</code></dt><dd>非负整数。地图列号，从 0 开始，单位为格。</dd>
@@ -1042,7 +1135,7 @@ function draw() {
     </div>
   </details>
 <details class="entry" id="api-tline" data-name="tline">
-    <summary><code><b>tline</b>(x, y, r, b, mx, my, dx = 0.125, dy = 0, layer = 0)</code><span>沿一条屏幕线段从当前地图采样纹理。</span></summary>
+    <summary><code><b>tline</b>(x, y, r, b, mx, my, dx = 0.125, dy = 0, layer = 0)</code><span>沿画布上的一条线段从当前地图采样纹理。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-tline" aria-label="tline 的固定链接"># tline</a></div>
       <dl><dt><code>x</code></dt><dd>数值。第一个端点的横坐标（像素）。</dd>
@@ -1140,7 +1233,7 @@ function draw() {
 <dt><code>16～19 / 20～23</code></dt><dd>声道 0～3 的音效编号 / 步号，空闲为 -1。46～49 和 50～53 分别是别名。</dd>
 <dt><code>24 / 25 / 26</code></dt><dd>当前音乐段编号（无则 -1）/ 已播放段数 / 当前段已经过的 60 Hz 周期数。54～56 为别名。</dd>
 <dt><code>30 / 31</code></dt><dd>键盘队列是否非空 / 取出一个字符，队列空时返回空字符串。</dd>
-<dt><code>32 / 33 / 34 / 36</code></dt><dd>鼠标横坐标 / 纵坐标 / 按钮掩码 / 本次更新累计的滚轮量。</dd>
+<dt><code>32 / 33 / 34 / 36</code></dt><dd>鼠标相对视窗的横坐标 / 纵坐标 / 按钮掩码 / 本次更新累计的滚轮量。</dd>
 <dt><code>57</code></dt><dd>音乐轨道是否处于播放状态。</dd>
 <dt><code>80～85 / 90～95</code></dt><dd>UTC / 本地时间，依次为年、月、日、时、分、秒。月份从 1 开始。</dd>
 <dt><code>100 / 110</code></dt><dd>固定返回 null / 是否开启逐帧模式。</dd></dl>
@@ -1186,9 +1279,29 @@ function draw() {
   </details>
     </div>
 <div class="api-group" data-category="audio">
-      <h3>音效与音乐 <small>12</small></h3>
+      <h3>音效与音乐 <small>13</small></h3>
       <p>一个音效由若干步组成，音乐段落为每个声道指定一个音效。运行时创建的音效和段落只影响本次运行。</p>
-      <details class="entry" id="api-sfx" data-name="sfx">
+      <details class="entry" id="api-pcm" data-name="pcm">
+    <summary><code><b>pcm</b>(samples)</code><span>每帧提交一个 48 kHz 单声道音频块。同一帧以最后一次提交为准。示例中按 Z 播放 0.1 秒的提示音。</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>参数</h4><a href="#api-pcm" aria-label="pcm 的固定链接"># pcm</a></div>
+      <dl><dt><code>samples</code></dt><dd>Float32Array。长度为 800，每个样本取值在 −1 和 1 之间。</dd></dl>
+      <h4>返回值</h4><p>格式正确且运行在 60 帧模式时返回 true，否则返回 false。</p>
+      <div class="sample">
+        <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
+        <pre><code>let left = 0
+function update(dt) {
+  if (btnp('z')) left = 4800
+  const samples = new Float32Array(800)
+  for (let i = 0; i &lt; 800 &amp;&amp; left &gt; 0; i++, left--) {
+    samples[i] = Math.sin(left * Math.PI / 50) * 0.15 * left / 4800
+  }
+  pcm(samples)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfx" data-name="sfx">
     <summary><code><b>sfx</b>(id, channel = -1, offset = 0, count?, tempo = 0)</code><span>播放整段音效、截取部分步数，或控制正在播放的音效。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-sfx" aria-label="sfx 的固定链接"># sfx</a></div>

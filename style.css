@@ -92,6 +92,8 @@ h1 svg { width: min(43vw, 565px); height: auto; max-width: 100%; filter: drop-sh
   display: flex; align-items: center; gap: 12px; margin-top: 24px;
   color: #b4aacd; font: .91rem var(--mono);
 }
+.version a { color: #ff89a6; text-decoration: underline; text-underline-offset: .22em; }
+.version a:hover { color: var(--white); }
 .version i { width: 4px; height: 4px; background: #86799e; }
 h2 { gap: 14px; font-size: clamp(1.6rem, 2vw, 2rem); letter-spacing: .03em; line-height: 1.4; }
 h2 svg { color: var(--pink); width: 1.32em; height: 1em; }
