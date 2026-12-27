@@ -8,6 +8,9 @@
   <meta name="description" content="下载 pico-pro，用 JavaScript 创作像素游戏。在线试玩暮色公路、云间灯火等十款游戏，下载可编辑的 .pp 卡带。">
   <meta property="og:image" content="https://kmmoonlight.github.io/pico-pro-site/images/night.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="index.html">
+  <link rel="alternate" hreflang="en" href="index.en.html">
+  <script src="language.js"></script>
   <link rel="preload" as="image" href="images/night.webp">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -50,6 +53,9 @@
         <a class="repo" href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener" aria-label="GitHub">
           <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
         </a>
+        <a class="language" href="index.en.html" lang="en" hreflang="en" aria-label="Switch to English" title="Switch to English">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></g></svg>EN
+        </a>
       </nav>
     </div>
   </header>
@@ -77,11 +83,11 @@
       <div class="toolbar">
         <h2 id="library"><svg aria-hidden="true"><use href="#controller"/></svg>复刻游戏厅<span class="count" aria-live="polite">10</span></h2>
         <div class="filters" role="group" aria-label="按游戏类型筛选">
-          <button aria-pressed="true">全部</button>
-          <button aria-pressed="false">街机</button>
-          <button aria-pressed="false">动作</button>
-          <button aria-pressed="false">射击</button>
-          <button aria-pressed="false">益智</button>
+          <button data-genre="all" aria-pressed="true">全部</button>
+          <button data-genre="arcade" aria-pressed="false">街机</button>
+          <button data-genre="action" aria-pressed="false">动作</button>
+          <button data-genre="shooter" aria-pressed="false">射击</button>
+          <button data-genre="puzzle" aria-pressed="false">益智</button>
         </div>
       </div>
       <noscript>请启用 JavaScript 试玩游戏，或<a href="https://github.com/KMMoonlight/pico-pro-site/releases/latest">下载桌面版</a>。</noscript>

@@ -1,5 +1,6 @@
 'use strict'
 
+const english = document.documentElement.lang === 'en'
 const chapters = [...document.querySelectorAll('.manual aside a')].map(link => ({
   link, section: document.querySelector(link.hash)
 }))
@@ -20,21 +21,22 @@ addEventListener('resize', currentChapter)
 for (const copy of document.querySelectorAll('.sample button')) {
   const example = copy.closest('.sample').querySelector('pre code')
   copy.hidden = false
+  const normal = copy.textContent
   let reset
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(example.textContent)
-      copy.textContent = '已复制'
+      copy.textContent = english ? 'Copied' : '已复制'
     } catch {
       const range = document.createRange()
       range.selectNodeContents(example)
       const selection = getSelection()
       selection.removeAllRanges()
       selection.addRange(range)
-      copy.textContent = '已选中，请手动复制'
+      copy.textContent = english ? 'Selected. Copy manually.' : '已选中，请手动复制'
     }
     clearTimeout(reset)
-    reset = setTimeout(() => { copy.textContent = '复制代码' }, 2400)
+    reset = setTimeout(() => { copy.textContent = normal }, 2400)
   })
 }
 
@@ -54,7 +56,8 @@ const entries = [...api.querySelectorAll('.entry')].map(entry => ({
 }))
 let visible = []
 function updateToggle() {
-  toggleEntries.textContent = visible.every(item => item.entry.open) ? '全部收起' : '全部展开'
+  const expanded = visible.every(item => item.entry.open)
+  toggleEntries.textContent = english ? (expanded ? 'Collapse all' : 'Expand all') : (expanded ? '全部收起' : '全部展开')
 }
 function filterEntries() {
   const input = query.value.trim().toLowerCase()
@@ -67,7 +70,7 @@ function filterEntries() {
   for (const item of entries) item.entry.hidden = !selected.has(item)
   for (const group of groups) group.hidden = !group.querySelector('.entry:not([hidden])')
   if (term && visible.length === 1) visible[0].entry.open = true
-  matches.textContent = '共 ' + visible.length + ' 项'
+  matches.textContent = english ? (visible.length === 1 ? '1 entry' : visible.length + ' entries') : '共 ' + visible.length + ' 项'
   document.getElementById('no-match').hidden = visible.length > 0
   clearSearch.hidden = !query.value && !category.value
   toggleEntries.hidden = !visible.length

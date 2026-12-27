@@ -205,3 +205,21 @@
   .lookup { position: static; }
   .entry, .entry summary, .reference .sample button, .entry-title a { scroll-margin-top: 12px; }
 }
+
+html[lang=en] .manual p, html[lang=en] .manual dl { line-height: 1.68; }
+html[lang=en] .manual aside a { padding-inline: 12px; }
+html[lang=en] .manual .sample span { font-size: .9rem; }
+@media (max-width: 1024px) {
+  html[lang=en] .manual aside a { padding-inline: 0; }
+}
+@media (max-width: 700px) {
+  html[lang=en] .finder { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  html[lang=en] .results { gap: 8px; font-size: .875rem; }
+  html[lang=en] .categories select { font-size: .875rem; }
+  html[lang=en] .sample div { padding-inline: 9px; }
+}
+@media (max-width: 365px) {
+  html[lang=en] .search { padding-left: 7px; gap: 4px; }
+  html[lang=en] .search svg { display: none; }
+  html[lang=en] .results { flex-wrap: wrap; }
+}

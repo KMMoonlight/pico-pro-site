@@ -1,0 +1,2273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b20">
+  <title>pico-pro User Guide &amp; JavaScript API</title>
+  <meta name="description" content="Build your first pico-pro game on Mac. Learn the editors, keyboard shortcuts and export options, then explore the JavaScript API with parameters, return values and runnable examples.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="guide.html">
+  <link rel="alternate" hreflang="en" href="guide.en.html">
+  <script src="language.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body id="top">
+
+  <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="pico" fill-rule="evenodd" d="M0 0h6v1h1v5H6v1H3v3H0zM3 2v3h1.5V2zM8 0h6v2h-1.5v6H14v2H8V8h1.5V2H8zM16 0h5v1h1v2h-2.8V2h-1.4v6h1.4V7H22v2h-1v1h-5V9h-1V1h1zM24 0h5v1h1v8h-1v1h-5V9h-1V1h1zM25.7 2v6h1.6V2z"/>
+      <path id="pro" fill-rule="evenodd" d="M31.5 4H37v2.3h-5.5zM38.5 0h6v1h1v5h-1v1h-3v3h-3zM41.5 2v3H43V2zM46.5 0h6v1h1v4h-1v1h-1v1h1v1h1v2h-2.7V8h-1V7h-.6v3h-2.7zM49.2 2v2.5h1.6V2zM55.5 0h5v1h1v8h-1v1h-5V9h-1V1h1zM57.2 2v6h1.6V2z"/>
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M10.5 2h3v10l4-4 2 2-7.5 7.5L4.5 10l2-2 4 4zM2 15h3v4h14v-4h3v7H2z"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 16 16">
+        <path d="M3 1h2v1h2v1h2v1h2v1h2v1h2v4h-2v1h-2v1H9v1H7v1H5v1H3z"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 11 10">
+        <path fill="#ba285f" d="M1 2h4v1h1V2h4v1h1v3h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V3h1z"/>
+        <path fill="#ff527a" d="M1 1h1V0h2v1h1v1h1V1h1V0h2v1h1v1h1v2h-1v1H9v1H8v1H7v1H6v1H5V8H4V7H3V6H2V5H1V4H0V2h1z"/>
+        <path fill="#ffb7c4" d="M2 1h2v1H2v1H1V2h1z"/>
+      </symbol>
+      <symbol id="controller" viewBox="0 0 20 14">
+        <path fill-rule="evenodd" d="M3 1h5v1h4V1h5v1h1v2h1v3h1v6h-1v1h-3v-1h-1v-1h-1v-1H6v1H5v1H4v1H1v-1H0V7h1V4h1V2h1zM5 4v2H3v1.7h2v2h1.7v-2h2V6h-2V4zM15 4v2h2V4zM12 7v2h2V7z"/>
+      </symbol>
+      <symbol id="close" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 3l14 14M3 17 17 3"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path d="M12 .6C5.5.6.3 5.9.3 12.4c0 5.2 3.3 9.6 8 11.1.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11 11 0 0 1 6 0C17.3 5 18.3 5.4 18.3 5.4c.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.7 11.7 0 0 0 8-11.1C23.8 5.9 18.5.6 12 .6Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.en.html" aria-label="pico-pro home">
+        <img src="favicon.svg" alt="" width="36" height="32">
+        <svg viewBox="0 0 61.5 10" aria-hidden="true"><use href="#pico"/><use href="#pro"/></svg>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.en.html">Home</a>
+        <a href="index.en.html#arcade">Arcade</a>
+        <a href="guide.en.html" aria-current="page" title="pico-pro user guide">Guide</a>
+        <a class="repo" href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+        </a>
+        <a class="language" href="guide.html?lang=zh" lang="zh-CN" hreflang="zh-CN" aria-label="切换到中文" title="切换到中文">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></g></svg>中文
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap manual">
+    <aside aria-label="Guide contents">
+      <strong>Contents</strong>
+      <a href="#start">Get started</a>
+      <a href="#code">Write &amp; run</a>
+      <a href="#art">Sprites &amp; maps</a>
+      <a href="#sound">Sound &amp; music</a>
+      <a href="#save">Save &amp; open</a>
+      <a href="#export">Export &amp; share</a>
+      <a href="#help">Shortcuts</a>
+      <a href="#api">API reference</a>
+    </aside>
+    <article>
+      <div class="title">
+        <h1>pico-pro User Guide</h1>
+        <span>macOS · v1.0.2</span>
+      </div>
+      <p class="lead">Make your first <code>.pp</code> cartridge with a ball you can move using the arrow keys. A single cartridge holds your code, sprites, maps and sound.</p>
+      <p class="quick-api">Looking for a function? <a href="#api">Browse the API reference</a> or jump to <a href="#api-btn">btn()</a>, <a href="#api-spr">spr()</a> or <a href="#api-circfill">circfill()</a>.</p>
+      <section id="start" class="split">
+        <div>
+          <h2>Get started</h2>
+          <p>On a Mac with Apple silicon, <a href="https://github.com/KMMoonlight/pico-pro-site/releases/latest">download pico-pro</a>. Open the DMG and drag the app into Applications. If you chose the ZIP file, unzip it first.</p>
+          <p class="hint">This release is ad hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.</p>
+          <p>Launch pico-pro to open a blank project with a single <code>main.js</code> file. If you already have a project open, save with <kbd>⌘ S</kbd> and press <kbd>⌘ N</kbd> to start a new one.</p>
+          <p>Already have a cartridge? Press <kbd>⌘ O</kbd> to open the <code>.pp</code> file, then <kbd>F5</kbd> to run it.</p>
+        </div>
+        <figure>
+          <a href="images/editor.png"><img src="images/editor.png" alt="JavaScript in the pico-pro code editor"></a>
+          <figcaption>Code editor · Click to enlarge</figcaption>
+        </figure>
+      </section>
+      <section id="code">
+        <h2>Write and run your first game</h2>
+        <p>Press <kbd>⌘ 1</kbd> for the code editor and paste this JavaScript into an empty <code>main.js</code> file.</p>
+        <div class="sample">
+          <div><span>main.js</span><button id="copy" hidden>Copy code</button></div>
+          <pre><code id="example">let x = 64
+
+function update(dt) {
+  if (btn('left'))  x -= 60 * dt
+  if (btn('right')) x += 60 * dt
+  x = mid(5, x, 122)
+  if (btnp('z')) x = 64
+}
+
+function draw() {
+  cls(1)
+  circfill(x, 64, 5, 10)
+}</code></pre>
+        </div>
+        <p>Press <kbd>F5</kbd> or <kbd>⌘ R</kbd>. A yellow ball appears on a dark purple background. Hold the left or right arrow to move it. Press <kbd>Z</kbd> to center it, <kbd>P</kbd> to pause or <kbd>Esc</kbd> to return to the editor.</p>
+        <p><a href="#api-update">update(dt)</a> moves the ball. The value <code>dt</code> is the time step in seconds. <a href="#api-btn">btn()</a> checks which arrow key you’re holding, while <a href="#api-btnp">btnp()</a> detects a press of Z. <a href="#api-mid">mid()</a> keeps the center within bounds. Each frame, <a href="#api-draw">draw()</a> clears the screen with <a href="#api-cls">cls(1)</a> and calls <a href="#api-circfill">circfill()</a> to draw a solid circle with a radius of 5 pixels.</p>
+        <p class="try">Try changing both occurrences of <code>60 * dt</code> to <code>90 * dt</code>. Press <kbd>F5</kbd> again to see the ball move faster.</p>
+      </section>
+      <section id="art">
+        <h2>Sprites and maps</h2>
+        <p>Draw a reusable tile, then paint it onto a map. Click any screenshot from the sample project to see it at full size.</p>
+        <div class="pictures">
+          <figure>
+            <a href="images/sprite.png"><img loading="lazy" src="images/sprite.png" alt="Sprite editor with drawing grid, color palette and tile list"></a>
+            <h3><kbd>⌘ 2</kbd> Draw a sprite</h3>
+            <p>Select tile 1 at the bottom, pick a color on the right and draw a character on the left. Left-click to draw, right-click to erase and press <kbd>G</kbd> to toggle the grid.</p>
+          </figure>
+          <figure>
+            <a href="images/map.png"><img loading="lazy" src="images/map.png" alt="A platform made of tiles in the map editor"></a>
+            <h3><kbd>⌘ 3</kbd> Build a map</h3>
+            <p>Choose a tile at the bottom. Click or drag to paint it on the map. Pan with the arrow keys or click the overview on the right to jump to a location.</p>
+          </figure>
+        </div>
+        <p>Back in <code>draw()</code>, add <code>map(0, 0, 0, 0, 16, 16)</code> after <code>cls(1)</code> to draw the top-left 16 × 16 cells. Replace the circle drawing line with <code>spr(1, x - 4, 60)</code> to move your own character with the arrow keys.</p>
+      </section>
+      <section id="sound" class="split">
+        <div>
+          <h2>Sound and music</h2>
+          <h3><kbd>⌘ 4</kbd> Create a sound effect</h3>
+          <p>Select effect 0. Draw pitches on the upper grid and adjust the volume in <code>VOL</code>. Press Space to preview or <kbd>Tab</kbd> to switch to the note table.</p>
+          <p>To play the sound when the ball resets, replace the Z key line in <code>update(dt)</code> with <code>if (btnp('z')) { x = 64; sfx(0) }</code>.</p>
+          <h3><kbd>⌘ 5</kbd> Arrange music</h3>
+          <p>Choose an effect ID in each channel cell of a pattern and press Space to preview. To start at pattern 0 when the game launches, add <code>function init() { music(0) }</code> at the top level of the script.</p>
+        </div>
+        <figure>
+          <a href="images/sfx.png"><img loading="lazy" src="images/sfx.png" alt="Pitch grid and volume bars in the sound effect editor"></a>
+          <figcaption>Sound editor · Pitch and volume</figcaption>
+        </figure>
+      </section>
+      <section id="save">
+        <h2>Save and open cartridges</h2>
+        <dl>
+          <dt>Save a project</dt><dd>Press <kbd>⌘ S</kbd>. The first time, choose a location and a filename such as <code>Ball.pp</code>. Press the same keys to update the cartridge later.</dd>
+          <dt>Keep the original</dt><dd>Press <kbd>⌘ ⇧ S</kbd> to save a copy, then edit the copy.</dd>
+          <dt>Reopen a project</dt><dd>Press <kbd>⌘ O</kbd> to pick a file or <kbd>⌘ L</kbd> to open the cartridge library. Type to filter by name, then press Return.</dd>
+          <dt>Recover edits</dt><dd>In the editor, press <kbd>Esc</kbd>, type <code>folder</code> and press Return. In the app data folder, look for <code>session.pp</code> or <code>backup-*.pp</code>. Save the version you need under a new name.</dd>
+        </dl>
+      </section>
+      <section id="export">
+        <h2>Export and share</h2>
+        <p>Save the project first. Press <kbd>Esc</kbd> in the editor to open the console. Type one of these commands and press Return. The app writes the result to the <code>exports</code> folder and reveals it in Finder.</p>
+        <dl>
+          <dt><code>export html</code></dt><dd>Make a single HTML file that anyone can play in a browser without installing pico-pro.</dd>
+          <dt><code>export pp</code></dt><dd>Save an editable cartridge copy to share with another creator.</dd>
+          <dt><code>export png</code></dt><dd>Embed the entire project in a <code>.pp.png</code> image cartridge. Send the original file. Image compression tools can strip the project data.</dd>
+          <dt><code>export native</code></dt><dd>Build a standalone player for the current operating system. Share the entire folder containing <code>pico-player</code> and <code>game.pp</code>.</dd>
+        </dl>
+      </section>
+      <section id="help">
+        <h2>Keyboard shortcuts</h2>
+        <dl>
+          <dt><kbd>F1</kbd></dt><dd>Open built-in help. Use the left and right arrow keys to turn pages.</dd>
+          <dt><kbd>⌘ 1</kbd> to <kbd>⌘ 5</kbd></dt><dd>Switch to the code, sprite, map, sound effect or music editor, respectively.</dd>
+          <dt><kbd>⌘ T</kbd> / <kbd>Ctrl Tab</kbd></dt><dd>Create a script tab or switch to the next script.</dd>
+          <dt><kbd>⌘ F</kbd> / <kbd>⌘ ⇧ F</kbd></dt><dd>Search the current script or all scripts.</dd>
+          <dt><kbd>F5</kbd> / <kbd>⌘ R</kbd></dt><dd>Run or restart the cartridge.</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Leave a running game for the editor. In the editor, toggle the console.</dd>
+          <dt><kbd>F6</kbd> / <kbd>F7</kbd></dt><dd>Take a screenshot or start and stop GIF recording during play. Use <code>shots</code> in the console to see the files.</dd>
+          <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>Toggle single-frame mode or advance one frame during play.</dd>
+        </dl>
+        <p class="hint">On Mac, ⌘ means Command and ⇧ means Shift. pico-pro also accepts Ctrl in place of ⌘.</p>
+      </section>
+      <section id="api" aria-label="pico-pro API reference">
+        <h2>pico-pro API reference</h2>
+    <p>Explore 109 public functions and 7 lifecycle callbacks. Expand an entry for its parameters, return value and example. Paste any one example into a blank project’s <code>main.js</code> and press <kbd>F5</kbd> to run it.</p>
+    <p class="hint">A <code>?</code> marks an optional parameter, <code>=</code> gives the default value and <code>...</code> accepts multiple values. Names are case-sensitive. The examples use <code>log</code> to write to the console.</p>
+    <div class="api-browser">
+    <div class="lookup" hidden>
+      <div class="finder">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></g></svg>
+          <input type="search" id="query" autocomplete="off" aria-label="Search API" placeholder="Search API">
+        </label>
+        <label class="categories"><select id="category" aria-label="Filter by category">
+          <option value="">All categories</option>
+          <option value="callbacks">Lifecycle callbacks</option>
+<option value="drawing">Drawing</option>
+<option value="state">Color & camera</option>
+<option value="sprites">Sprites & flags</option>
+<option value="maps">Maps & tiles</option>
+<option value="input">Input & status</option>
+<option value="audio">Sound & music</option>
+<option value="memory">Memory & assets</option>
+<option value="save">Save data</option>
+<option value="system">System & logs</option>
+<option value="math">Math & random</option>
+<option value="arrays">Arrays & loops</option>
+<option value="bits">Bitwise operations</option>
+<option value="text">Strings & types</option>
+        </select></label>
+      </div>
+      <div class="results">
+        <span aria-live="polite" id="matches">116 entries</span>
+        <button id="clear-search" hidden>Clear filters</button>
+        <button id="toggle-entries">Expand all</button>
+      </div>
+    </div>
+    <p hidden id="no-match">No matches. Try a shorter function name or clear the filters.</p>
+    <div class="api-group" data-category="callbacks">
+      <h3>Lifecycle callbacks <small>7</small></h3>
+      <p>Define these functions in your scripts. The engine calls the first available function in each list. For startup it checks init, then _init. For logic it checks update, _update60, then _update. For rendering it checks draw, then _draw.</p>
+      <details class="entry" id="api-init" data-name="init">
+    <summary><code><b>init</b>()</code><span>Set up the game once at launch or restart.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-init" aria-label="Permalink to init"># init</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let score
+function init() {
+  score = 0
+}
+function draw() {
+  cls()
+  print('SCORE ' + score, 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-update" data-name="update">
+    <summary><code><b>update</b>(dt)</code><span>Update game logic 60 times per second before drawing.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-update" aria-label="Permalink to update"># update</a></div>
+      <dl><dt><code>dt</code></dt><dd>Number. The time step in seconds, fixed at 1/60.</dd></dl>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let x = 0
+function update(dt) {
+  x = (x + 40 * dt) % 128
+}
+function draw() {
+  cls()
+  circfill(x, 64, 4, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-draw" data-name="draw">
+    <summary><code><b>draw</b>()</code><span>Draw a frame after updating game logic.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-draw" aria-label="Permalink to draw"># draw</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  print('HELLO', 52, 60, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_init" data-name="_init">
+    <summary><code><b>_init</b>()</code><span>Initialize the game when init is absent.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-_init" aria-label="Permalink to _init"># _init</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let level
+function _init() {
+  level = 1
+  log('LEVEL', level)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_update60" data-name="_update60">
+    <summary><code><b>_update60</b>(dt)</code><span>Update at 60 Hz when update is absent.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-_update60" aria-label="Permalink to _update60"># _update60</a></div>
+      <dl><dt><code>dt</code></dt><dd>Number. The time step in seconds, fixed at 1/60.</dd></dl>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let ticks = 0
+function _update60(dt) {
+  ticks++
+}
+function draw() {
+  cls()
+  print(ticks, 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_update" data-name="_update">
+    <summary><code><b>_update</b>(dt)</code><span>Update and draw at 30 Hz when neither faster callback is defined.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-_update" aria-label="Permalink to _update"># _update</a></div>
+      <dl><dt><code>dt</code></dt><dd>Number. The time step in seconds, fixed at 1/30.</dd></dl>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let seconds = 0
+function _update(dt) {
+  seconds += dt
+}
+function draw() {
+  cls()
+  print(flr(seconds), 8, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-_draw" data-name="_draw">
+    <summary><code><b>_draw</b>()</code><span>Draw each frame when draw is absent.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-_draw" aria-label="Permalink to _draw"># _draw</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The engine ignores the return value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function _draw() {
+  cls(1)
+  rectfill(32, 32, 95, 95, 12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="drawing">
+      <h3>Drawing <small>13</small></h3>
+      <p>The screen is 128 × 128 pixels. Coordinates start at (0, 0) in the top left. Rectangles and ellipses take two opposite corners. Rounded rectangles take a top-left corner, a width and a height.</p>
+      <details class="entry" id="api-cls" data-name="cls">
+    <summary><code><b>cls</b>(c = 0)</code><span>Clear the screen and reset the text cursor and clipping area.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-cls" aria-label="Permalink to cls"># cls</a></div>
+      <dl><dt><code>c = 0</code></dt><dd>Integer. Background color index. Only the low four bits are used.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  circfill(64, 64, 8, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pset" data-name="pset">
+    <summary><code><b>pset</b>(x, y, c?)</code><span>Draw one pixel.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-pset" aria-label="Permalink to pset"># pset</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  for (let i = 0; i &lt; 64; i++) {
+    pset(i + 32, i + 32, 10)
+  }
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pget" data-name="pget">
+    <summary><code><b>pget</b>(x, y)</code><span>Read a screen pixel relative to the camera.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-pget" aria-label="Permalink to pget"># pget</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd></dl>
+      <h4>Return value</h4><p>The stored color index (0–15), or 0 outside the screen.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  pset(20, 30, 12)
+  print(pget(20, 30), 8, 8) // 12
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-line" data-name="line">
+    <summary><code><b>line</b>(x, y, r, b, c?)</code><span>Join two points or continue a previous line.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-line" aria-label="Permalink to line"># line</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. First x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. First y coordinate in pixels.</dd>
+<dt><code>r</code></dt><dd>Number. Second x coordinate in pixels, inclusive.</dd>
+<dt><code>b</code></dt><dd>Number. Second y coordinate in pixels, inclusive.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <h4>Notes</h4><dl><dt><code>line(x, y, c?)</code></dt><dd>Draw from the previous endpoint to (x, y). With no previous endpoint, this only records the new point.</dd>
+<dt><code>line() / line(c)</code></dt><dd>Forget the last endpoint. Passing a color also sets the pen color.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  line(10, 96, 64, 16, 10)
+  line(118, 96, 12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rect" data-name="rect">
+    <summary><code><b>rect</b>(x, y, r, b, c?)</code><span>Outline a rectangle between opposite corners.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rect" aria-label="Permalink to rect"># rect</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. First x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. First y coordinate in pixels.</dd>
+<dt><code>r</code></dt><dd>Number. Second x coordinate in pixels, inclusive.</dd>
+<dt><code>b</code></dt><dd>Number. Second y coordinate in pixels, inclusive.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  rect(16, 32, 111, 95, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rectfill" data-name="rectfill">
+    <summary><code><b>rectfill</b>(x, y, r, b, c?)</code><span>Draw a filled rectangle between opposite corners.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rectfill" aria-label="Permalink to rectfill"># rectfill</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. First x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. First y coordinate in pixels.</dd>
+<dt><code>r</code></dt><dd>Number. Second x coordinate in pixels, inclusive.</dd>
+<dt><code>b</code></dt><dd>Number. Second y coordinate in pixels, inclusive.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  rectfill(8, 8, 119, 14, 3)
+  rectfill(8, 8, 79, 14, 14)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rrect" data-name="rrect">
+    <summary><code><b>rrect</b>(x, y, w, h, r = 0, c?)</code><span>Outline a rounded rectangle.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rrect" aria-label="Permalink to rrect"># rrect</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>w</code></dt><dd>Positive integer. Width in pixels.</dd>
+<dt><code>h</code></dt><dd>Positive integer. Height in pixels.</dd>
+<dt><code>r = 0</code></dt><dd>Nonnegative number. Corner radius in pixels, capped at half the shorter side.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  rrect(12, 44, 104, 40, 8, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rrectfill" data-name="rrectfill">
+    <summary><code><b>rrectfill</b>(x, y, w, h, r = 0, c?)</code><span>Draw a filled rounded rectangle.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rrectfill" aria-label="Permalink to rrectfill"># rrectfill</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>w</code></dt><dd>Positive integer. Width in pixels.</dd>
+<dt><code>h</code></dt><dd>Positive integer. Height in pixels.</dd>
+<dt><code>r = 0</code></dt><dd>Nonnegative number. Corner radius in pixels, capped at half the shorter side.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  rrectfill(32, 48, 64, 32, 6, 4)
+  print('START', 54, 61, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-circ" data-name="circ">
+    <summary><code><b>circ</b>(x, y, r = 4, c?)</code><span>Draw a circle outline, leaving the inside unchanged.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-circ" aria-label="Permalink to circ"># circ</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Center x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. Center y coordinate in pixels.</dd>
+<dt><code>r = 4</code></dt><dd>Nonnegative number. Radius in pixels.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  circ(64, 64, 24, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-circfill" data-name="circfill">
+    <summary><code><b>circfill</b>(x, y, r = 4, c?)</code><span>Draw a filled circle.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-circfill" aria-label="Permalink to circfill"># circfill</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Center x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. Center y coordinate in pixels.</dd>
+<dt><code>r = 4</code></dt><dd>Nonnegative number. Radius in pixels.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  circfill(64, 64, 14, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-oval" data-name="oval">
+    <summary><code><b>oval</b>(x, y, r, b, c?)</code><span>Outline an ellipse inside a bounding rectangle.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-oval" aria-label="Permalink to oval"># oval</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. First x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. First y coordinate in pixels.</dd>
+<dt><code>r</code></dt><dd>Number. Second x coordinate in pixels, inclusive.</dd>
+<dt><code>b</code></dt><dd>Number. Second y coordinate in pixels, inclusive.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  oval(12, 40, 115, 87, 8)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-ovalfill" data-name="ovalfill">
+    <summary><code><b>ovalfill</b>(x, y, r, b, c?)</code><span>Fill an ellipse inside a bounding rectangle.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-ovalfill" aria-label="Permalink to ovalfill"># ovalfill</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. First x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. First y coordinate in pixels.</dd>
+<dt><code>r</code></dt><dd>Number. Second x coordinate in pixels, inclusive.</dd>
+<dt><code>b</code></dt><dd>Number. Second y coordinate in pixels, inclusive.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(2)
+  ovalfill(38, 76, 90, 86, 0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-print" data-name="print">
+    <summary><code><b>print</b>(text, x?, y?, c?, scale = 1)</code><span>Draw text and move the cursor to the start of the next line.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-print" aria-label="Permalink to print"># print</a></div>
+      <dl><dt><code>text</code></dt><dd>Any value. Converted to a string. The built-in font supports mainly English letters, digits and some symbols.</dd>
+<dt><code>x?</code></dt><dd>Number. Starting x coordinate in pixels. Defaults to the cursor’s x position.</dd>
+<dt><code>y?</code></dt><dd>Number. Starting y coordinate in pixels. Defaults to the cursor’s y position.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index, usually 0–15. Omit to use the current pen color.</dd>
+<dt><code>scale = 1</code></dt><dd>Positive integer. Glyph magnification, with a minimum of 1.</dd></dl>
+      <h4>Return value</h4><p>The x coordinate at the end of the final line of text.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  let end = print('HP', 8, 8, 10, 2)
+  print(3, end + 4, 8, 12, 2)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="state">
+      <h3>Color & camera <small>9</small></h3>
+      <p>Pen, camera, clipping and palette settings can persist across frames. Call camera() to return to screen coordinates before drawing a score or menu.</p>
+      <details class="entry" id="api-camera" data-name="camera">
+    <summary><code><b>camera</b>(x = 0, y = 0)</code><span>Place world position (x, y) at the top left of the screen.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-camera" aria-label="Permalink to camera"># camera</a></div>
+      <dl><dt><code>x = 0</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y = 0</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  camera(100, 20)
+  circfill(164, 84, 8, 10)
+  camera()
+  print('HUD', 2, 2)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-clip" data-name="clip">
+    <summary><code><b>clip</b>(x = 0, y = 0, w = 128, h = 128, intersect = false)</code><span>Limit drawing to a screen rectangle. Call clip() to restore the full screen.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-clip" aria-label="Permalink to clip"># clip</a></div>
+      <dl><dt><code>x = 0</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y = 0</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>w = 128</code></dt><dd>Number. Width of the clipping area in pixels.</dd>
+<dt><code>h = 128</code></dt><dd>Number. Height of the clipping area in pixels.</dd>
+<dt><code>intersect = false</code></dt><dd>Boolean. Use true to intersect with the previous area or false to replace it.</dd></dl>
+      <h4>Return value</h4><p>The previous clipping bounds as [left, top, right, bottom]. The right and bottom edges are excluded.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  clip(0, 0, 64, 128)
+  circfill(64, 64, 40, 10)
+  clip()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cursor" data-name="cursor">
+    <summary><code><b>cursor</b>(x = 0, y = 0, c?)</code><span>Set the starting position for print and optionally change the pen color.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-cursor" aria-label="Permalink to cursor"># cursor</a></div>
+      <dl><dt><code>x = 0</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y = 0</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>c?</code></dt><dd>Integer. Color index. Omit to keep the current color.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  cursor(8, 20, 10)
+  print('FIRST')
+  print('SECOND')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-color" data-name="color">
+    <summary><code><b>color</b>(c?)</code><span>Set the default pen color.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-color" aria-label="Permalink to color"># color</a></div>
+      <dl><dt><code>c?</code></dt><dd>Integer. Omit to choose white, index 9 on new cartridges and 7 with the classic palette.</dd></dl>
+      <h4>Return value</h4><p>The previous pen color index.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  let previous = color(12)
+  circfill(44, 64, 12)
+  color(previous)
+  circfill(84, 64, 12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-fillp" data-name="fillp">
+    <summary><code><b>fillp</b>(p = 0)</code><span>Set a repeating 4 × 4 fill pattern. Call fillp() to turn it off.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-fillp" aria-label="Permalink to fillp"># fillp</a></div>
+      <dl><dt><code>p = 0</code></dt><dd>Number. The integer part is a 16-bit mask. The top bit selects the top-left pixel. Set bits use the high four bits of the color. Add 0.5 to make those pixels transparent.</dd></dl>
+      <h4>Return value</h4><p>The previous pattern including its mode bits.</p>
+      <h4>Notes</h4><dl><dt><code>Mode bits</code></dt><dd>Add 0.125 to use the secondary palette for shapes. Add 0.25 to apply the pattern and secondary palette to sprites too.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  let old = fillp(0x5a5a)
+  rectfill(16, 16, 111, 111, 0xca)
+  fillp(old)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-palette" data-name="palette">
+    <summary><code><b>palette</b>(i, hex?)</code><span>Read or change the RGB value of a base color.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-palette" aria-label="Permalink to palette"># palette</a></div>
+      <dl><dt><code>i</code></dt><dd>Integer. Base color index, 0–15.</dd>
+<dt><code>hex?</code></dt><dd>String in #RRGGBB format. If missing or invalid, the color stays unchanged.</dd></dl>
+      <h4>Return value</h4><p>The current color as a lowercase #rrggbb string.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  palette(12, '#ff557c')
+  log(palette(12))
+}
+function draw() {
+  cls(12)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pal" data-name="pal">
+    <summary><code><b>pal</b>(i, v, p = 0)</code><span>Remap drawing, display or secondary palette colors.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-pal" aria-label="Permalink to pal"># pal</a></div>
+      <dl><dt><code>i</code></dt><dd>Integer. Source index, 0–15. A mapping object also works.</dd>
+<dt><code>v</code></dt><dd>Integer. Destination index. Display mappings also accept 128–143. Secondary mappings pack two colors into one byte.</dd>
+<dt><code>p = 0</code></dt><dd>Integer. Choose 0 for drawing, 1 for display or 2 for the secondary palette.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <h4>Notes</h4><dl><dt><code>pal() / pal(p)</code></dt><dd>Reset all mappings or just palette p. Resetting the drawing palette also resets transparency. RGB edits made by palette remain in place.</dd>
+<dt><code>pal(mapping, p = 0)</code></dt><dd>Pass an object that maps old colors to new ones, as in pal({ 1: 2, 3: 4 }, 1).</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  pal(10, 12)
+  circfill(40, 64, 12, 10)
+  pal()
+  circfill(88, 64, 12, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-palt" data-name="palt">
+    <summary><code><b>palt</b>(c, t)</code><span>Set transparency for sprites and maps. Shapes are unaffected.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-palt" aria-label="Permalink to palt"># palt</a></div>
+      <dl><dt><code>c</code></dt><dd>Integer. Color index, 0–15.</dd>
+<dt><code>t</code></dt><dd>Boolean. Set true for transparent or false for opaque.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <h4>Notes</h4><dl><dt><code>palt() / palt(-1)</code></dt><dd>With no arguments, only color 0 is transparent. Pass -1 to make every color opaque.</dd>
+<dt><code>palt(mask)</code></dt><dd>Pass a 16-bit mask with color 0 in the highest bit. On new-palette cartridges, passing a single index from 0 to 15 makes only that color transparent.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  palt(0, false)
+  spr(0, 60, 60)
+  palt()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-reset" data-name="reset">
+    <summary><code><b>reset</b>()</code><span>Reset the pen, palette mappings, camera, memory mappings and other drawing registers without restarting the cartridge.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-reset" aria-label="Permalink to reset"># reset</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  camera(20, 0)
+  clip(0, 0, 32, 32)
+  reset()
+  rect(0, 0, 127, 127, 9)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="sprites">
+      <h3>Sprites & flags <small>7</small></h3>
+      <p>Each tile covers 8 × 8 pixels. The sprite sheet grows downward in pages. The examples write their own pixels so you can see the results in an empty project.</p>
+      <details class="entry" id="api-spr" data-name="spr">
+    <summary><code><b>spr</b>(id, x, y, w = 1, h = 1, fx = false, fy = false)</code><span>Draw one or more adjacent tiles from the sprite sheet.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-spr" aria-label="Permalink to spr"># spr</a></div>
+      <dl><dt><code>id</code></dt><dd>Nonnegative integer. Zero-based sprite index. Each row has sixteen 8 × 8 tiles.</dd>
+<dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>w = 1</code></dt><dd>Positive integer. Source width in tiles.</dd>
+<dt><code>h = 1</code></dt><dd>Positive integer. Source height in tiles.</dd>
+<dt><code>fx = false</code></dt><dd>Boolean. Flip horizontally.</dd>
+<dt><code>fy = false</code></dt><dd>Boolean. Flip vertically.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+}
+function draw() {
+  cls(1)
+  spr(1, 60, 60)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sspr" data-name="sspr">
+    <summary><code><b>sspr</b>(sx, sy, sw, sh, x, y, w = sw, h = sh, fx = false, fy = false)</code><span>Scale a region of the sprite sheet to fit a destination rectangle.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sspr" aria-label="Permalink to sspr"># sspr</a></div>
+      <dl><dt><code>sx</code></dt><dd>Integer. Sprite sheet x coordinate in pixels, 0–127.</dd>
+<dt><code>sy</code></dt><dd>Nonnegative integer. Sprite sheet y coordinate in pixels. One page spans 128 rows.</dd>
+<dt><code>sw</code></dt><dd>Positive integer. Source width in pixels.</dd>
+<dt><code>sh</code></dt><dd>Positive integer. Source height in pixels.</dd>
+<dt><code>x</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>w = sw</code></dt><dd>Integer. Destination width in pixels. A negative width extends left and reverses the horizontal flip.</dd>
+<dt><code>h = sh</code></dt><dd>Integer. Destination height in pixels. A negative height extends upward and reverses the vertical flip.</dd>
+<dt><code>fx = false</code></dt><dd>Boolean. Flip horizontally.</dd>
+<dt><code>fy = false</code></dt><dd>Boolean. Flip vertically.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+}
+function draw() {
+  cls(1)
+  sspr(8, 0, 8, 8, 48, 48, 32, 32)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sget" data-name="sget">
+    <summary><code><b>sget</b>(x, y)</code><span>Read one sprite sheet pixel.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sget" aria-label="Permalink to sget"># sget</a></div>
+      <dl><dt><code>x</code></dt><dd>Integer. Sprite sheet x coordinate in pixels, 0–127.</dd>
+<dt><code>y</code></dt><dd>Nonnegative integer. Sprite sheet y coordinate in pixels. One page spans 128 rows.</dd></dl>
+      <h4>Return value</h4><p>The original color index, or 0 for a missing or out-of-bounds pixel.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sset(8, 0, 10)
+  log(sget(8, 0)) // 10
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sset" data-name="sset">
+    <summary><code><b>sset</b>(x, y, c)</code><span>Write one sprite sheet pixel, adding pages as needed.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sset" aria-label="Permalink to sset"># sset</a></div>
+      <dl><dt><code>x</code></dt><dd>Integer. Sprite sheet x coordinate in pixels, 0–127.</dd>
+<dt><code>y</code></dt><dd>Nonnegative integer. Sprite sheet y coordinate in pixels. One page spans 128 rows.</dd>
+<dt><code>c</code></dt><dd>Integer. Color index. Only the low four bits are stored.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  for (let i = 0; i &lt; 8; i++) sset(i, i, 12)
+}
+function draw() {
+  cls(1)
+  sspr(0, 0, 8, 8, 32, 32, 64, 64)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-spritecount" data-name="spritecount">
+    <summary><code><b>spritecount</b>()</code><span>Count the available sprite slots.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-spritecount" aria-label="Permalink to spritecount"># spritecount</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The number of slots, including unused ones, at 256 per page.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('SPRITES', spritecount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-fget" data-name="fget">
+    <summary><code><b>fget</b>(id, bit?)</code><span>Read tile flags, often used for collision detection.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-fget" aria-label="Permalink to fget"># fget</a></div>
+      <dl><dt><code>id</code></dt><dd>Nonnegative integer. Zero-based sprite index. Each row has sixteen 8 × 8 tiles.</dd>
+<dt><code>bit?</code></dt><dd>Integer. Flag bit, 0–7. Omit to read the entire byte.</dd></dl>
+      <h4>Return value</h4><p>A boolean for one bit, or an integer from 0 to 255 for the full byte.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  fset(3, 2, true)
+  log(fget(3, 2)) // true
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-fset" data-name="fset">
+    <summary><code><b>fset</b>(id, bit, v)</code><span>Write one sprite flag or replace the entire byte.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-fset" aria-label="Permalink to fset"># fset</a></div>
+      <dl><dt><code>id</code></dt><dd>Nonnegative integer. Zero-based sprite index. Each row has sixteen 8 × 8 tiles.</dd>
+<dt><code>bit</code></dt><dd>Integer. Flag bit, 0–7.</dd>
+<dt><code>v</code></dt><dd>Boolean. Set the bit with true or clear it with false.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <h4>Notes</h4><dl><dt><code>fset(id, flags)</code></dt><dd>With two arguments, the second argument supplies the whole flags byte. Only the low eight bits are stored.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  fset(1, 0)
+  fset(1, 2, true)
+  log(fget(1)) // 4
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="maps">
+      <h3>Maps & tiles <small>8</small></h3>
+      <p>Map positions use cells, while screen coordinates use pixels. Each cell covers 8 × 8 pixels. A map index selects a map. A tile index selects a sprite.</p>
+      <details class="entry" id="api-mapbank" data-name="mapbank">
+    <summary><code><b>mapbank</b>(i?)</code><span>Read or change the active map.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mapbank" aria-label="Permalink to mapbank"># mapbank</a></div>
+      <dl><dt><code>i?</code></dt><dd>Nonnegative integer. Map index. Defaults to the active map.</dd></dl>
+      <h4>Return value</h4><p>The map index on success or false for an invalid index. Index 0 is valid.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const first = mapbank()
+  mapnew(20, 12)
+  mapbank(first)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mapnew" data-name="mapnew">
+    <summary><code><b>mapnew</b>(width = 128, height = 64)</code><span>Create a blank map and make it active.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mapnew" aria-label="Permalink to mapnew"># mapnew</a></div>
+      <dl><dt><code>width = 128</code></dt><dd>Positive integer. Map width in cells.</dd>
+<dt><code>height = 64</code></dt><dd>Positive integer. Map height in cells.</dd></dl>
+      <h4>Return value</h4><p>The new map index, or false for invalid dimensions.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const level = mapnew(32, 24)
+  log(level, mapsize())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mapsize" data-name="mapsize">
+    <summary><code><b>mapsize</b>(i?)</code><span>Get the size of a map.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mapsize" aria-label="Permalink to mapsize"># mapsize</a></div>
+      <dl><dt><code>i?</code></dt><dd>Nonnegative integer. Map index. Defaults to the active map.</dd></dl>
+      <h4>Return value</h4><p>An array [width, height] in cells, or null if the map does not exist.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  mapnew(24, 16)
+  let [w, h] = mapsize()
+  log(w, h) // 24 16
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mapcount" data-name="mapcount">
+    <summary><code><b>mapcount</b>()</code><span>Count maps in the cartridge.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mapcount" aria-label="Permalink to mapcount"># mapcount</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The total number of maps, including maps created at runtime.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  for (let i = 0; i &lt; mapcount(); i++) {
+    log(i, mapsize(i))
+  }
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mget" data-name="mget">
+    <summary><code><b>mget</b>(x, y, i?)</code><span>Read the tile index in a map cell.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mget" aria-label="Permalink to mget"># mget</a></div>
+      <dl><dt><code>x</code></dt><dd>Nonnegative integer. Zero-based column in map cells.</dd>
+<dt><code>y</code></dt><dd>Nonnegative integer. Zero-based row in map cells.</dd>
+<dt><code>i?</code></dt><dd>Nonnegative integer. Map index. Defaults to the active map.</dd></dl>
+      <h4>Return value</h4><p>The tile index, or 0 for an empty or invalid cell.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  mset(2, 3, 17)
+  log(mget(2, 3)) // 17
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mset" data-name="mset">
+    <summary><code><b>mset</b>(x, y, n, i?)</code><span>Write a tile to a cell, growing the map as needed.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mset" aria-label="Permalink to mset"># mset</a></div>
+      <dl><dt><code>x</code></dt><dd>Nonnegative integer. Zero-based column in map cells.</dd>
+<dt><code>y</code></dt><dd>Nonnegative integer. Zero-based row in map cells.</dd>
+<dt><code>n</code></dt><dd>Nonnegative integer. Tile index. Typically 0 marks an empty cell.</dd>
+<dt><code>i?</code></dt><dd>Nonnegative integer. Map index. Defaults to the active map.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const level = mapnew(16, 16)
+  mset(30, 4, 2, level)
+  log(mapsize(level)) // 31,16
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-map" data-name="map">
+    <summary><code><b>map</b>(mx = 0, my = 0, x = 0, y = 0, w?, h?, layer = 0, world?)</code><span>Draw a map region, skipping tile 0 by default.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-map" aria-label="Permalink to map"># map</a></div>
+      <dl><dt><code>mx = 0</code></dt><dd>Nonnegative integer. Zero-based column in map cells.</dd>
+<dt><code>my = 0</code></dt><dd>Nonnegative integer. Zero-based row in map cells.</dd>
+<dt><code>x = 0</code></dt><dd>Number. Horizontal position in pixels, increasing to the right.</dd>
+<dt><code>y = 0</code></dt><dd>Number. Vertical position in pixels, increasing downward.</dd>
+<dt><code>w?</code></dt><dd>Integer. Columns to draw. Defaults to the distance from mx to the right edge.</dd>
+<dt><code>h?</code></dt><dd>Integer. Rows to draw. Defaults to the distance from my to the bottom edge.</dd>
+<dt><code>layer = 0</code></dt><dd>Integer. Sprite flag mask. Use 0 to draw every tile or require at least one matching flag.</dd>
+<dt><code>world?</code></dt><dd>Nonnegative integer. Map index. Defaults to the active map.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+  for (let i = 0; i &lt; 16; i++) mset(i, 12, 1)
+}
+function draw() {
+  cls(1)
+  map(0, 0, 0, 0, 16, 16)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-tline" data-name="tline">
+    <summary><code><b>tline</b>(x, y, r, b, mx, my, dx = 0.125, dy = 0, layer = 0)</code><span>Draw a line textured with samples from the active map.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-tline" aria-label="Permalink to tline"># tline</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. First x coordinate in pixels.</dd>
+<dt><code>y</code></dt><dd>Number. First y coordinate in pixels.</dd>
+<dt><code>r</code></dt><dd>Number. Second x coordinate in pixels, inclusive.</dd>
+<dt><code>b</code></dt><dd>Number. Second y coordinate in pixels, inclusive.</dd>
+<dt><code>mx</code></dt><dd>Number. Starting map column in cells. Fractions are allowed.</dd>
+<dt><code>my</code></dt><dd>Number. Starting map row in cells. Fractions are allowed.</dd>
+<dt><code>dx = 0.125</code></dt><dd>Number. Horizontal change in map cells per screen pixel.</dd>
+<dt><code>dy = 0</code></dt><dd>Number. Vertical change in map cells per screen pixel.</dd>
+<dt><code>layer = 0</code></dt><dd>Integer. Sprite flag mask. Use 0 to draw every tile or require at least one matching flag.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  for (let y = 0; y &lt; 8; y++) {
+    for (let x = 8; x &lt; 16; x++) sset(x, y, 10)
+  }
+  mapnew(1, 1)
+  mset(0, 0, 1)
+}
+function draw() {
+  cls(1)
+  tline(8, 90, 119, 38, 0, 0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="input">
+      <h3>Input & status <small>6</small></h3>
+      <p>Player 0 uses the arrow keys or WASD to move. Z and X are the action buttons. Space also triggers Z. Try these examples in a blank project.</p>
+      <details class="entry" id="api-btn" data-name="btn">
+    <summary><code><b>btn</b>(key?, p = 0)</code><span>Check whether a button is held down.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-btn" aria-label="Permalink to btn"># btn</a></div>
+      <dl><dt><code>key?</code></dt><dd>String or integer. Use left, right, up, down, z or x, or the corresponding index 0–5. Omit to read all players.</dd>
+<dt><code>p = 0</code></dt><dd>Integer. Player index, 0–3. Only used with a specific key.</dd></dl>
+      <h4>Return value</h4><p>A boolean for a specific button. With no key, a 24-bit mask uses six bits per player, with player 0 in the lowest bits.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  if (btn('z')) print('HELD', 50, 60)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-btnp" data-name="btnp">
+    <summary><code><b>btnp</b>(key?, p = 0)</code><span>Detect a new button press or an automatic repeat.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-btnp" aria-label="Permalink to btnp"># btnp</a></div>
+      <dl><dt><code>key?</code></dt><dd>String or integer. Use left, right, up, down, z or x, or the corresponding index 0–5. Omit to read all players.</dd>
+<dt><code>p = 0</code></dt><dd>Integer. Player index, 0–3. Only used with a specific key.</dd></dl>
+      <h4>Return value</h4><p>A boolean for a specific button. With no key, a 24-bit mask uses six bits per player, with player 0 in the lowest bits.</p>
+      <h4>Notes</h4><dl><dt><code>Auto-repeat</code></dt><dd>By default, a held button repeats after 30 ticks and every 8 ticks thereafter at 60 Hz. Use poke(0x5f5c, 255) to disable repeats.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>let count = 0
+function update(dt) {
+  if (btnp('x')) count++
+}
+function draw() {
+  cls()
+  print(count, 60, 60)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-menuitem" data-name="menuitem">
+    <summary><code><b>menuitem</b>(i, title?, fn?)</code><span>Add, replace or remove an item in the pause menu.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-menuitem" aria-label="Permalink to menuitem"># menuitem</a></div>
+      <dl><dt><code>i</code></dt><dd>Positive integer. Menu items appear in ascending index order.</dd>
+<dt><code>title?</code></dt><dd>String. Title, truncated to 26 UTF-16 code units. Omit or pass null to remove the item.</dd>
+<dt><code>fn?</code></dt><dd>Function. Required when adding an item. Receives player 0’s button mask. Return true to keep the menu open.</dd></dl>
+      <h4>Return value</h4><p>True if the index is valid and the item was registered or removed. Otherwise false.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  menuitem(1, 'Restart', () =&gt; run())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-stat" data-name="stat">
+    <summary><code><b>stat</b>(i)</code><span>Read runtime information by index. Reading a character removes it from the input queue.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-stat" aria-label="Permalink to stat"># stat</a></div>
+      <dl><dt><code>i</code></dt><dd>Integer. Status index listed below.</dd></dl>
+      <h4>Return value</h4><p>A number, boolean, string or null, depending on the index. Unknown indices return 0.</p>
+      <h4>Notes</h4><dl><dt><code>0 / 1</code></dt><dd>Virtual memory in KiB including extra pages, and the fraction of the 60 Hz time budget spent on the previous tick.</dd>
+<dt><code>4 / 6</code></dt><dd>Most recently pasted text and the launch argument string, respectively.</dd>
+<dt><code>7 / 8</code></dt><dd>Actual frame rate and target frame rate.</dd>
+<dt><code>16–19 / 20–23</code></dt><dd>Sound IDs and step indices for channels 0–3. Idle channels return -1. Indices 46–49 and 50–53 are aliases.</dd>
+<dt><code>24 / 25 / 26</code></dt><dd>Current music pattern (-1 if idle), number of patterns played and 60 Hz ticks elapsed in this pattern. Indices 54–56 are aliases.</dd>
+<dt><code>30 / 31</code></dt><dd>Whether the keyboard queue has text, and the next character removed from the queue. An empty queue yields an empty string.</dd>
+<dt><code>32 / 33 / 34 / 36</code></dt><dd>Mouse x, mouse y, button mask and accumulated scroll amount for this update.</dd>
+<dt><code>57</code></dt><dd>Whether a music track is playing.</dd>
+<dt><code>80–85 / 90–95</code></dt><dd>UTC and local time, respectively. Each range gives year, month, day, hour, minute and second. Months start at 1.</dd>
+<dt><code>100 / 110</code></dt><dd>Index 100 always returns null. Index 110 reports whether single-frame mode is enabled.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls(1)
+  print('FPS ' + stat(7), 4, 4)
+  circfill(stat(32), stat(33), 3, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-time" data-name="time">
+    <summary><code><b>time</b>()</code><span>Read the elapsed game time. Pausing stops the clock.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-time" aria-label="Permalink to time"># time</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>Seconds since the last launch, measured in 60 Hz ticks.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  print('SEC ' + flr(time()), 4, 4)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-t" data-name="t">
+    <summary><code><b>t</b>()</code><span>Short form of time(), useful for periodic animation.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-t" aria-label="Permalink to t"># t</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>Elapsed game time in seconds since the last launch.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function draw() {
+  cls()
+  circfill(64 + cos(t()) * 30, 64, 5, 10)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="audio">
+      <h3>Sound & music <small>12</small></h3>
+      <p>A sound effect consists of steps. A music pattern assigns an effect to each channel. Effects and patterns created in code last for the current run.</p>
+      <details class="entry" id="api-sfx" data-name="sfx">
+    <summary><code><b>sfx</b>(id, channel = -1, offset = 0, count?, tempo = 0)</code><span>Play a sound effect, play a range of steps or control playback.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sfx" aria-label="Permalink to sfx"># sfx</a></div>
+      <dl><dt><code>id</code></dt><dd>Integer. A nonnegative ID selects an effect. Use -1 to stop or -2 to release a loop and play the remaining steps.</dd>
+<dt><code>channel = -1</code></dt><dd>Integer. A nonnegative index selects a channel. Use -1 for automatic assignment or to stop or release all channels. Use -2 to stop every channel playing this effect ID.</dd>
+<dt><code>offset = 0</code></dt><dd>Nonnegative integer. Zero-based first step.</dd>
+<dt><code>count?</code></dt><dd>Nonnegative integer. Steps to play. Defaults to all remaining steps. Playing a slice removes looping.</dd>
+<dt><code>tempo = 0</code></dt><dd>Number. Use 0 for the original speed or a positive number of 60 Hz ticks per step. A nonzero value makes this a music channel.</dd></dl>
+      <h4>Return value</h4><p>The nominal duration in 60 Hz ticks, excluding repeated loops. Returns undefined when stopping, releasing or unable to play.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+}
+function update(dt) {
+  if (btnp('z')) sfx(0, 0)
+  if (btnp('x')) sfx(-1, 0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfxdata" data-name="sfxdata">
+    <summary><code><b>sfxdata</b>(id)</code><span>Read a copy of a sound effect. Use sfxset to write edits back.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sfxdata" aria-label="Permalink to sfxdata"># sfxdata</a></div>
+      <dl><dt><code>id</code></dt><dd>Nonnegative integer. Zero-based sound effect ID.</dd></dl>
+      <h4>Return value</h4><p>An object with the fields listed under sfxset, or null for an unknown ID.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  const fx = sfxdata(0)
+  fx.speed = 3
+  sfxset(1, fx)
+  sfx(1)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfxset" data-name="sfxset">
+    <summary><code><b>sfxset</b>(id, data)</code><span>Create or replace a sound effect for this run.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sfxset" aria-label="Permalink to sfxset"># sfxset</a></div>
+      <dl><dt><code>id</code></dt><dd>Nonnegative integer. Zero-based sound effect ID.</dd>
+<dt><code>data</code></dt><dd>Object. Provide a nonempty notes array. The other fields are optional. See the ranges below.</dd></dl>
+      <h4>Return value</h4><p>True on success. An invalid ID, array length or field value returns false.</p>
+      <h4>Notes</h4><dl><dt><code>notes</code></dt><dd>Array of integer pitches, 0–95. Use -1 for a rest. Each of the next three optional arrays must match the length of notes.</dd>
+<dt><code>volume</code></dt><dd>Volume per step, 0–7. Defaults to 5.</dd>
+<dt><code>effect</code></dt><dd>Effect ID per step, 0–7. Defaults to 0.</dd>
+<dt><code>instrument</code></dt><dd>Instrument per step, -1 to 15. The default -1 uses wave. Values 8–15 select custom wavetables.</dd>
+<dt><code>wave</code></dt><dd>Defaults to square. Choices are triangle, tilted, sawtooth, square, pulse, organ, noise, phaser and sine.</dd>
+<dt><code>speed</code></dt><dd>Integer. Duration of each step in 60 Hz ticks, 1–255. Defaults to 5.</dd>
+<dt><code>loop_start / loop_end</code></dt><dd>Start and exclusive end, each an integer from 0 to the step count. Both default to 0. An end above the start enables looping. With a zero end and positive start, playback stops at the start point.</dd>
+<dt><code>filters</code></dt><dd>Integer. Filter bitmask, 0–255. Defaults to 0.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  let ok = sfxset(0, {
+    notes: [60, -1],
+    volume: [3, 0],
+    wave: 'triangle', speed: 4
+  })
+  if (ok) sfx(0)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-soundId" data-name="soundId">
+    <summary><code><b>soundId</b>(ch)</code><span>Read the effect playing on a channel.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-soundId" aria-label="Permalink to soundId"># soundId</a></div>
+      <dl><dt><code>ch</code></dt><dd>Nonnegative integer. Zero-based channel index.</dd></dl>
+      <h4>Return value</h4><p>The active sound effect ID, or -1 if idle.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  sfx(0, 2)
+  log(soundId(2)) // 0
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-soundStep" data-name="soundStep">
+    <summary><code><b>soundStep</b>(ch)</code><span>Read the playback step on a channel.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-soundStep" aria-label="Permalink to soundStep"># soundStep</a></div>
+      <dl><dt><code>ch</code></dt><dd>Nonnegative integer. Zero-based channel index.</dd></dl>
+      <h4>Return value</h4><p>The zero-based step including the starting offset, or -1 if idle.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  sfx(0, 1)
+  log(soundStep(1)) // 0
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sfxcount" data-name="sfxcount">
+    <summary><code><b>sfxcount</b>()</code><span>Count sound effect slots.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sfxcount" aria-label="Permalink to sfxcount"># sfxcount</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The number of slots, including empty ones. Writing to a higher ID increases the count.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('SFX', sfxcount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-wavecount" data-name="wavecount">
+    <summary><code><b>wavecount</b>()</code><span>Count custom wavetables.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-wavecount" aria-label="Permalink to wavecount"># wavecount</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The number of wavetables in the cartridge, excluding built-in waveforms.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('WAVES', wavecount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-music" data-name="music">
+    <summary><code><b>music</b>(start = 0, repeat = true, mask?)</code><span>Play music from a pattern or stop playback.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-music" aria-label="Permalink to music"># music</a></div>
+      <dl><dt><code>start = 0</code></dt><dd>Integer. Starting pattern index. Pass -1 to stop.</dd>
+<dt><code>repeat = true</code></dt><dd>Boolean or number. A boolean controls whether playback restarts from the beginning when a pattern is missing. A number specifies the fade time in milliseconds and disables automatic repeat.</dd>
+<dt><code>mask?</code></dt><dd>Nonnegative integer or array. Bit i selects channel i. Alternatively, pass an array of channel indices. Omit to use all channels.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <h4>Notes</h4><dl><dt><code>music(-1, 500)</code></dt><dd>Fade out over 500 milliseconds. Loop flags in individual patterns work independently of repeat.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  patternset(0, [0], 4)
+  music(0, false, [0])
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-pattern" data-name="pattern">
+    <summary><code><b>pattern</b>(row)</code><span>Read a copy of a music pattern.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-pattern" aria-label="Permalink to pattern"># pattern</a></div>
+      <dl><dt><code>row</code></dt><dd>Nonnegative integer. Zero-based music pattern index.</dd></dl>
+      <h4>Return value</h4><p>An object { cells, flags } with channel effect IDs and flags. Returns null for an undefined or empty cartridge pattern. Patterns created with patternset are returned as written.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  patternset(0, [0, -1], 4)
+  let p = pattern(0)
+  log(p.cells[0], p.flags) // 0 4
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-patternset" data-name="patternset">
+    <summary><code><b>patternset</b>(row, cells, flags = 0)</code><span>Create or replace a music pattern.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-patternset" aria-label="Permalink to patternset"># patternset</a></div>
+      <dl><dt><code>row</code></dt><dd>Nonnegative integer. Zero-based music pattern index.</dd>
+<dt><code>cells</code></dt><dd>Nonempty array of integer effect IDs, one per channel. Use -1 for silence. A longer array can add channels.</dd>
+<dt><code>flags = 0</code></dt><dd>Integer bitmask. Use 1 to mark the loop start, 2 to loop back and 4 to stop after the pattern. Combine flags with bitwise OR.</dd></dl>
+      <h4>Return value</h4><p>True on success, or false for an invalid pattern index or channel data.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  sfxset(0, { notes: [60], speed: 6 })
+  const ok = patternset(0, [0, -1], 4)
+  if (ok) music(0, false)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-patterncount" data-name="patterncount">
+    <summary><code><b>patterncount</b>()</code><span>Count music pattern slots.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-patterncount" aria-label="Permalink to patterncount"># patterncount</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The number of slots, including empty patterns and slots added at runtime.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('ROWS', patterncount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-channels" data-name="channels">
+    <summary><code><b>channels</b>()</code><span>Count channels available for music.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-channels" aria-label="Permalink to channels"># channels</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>The channel count including any added with patternset. Idle channels count too.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('CHANNELS', channels())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="memory">
+      <h3>Memory & assets <small>10</small></h3>
+      <p>Addresses count bytes. Multibyte values use little-endian order. The compatibility region spans 0x0000–0xffff. Extra pages start at 0x10000 and are allocated on demand. Run these examples in a blank cartridge.</p>
+      <details class="entry" id="api-peek" data-name="peek">
+    <summary><code><b>peek</b>(a, n?)</code><span>Read a byte or a consecutive range of bytes.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-peek" aria-label="Permalink to peek"># peek</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Starting byte address, such as 0x10000.</dd>
+<dt><code>n?</code></dt><dd>Nonnegative integer. Byte count. Omit to read a single value.</dd></dl>
+      <h4>Return value</h4><p>An integer from 0 to 255 if n is omitted, or an array of numbers otherwise. Unwritten extra memory reads as 0.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 7, 9)
+  log(peek(0x10000)) // 7
+  log(peek(0x10000, 2)) // 7,9
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-poke" data-name="poke">
+    <summary><code><b>poke</b>(a, ...values)</code><span>Write consecutive bytes.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-poke" aria-label="Permalink to poke"># poke</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Starting byte address, such as 0x10000.</dd>
+<dt><code>...values</code></dt><dd>Any number of values. Each uses one byte and keeps the low eight bits.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 12, 34)
+  log(peek(0x10001)) // 34
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-peek2" data-name="peek2">
+    <summary><code><b>peek2</b>(a)</code><span>Read an unsigned integer from two adjacent bytes.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-peek2" aria-label="Permalink to peek2"># peek2</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Starting byte address, such as 0x10000.</dd></dl>
+      <h4>Return value</h4><p>An integer from 0 to 65535.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 0x34, 0x12)
+  log(peek2(0x10000)) // 4660
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-poke2" data-name="poke2">
+    <summary><code><b>poke2</b>(a, ...values)</code><span>Write 16-bit integers, low byte first.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-poke2" aria-label="Permalink to poke2"># poke2</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Starting byte address, such as 0x10000.</dd>
+<dt><code>...values</code></dt><dd>Any number of integers. Each occupies two bytes and keeps the low 16 bits.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke2(0x10000, 500, 1024)
+  log(peek2(0x10002)) // 1024
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-peek4" data-name="peek4">
+    <summary><code><b>peek4</b>(a)</code><span>Decode four bytes as a fixed-point number.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-peek4" aria-label="Permalink to peek4"># peek4</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Starting byte address, such as 0x10000.</dd></dl>
+      <h4>Return value</h4><p>A signed 16.16 fixed-point value with an integer part from -32768 to 32767.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke4(0x10000, -1.25)
+  log(peek4(0x10000)) // -1.25
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-poke4" data-name="poke4">
+    <summary><code><b>poke4</b>(a, ...values)</code><span>Write numbers in four-byte fixed-point format.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-poke4" aria-label="Permalink to poke4"># poke4</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Starting byte address, such as 0x10000.</dd>
+<dt><code>...values</code></dt><dd>Any number of values. Each is multiplied by 65536 and rounded, keeping the low 32 bits.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke4(0x10000, 3.5, -2.25)
+  log(peek4(0x10004)) // -2.25
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-memcpy" data-name="memcpy">
+    <summary><code><b>memcpy</b>(dst, src, count)</code><span>Copy a block of memory. The ranges may overlap.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-memcpy" aria-label="Permalink to memcpy"># memcpy</a></div>
+      <dl><dt><code>dst</code></dt><dd>Integer. First destination byte address in memory.</dd>
+<dt><code>src</code></dt><dd>Integer. First source byte address in memory.</dd>
+<dt><code>count</code></dt><dd>Nonnegative integer. Number of bytes to process.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  poke(0x10000, 1, 2, 3)
+  memcpy(0x10001, 0x10000, 3)
+  log(peek(0x10000, 4)) // 1,1,2,3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-memset" data-name="memset">
+    <summary><code><b>memset</b>(dst, value, count)</code><span>Fill a block of memory with one byte value.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-memset" aria-label="Permalink to memset"># memset</a></div>
+      <dl><dt><code>dst</code></dt><dd>Integer. First destination byte address in memory.</dd>
+<dt><code>value</code></dt><dd>Integer. Fill byte. Only the low eight bits are used.</dd>
+<dt><code>count</code></dt><dd>Nonnegative integer. Number of bytes to process.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  memset(0x10000, 8, 3)
+  log(peek(0x10000, 3)) // 8,8,8
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-reload" data-name="reload">
+    <summary><code><b>reload</b>(dst = 0, src = 0, n = 0x4300)</code><span>Reload memory from cartridge assets and locally saved overrides.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-reload" aria-label="Permalink to reload"># reload</a></div>
+      <dl><dt><code>dst = 0</code></dt><dd>Integer. First destination byte address in memory.</dd>
+<dt><code>src = 0</code></dt><dd>Integer. Starting byte address in cartridge assets. The range 0x4300–0xffff is skipped.</dd>
+<dt><code>n = 0x4300</code></dt><dd>Nonnegative integer. Number of bytes to process.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const original = peek(0)
+  poke(0, 255)
+  reload(0, 0, 1)
+  log(peek(0) === original) // true
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cstore" data-name="cstore">
+    <summary><code><b>cstore</b>(dst = 0, src = 0, n = 0x4300)</code><span>Save memory as local asset overrides while keeping the original cartridge file intact.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-cstore" aria-label="Permalink to cstore"># cstore</a></div>
+      <dl><dt><code>dst = 0</code></dt><dd>Integer. Destination address for saved overrides. Valid ranges are 0–0x42ff and 0x10000 upward.</dd>
+<dt><code>src = 0</code></dt><dd>Integer. First source byte address in memory.</dd>
+<dt><code>n = 0x4300</code></dt><dd>Nonnegative integer. Number of bytes to process.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <h4>Notes</h4><dl><dt><code>Persistence</code></dt><dd>This example saves one byte. Use a test cartridge. The overrides load the next time you start the same cartridge.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const a = 0x10000
+  poke(a, 42)
+  cstore(a, a, 1)
+  poke(a, 0)
+  reload(a, a, 1)
+  log(peek(a)) // 42
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="save">
+      <h3>Save data <small>3</small></h3>
+      <p>Select a save ID once in init, then read and write numeric slots. Changes are committed at the end of the frame. Offline HTML games need access to browser storage.</p>
+      <details class="entry" id="api-cartdata" data-name="cartdata">
+    <summary><code><b>cartdata</b>(id)</code><span>Select and load a save for this run.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-cartdata" aria-label="Permalink to cartdata"># cartdata</a></div>
+      <dl><dt><code>id</code></dt><dd>String. Use 1–64 ASCII letters, digits, underscores or hyphens. Give each project a unique ID.</dd></dl>
+      <h4>Return value</h4><p>True on the first valid selection. Returns false if a save is already selected or the ID is invalid.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  if (cartdata('sample_score')) log(dget(0))
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-dget" data-name="dget">
+    <summary><code><b>dget</b>(i)</code><span>Read a saved number.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-dget" aria-label="Permalink to dget"># dget</a></div>
+      <dl><dt><code>i</code></dt><dd>Nonnegative integer. Zero-based save slot.</dd></dl>
+      <h4>Return value</h4><p>The stored number, or 0 for an invalid or empty slot or when no save is selected.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  cartdata('sample_score')
+  let best = dget(0)
+  log('BEST', best)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-dset" data-name="dset">
+    <summary><code><b>dset</b>(i, v)</code><span>Save a number for the next run with this ID.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-dset" aria-label="Permalink to dset"># dset</a></div>
+      <dl><dt><code>i</code></dt><dd>Nonnegative integer. Zero-based save slot.</dd>
+<dt><code>v</code></dt><dd>Finite number. Slots 0–63 store 16.16 fixed-point values. Slots 64 and up use JavaScript numbers.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  cartdata('sample_visits')
+  dset(64, dget(64) + 1)
+  log('VISITS', dget(64))
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="system">
+      <h3>System & logs <small>8</small></h3>
+      <p>Control playback, configure the window and write logs. Desktop and web players support different host commands.</p>
+      <details class="entry" id="api-extcmd" data-name="extcmd">
+    <summary><code><b>extcmd</b>(name, value = "")</code><span>Send a command to the host or open the pause menu.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-extcmd" aria-label="Permalink to extcmd"># extcmd</a></div>
+      <dl><dt><code>name</code></dt><dd>String. Case-sensitive command name listed below.</dd>
+<dt><code>value = ""</code></dt><dd>Optional value. Converted to a string before it reaches the host. Common uses include titles and filenames.</dd></dl>
+      <h4>Return value</h4><p>True if the runtime recognizes the command, false otherwise. The host may still lack support or decline to run it.</p>
+      <h4>Notes</h4><dl><dt><code>pause</code></dt><dd>Open the pause menu.</dd>
+<dt><code>set_title</code></dt><dd>Set the game title to value. An empty string restores the default title.</dd>
+<dt><code>reset / go_back / shutdown</code></dt><dd>Restart, exit or stop. The standalone player can quit the application. Web exports stop the current game on exit.</dd>
+<dt><code>label / set_filename</code></dt><dd>On desktop, use the current frame as the image cartridge cover or set the filename for future captures.</dd>
+<dt><code>screen / rec / rec_frames</code></dt><dd>On desktop, take a screenshot, start a sampled GIF recording or record a GIF frame by frame.</dd>
+<dt><code>video / audio_rec / audio_end</code></dt><dd>On desktop, finish GIF recording, start recording game audio or finish audio recording.</dd>
+<dt><code>folder</code></dt><dd>Locate the desktop application data folder.</dd>
+<dt><code>Capture permissions</code></dt><dd>For a trusted cartridge, run captures on in the desktop console before using screen, rec, rec_frames, audio_rec or folder from a script. Use captures off to disable access.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  extcmd('set_title', 'Demo')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-run" data-name="run">
+    <summary><code><b>run</b>()</code><span>Request a cartridge restart, equivalent to extcmd("reset").</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-run" aria-label="Permalink to run"># run</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>True when the request is sent.</p>
+      <h4>Notes</h4><dl><dt><code>When to call</code></dt><dd>Unconditionally calling run during initialization creates a restart loop.</dd></dl>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function update(dt) {
+  if (btnp('x')) run()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-stop" data-name="stop">
+    <summary><code><b>stop</b>()</code><span>Request a return to the editor, equivalent to extcmd("go_back").</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-stop" aria-label="Permalink to stop"># stop</a></div>
+      <p>No parameters.</p>
+      <h4>Return value</h4><p>True when the request is sent.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function update(dt) {
+  if (btnp('x')) stop()
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-log" data-name="log">
+    <summary><code><b>log</b>(...values)</code><span>Write a debugging message.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-log" aria-label="Permalink to log"># log</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of values. Each is converted to a string and joined with spaces.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('SCORE', 120)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.log" data-name="console.log">
+    <summary><code><b>console.log</b>(...values)</code><span>Write a message through the console interface.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-console.log" aria-label="Permalink to console.log"># console.log</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of values. Each is converted to a string and joined with spaces.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  console.log('PLAYER', 64, 32)
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.info" data-name="console.info">
+    <summary><code><b>console.info</b>(...values)</code><span>Write an informational message to the same output as log.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-console.info" aria-label="Permalink to console.info"># console.info</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of values. Each is converted to a string and joined with spaces.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  console.info('READY', mapcount())
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.warn" data-name="console.warn">
+    <summary><code><b>console.warn</b>(...values)</code><span>Log a warning without pausing the game.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-console.warn" aria-label="Permalink to console.warn"># console.warn</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of values. Each is converted to a string and joined with spaces.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  if (mget(0, 0) === 0) console.warn('EMPTY TILE')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-console.error" data-name="console.error">
+    <summary><code><b>console.error</b>(...values)</code><span>Log an error without throwing an exception.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-console.error" aria-label="Permalink to console.error"># console.error</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of values. Each is converted to a string and joined with spaces.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  if (!mapsize(999)) console.error('NO MAP')
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="math">
+      <h3>Math & random <small>13</small></h3>
+      <p>Angles use turns. A full turn is 1 and a quarter turn is 0.25. Screen y increases downward, so sin(0.25) is -1.</p>
+      <details class="entry" id="api-flr" data-name="flr">
+    <summary><code><b>flr</b>(x)</code><span>Round down.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-flr" aria-label="Permalink to flr"># flr</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Input value.</dd></dl>
+      <h4>Return value</h4><p>The greatest integer less than or equal to x.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(flr(-1.2)) // -2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-ceil" data-name="ceil">
+    <summary><code><b>ceil</b>(x)</code><span>Round up.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-ceil" aria-label="Permalink to ceil"># ceil</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Input value.</dd></dl>
+      <h4>Return value</h4><p>The smallest integer greater than or equal to x.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(ceil(1.2)) // 2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-abs" data-name="abs">
+    <summary><code><b>abs</b>(x)</code><span>Find the absolute value.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-abs" aria-label="Permalink to abs"># abs</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Input value.</dd></dl>
+      <h4>Return value</h4><p>The nonnegative magnitude of x.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(abs(20 - 64)) // 44
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-min" data-name="min">
+    <summary><code><b>min</b>(...values)</code><span>Find the smallest value.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-min" aria-label="Permalink to min"># min</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of numeric arguments. Use spread syntax to pass the elements of an array.</dd></dl>
+      <h4>Return value</h4><p>The smallest number, or Infinity with no arguments.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(min(4, 2, 9)) // 2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-max" data-name="max">
+    <summary><code><b>max</b>(...values)</code><span>Find the largest value.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-max" aria-label="Permalink to max"># max</a></div>
+      <dl><dt><code>...values</code></dt><dd>Any number of numeric arguments. Use spread syntax to pass the elements of an array.</dd></dl>
+      <h4>Return value</h4><p>The largest number, or -Infinity with no arguments.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(max(40, 68, 7)) // 68
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-mid" data-name="mid">
+    <summary><code><b>mid</b>(a, b, c)</code><span>Find the middle of three values. Useful for clamping a number.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-mid" aria-label="Permalink to mid"># mid</a></div>
+      <dl><dt><code>a</code></dt><dd>Number. First value, often the lower bound.</dd>
+<dt><code>b</code></dt><dd>Number. Second value, often the value to clamp.</dd>
+<dt><code>c</code></dt><dd>Number. Third value, often the upper bound.</dd></dl>
+      <h4>Return value</h4><p>The median of the three numbers.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(mid(0, 150, 127)) // 127
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sgn" data-name="sgn">
+    <summary><code><b>sgn</b>(x)</code><span>Check the sign of a number.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sgn" aria-label="Permalink to sgn"># sgn</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Input value.</dd></dl>
+      <h4>Return value</h4><p>-1 for negative numbers and 1 for zero or positive numbers.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(sgn(-7), sgn(0)) // -1 1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sqrt" data-name="sqrt">
+    <summary><code><b>sqrt</b>(x)</code><span>Take the square root.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sqrt" aria-label="Permalink to sqrt"># sqrt</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Normally nonnegative.</dd></dl>
+      <h4>Return value</h4><p>The nonnegative square root, or NaN for a negative input.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(sqrt(3 * 3 + 4 * 4)) // 5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rnd" data-name="rnd">
+    <summary><code><b>rnd</b>(n = 1)</code><span>Generate a pseudorandom number or pick a random array element.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rnd" aria-label="Permalink to rnd"># rnd</a></div>
+      <dl><dt><code>n = 1</code></dt><dd>Number or array. A number scales the result. An array supplies the choices.</dd></dl>
+      <h4>Return value</h4><p>For numeric input, a random number in [0, 1) multiplied by n. For an array, a random element or undefined if empty.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(flr(rnd(6)) + 1) // 1～6
+  log(rnd(['A', 'B', 'C']))
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-srand" data-name="srand">
+    <summary><code><b>srand</b>(n)</code><span>Seed rnd to reproduce a test run.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-srand" aria-label="Permalink to srand"># srand</a></div>
+      <dl><dt><code>n</code></dt><dd>Number. Converted to an unsigned 32-bit seed.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  srand(42)
+  const a = rnd()
+  srand(42)
+  log(a === rnd()) // true
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sin" data-name="sin">
+    <summary><code><b>sin</b>(x)</code><span>Find the sine in screen coordinates.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sin" aria-label="Permalink to sin"># sin</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Angle in turns, with 1 equal to 360 degrees.</dd></dl>
+      <h4>Return value</h4><p>A number equal to -Math.sin(x * 2 * Math.PI).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(sin(0.25)) // -1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-cos" data-name="cos">
+    <summary><code><b>cos</b>(x)</code><span>Find the cosine.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-cos" aria-label="Permalink to cos"># cos</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Angle in turns, with 1 equal to 360 degrees.</dd></dl>
+      <h4>Return value</h4><p>A number equal to Math.cos(x * 2 * Math.PI).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(cos(0.5)) // -1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-atan2" data-name="atan2">
+    <summary><code><b>atan2</b>(x, y)</code><span>Find a vector’s direction. Pass the horizontal component first.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-atan2" aria-label="Permalink to atan2"># atan2</a></div>
+      <dl><dt><code>x</code></dt><dd>Number. Horizontal displacement, positive to the right.</dd>
+<dt><code>y</code></dt><dd>Number. Vertical displacement, positive downward.</dd></dl>
+      <h4>Return value</h4><p>An angle in turns in [0, 1). Right is 0 and up is 0.25.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(atan2(0, -1)) // 0.25
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="arrays">
+      <h3>Arrays & loops <small>5</small></h3>
+      <p>Array indices start at 0. The functions add, del and deli modify the supplied array in place.</p>
+      <details class="entry" id="api-add" data-name="add">
+    <summary><code><b>add</b>(a, v, i?)</code><span>Insert an item, appending by default.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-add" aria-label="Permalink to add"># add</a></div>
+      <dl><dt><code>a</code></dt><dd>Array. The collection to work with.</dd>
+<dt><code>v</code></dt><dd>Any value. The item to insert.</dd>
+<dt><code>i?</code></dt><dd>Integer. Insertion index. Defaults to the length of the array. Negative indices count from the end.</dd></dl>
+      <h4>Return value</h4><p>The inserted value.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const coins = [1, 3]
+  add(coins, 2, 1)
+  log(coins) // 1,2,3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-del" data-name="del">
+    <summary><code><b>del</b>(a, v)</code><span>Remove the first matching value.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-del" aria-label="Permalink to del"># del</a></div>
+      <dl><dt><code>a</code></dt><dd>Array. The collection to work with.</dd>
+<dt><code>v</code></dt><dd>Any value. Matching uses indexOf, so objects compare by reference.</dd></dl>
+      <h4>Return value</h4><p>The removed item, or undefined when no match is found.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const keys = ['red', 'blue']
+  log(del(keys, 'red')) // red
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-deli" data-name="deli">
+    <summary><code><b>deli</b>(a, i?)</code><span>Remove an item by index, defaulting to the last item.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-deli" aria-label="Permalink to deli"># deli</a></div>
+      <dl><dt><code>a</code></dt><dd>Array. The collection to work with.</dd>
+<dt><code>i?</code></dt><dd>Integer. Defaults to the array length minus one. Negative indices follow splice rules.</dd></dl>
+      <h4>Return value</h4><p>The removed item, or undefined when no item can be removed.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const stack = [1, 2, 3]
+  log(deli(stack)) // 3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-all" data-name="all">
+    <summary><code><b>all</b>(a)</code><span>Iterate over array values in order.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-all" aria-label="Permalink to all"># all</a></div>
+      <dl><dt><code>a</code></dt><dd>Array. The collection to work with.</dd></dl>
+      <h4>Return value</h4><p>A value iterator for use with for…of.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  let total = 0
+  for (const n of all([2, 3])) total += n
+  log(total) // 5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-foreach" data-name="foreach">
+    <summary><code><b>foreach</b>(a, fn)</code><span>Call a function once for each existing element in index order.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-foreach" aria-label="Permalink to foreach"># foreach</a></div>
+      <dl><dt><code>a</code></dt><dd>Array. The collection to work with.</dd>
+<dt><code>fn</code></dt><dd>Function. Receives the item, index and original array. Its return value is ignored.</dd></dl>
+      <h4>Return value</h4><p>No return value (undefined).</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  foreach(['A', 'B'], (item, i) =&gt; {
+    log(i, item)
+  })
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="bits">
+      <h3>Bitwise operations <small>9</small></h3>
+      <p>These operations use JavaScript’s 32-bit integer rules. Shifts and rotations use only the low five bits of the count, equivalent to taking it modulo 32.</p>
+      <details class="entry" id="api-band" data-name="band">
+    <summary><code><b>band</b>(a, b)</code><span>Bitwise AND. Set a bit if both input bits are set.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-band" aria-label="Permalink to band"># band</a></div>
+      <dl><dt><code>a</code></dt><dd>Left operand. Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Right operand. Integer. Treated as a 32-bit two’s complement value.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(band(6, 3)) // 2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-bor" data-name="bor">
+    <summary><code><b>bor</b>(a, b)</code><span>Bitwise OR. Set a bit if either input bit is set.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-bor" aria-label="Permalink to bor"># bor</a></div>
+      <dl><dt><code>a</code></dt><dd>Left operand. Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Right operand. Integer. Treated as a 32-bit two’s complement value.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(bor(6, 3)) // 7
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-bxor" data-name="bxor">
+    <summary><code><b>bxor</b>(a, b)</code><span>Bitwise XOR. Set a bit if the input bits differ.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-bxor" aria-label="Permalink to bxor"># bxor</a></div>
+      <dl><dt><code>a</code></dt><dd>Left operand. Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Right operand. Integer. Treated as a 32-bit two’s complement value.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(bxor(6, 3)) // 5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-bnot" data-name="bnot">
+    <summary><code><b>bnot</b>(a)</code><span>Invert each bit.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-bnot" aria-label="Permalink to bnot"># bnot</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Treated as a 32-bit two’s complement value.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(bnot(0)) // -1
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-shl" data-name="shl">
+    <summary><code><b>shl</b>(a, b)</code><span>Shift left, filling low bits with zeros.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-shl" aria-label="Permalink to shl"># shl</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Integer. Number of bit positions to move, usually 0–31.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(shl(1, 4)) // 16
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-shr" data-name="shr">
+    <summary><code><b>shr</b>(a, b)</code><span>Shift right arithmetically, extending the sign bit.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-shr" aria-label="Permalink to shr"># shr</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Integer. Number of bit positions to move, usually 0–31.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(shr(-8, 2)) // -2
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-lshr" data-name="lshr">
+    <summary><code><b>lshr</b>(a, b)</code><span>Shift right logically, filling high bits with zeros.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-lshr" aria-label="Permalink to lshr"># lshr</a></div>
+      <dl><dt><code>a</code></dt><dd>Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Integer. Number of bit positions to move, usually 0–31.</dd></dl>
+      <h4>Return value</h4><p>An unsigned 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(lshr(-1, 1)) // 2147483647
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rotl" data-name="rotl">
+    <summary><code><b>rotl</b>(n, b)</code><span>Rotate left, wrapping high bits to the low end.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rotl" aria-label="Permalink to rotl"># rotl</a></div>
+      <dl><dt><code>n</code></dt><dd>Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Integer. Number of bit positions to move, usually 0–31.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(rotl(0x80000001, 1)) // 3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-rotr" data-name="rotr">
+    <summary><code><b>rotr</b>(n, b)</code><span>Rotate right, wrapping low bits to the high end.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-rotr" aria-label="Permalink to rotr"># rotr</a></div>
+      <dl><dt><code>n</code></dt><dd>Integer. Treated as a 32-bit two’s complement value.</dd>
+<dt><code>b</code></dt><dd>Integer. Number of bit positions to move, usually 0–31.</dd></dl>
+      <h4>Return value</h4><p>A signed 32-bit integer.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(rotr(1, 1)) // -2147483648
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+<div class="api-group" data-category="text">
+      <h3>Strings & types <small>6</small></h3>
+      <p>String indices start at 0 and count UTF-16 code units. Some characters occupy two code units.</p>
+      <details class="entry" id="api-tostr" data-name="tostr">
+    <summary><code><b>tostr</b>(value?)</code><span>Convert a value using JavaScript’s String function.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-tostr" aria-label="Permalink to tostr"># tostr</a></div>
+      <dl><dt><code>value?</code></dt><dd>Any value. Omit for an empty string.</dd></dl>
+      <h4>Return value</h4><p>A string.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log('HP ' + tostr(3)) // HP 3
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-tonum" data-name="tonum">
+    <summary><code><b>tonum</b>(value?)</code><span>Convert a value using JavaScript’s Number function.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-tonum" aria-label="Permalink to tonum"># tonum</a></div>
+      <dl><dt><code>value?</code></dt><dd>Any value. Omit for 0.</dd></dl>
+      <h4>Return value</h4><p>A number, or NaN for text that cannot be parsed.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(tonum('12.5') + 1) // 13.5
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-chr" data-name="chr">
+    <summary><code><b>chr</b>(...codes)</code><span>Build a string from UTF-16 code units.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-chr" aria-label="Permalink to chr"># chr</a></div>
+      <dl><dt><code>...codes</code></dt><dd>Any number of integers. Only the low 16 bits of each are used.</dd></dl>
+      <h4>Return value</h4><p>A string, empty when called with no arguments.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(chr(80, 80)) // PP
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-ord" data-name="ord">
+    <summary><code><b>ord</b>(s, i = 0)</code><span>Read one UTF-16 code unit.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-ord" aria-label="Permalink to ord"># ord</a></div>
+      <dl><dt><code>s</code></dt><dd>String. Text to read.</dd>
+<dt><code>i = 0</code></dt><dd>Integer. Code unit index.</dd></dl>
+      <h4>Return value</h4><p>An integer from 0 to 65535, or NaN outside the string.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(ord('ABC', 1)) // 66
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-sub" data-name="sub">
+    <summary><code><b>sub</b>(s, a?, b?)</code><span>Extract part of a string using slice rules.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-sub" aria-label="Permalink to sub"># sub</a></div>
+      <dl><dt><code>s</code></dt><dd>String. Original text.</dd>
+<dt><code>a?</code></dt><dd>Integer. Starting index, default 0. Negative values count from the end.</dd>
+<dt><code>b?</code></dt><dd>Integer. Exclusive end index. Defaults to the string length. Negative values count from the end.</dd></dl>
+      <h4>Return value</h4><p>A string, empty if the range contains no characters.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  log(sub('pico-pro', 5, 8)) // pro
+}</code></pre>
+      </div>
+    </div>
+  </details>
+<details class="entry" id="api-split" data-name="split">
+    <summary><code><b>split</b>(s, sep = ',')</code><span>Split a string at each separator.</span></summary>
+    <div class="reference">
+      <div class="entry-title"><h4>Parameters</h4><a href="#api-split" aria-label="Permalink to split"># split</a></div>
+      <dl><dt><code>s</code></dt><dd>String. Text to split.</dd>
+<dt><code>sep = ','</code></dt><dd>String or regular expression. Defaults to a comma.</dd></dl>
+      <h4>Return value</h4><p>An array. Empty fields are preserved by default and numeric text stays as text.</p>
+      <div class="sample">
+        <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
+        <pre><code>function init() {
+  const pair = split('16:32', ':')
+  log(tonum(pair[1])) // 32
+}</code></pre>
+      </div>
+    </div>
+  </details>
+    </div>
+    </div>
+      </section>
+      <div class="end"><a href="index.en.html">Back to home</a><a href="#top">Back to top</a></div>
+    </article>
+  </main>
+</body>
+</html>

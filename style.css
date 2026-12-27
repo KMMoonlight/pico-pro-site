@@ -304,3 +304,61 @@ kbd { font: 600 .875rem var(--mono); background: #302944; border: 1px solid #514
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Keep the language switch accessible at narrow widths. */
+.language {
+  height: 36px;
+  padding: 0 11px;
+  gap: 7px;
+  font-size: .91rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid #4a4263;
+  border-radius: 7px;
+  background: #1b1731;
+}
+.language svg { width: 17px; height: 17px; }
+.language:hover { color: #ff8ba6; border-color: #d16586; }
+html[lang=en] .intro p { letter-spacing: 0; }
+html[lang=en] .caption strong { font-size: clamp(.97rem, 1.28vw, 1.14rem); letter-spacing: 0; }
+html[lang=en] .play-icon { flex-shrink: 0; }
+html[lang=en] .info .btn { padding-inline: 10px; }
+html[lang=en] .instructions kbd { white-space: nowrap; }
+html[lang=en] .files .btn { gap: 6px; font-size: .95rem; }
+@media (max-width: 960px) {
+  nav { gap: 21px; }
+  html[lang=en] .intro .btn { padding-inline: 14px; }
+  html[lang=en] .filters button { padding-inline: 9px; }
+}
+@media (max-width: 800px) {
+  html[lang=en] .intro .btn { padding-inline: 10px; gap: 8px; font-size: .95rem; }
+  html[lang=en] .filters button { padding-inline: 6px; }
+  html[lang=en] .toolbar { gap: 10px; }
+  html[lang=en] .toolbar h2 { font-size: 1.36rem; gap: 9px; }
+}
+@media (max-width: 700px) {
+  .language { padding-inline: 8px; }
+  html[lang=en] .filters button { padding-inline: 3px; flex: 1 0 auto; }
+  html[lang=en] .intro .btn { padding-inline: clamp(10px,3vw,22px); }
+}
+@media (max-width: 570px) {
+  nav { gap: 13px; }
+  nav > a:first-child { display: none; }
+  .language { font-size: .86rem; gap: 5px; }
+}
+@media (max-width: 450px) {
+  .language svg { display: none; }
+  .language { min-width: 40px; height: 32px; padding-inline: 6px; justify-content: center; }
+  html[lang=en] .toolbar .filters { gap: 2px; }
+  html[lang=en] .filters button { font-size: .875rem; padding-inline: 2px; }
+  html[lang=en] .caption { gap: 4px; padding-inline: 8px; }
+  html[lang=en] .caption strong { font-size: .91rem; }
+  html[lang=en] .intro .btn { gap: 6px; font-size: .9rem; }
+}
+@media (max-width: 366px) {
+  header .brand svg { display: none; }
+  header .brand img { width: 32px; }
+  html[lang=en] .intro .btn svg { display: none; }
+  html[lang=en] .toolbar .filters { flex-wrap: wrap; }
+  html[lang=en] .play-icon { width: 23px; height: 23px; }
+}
