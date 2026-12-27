@@ -111,7 +111,7 @@
   </script>
   <div class="site-bar">
     <a id="return" href="../index.html?lang=zh#arcade">← 游戏厅</a>
-    <a id="cart" href="../carts/fsb.pp" download="FSB-Editable.pp">下载可编辑版 ↓</a>
+    <a id="cart" href="../carts/fsb.pp" download="FSB-Editable.pp">下载卡带</a>
     <button id="lang" type="button">EN</button>
   </div>
   <main>
@@ -521,7 +521,7 @@
     find('h1').innerHTML = en ? enTitle : title
     find('#return').textContent = en ? '← Arcade' : '← 游戏厅'
     find('#return').href = en ? '../index.en.html#arcade' : '../index.html?lang=zh#arcade'
-    find('#cart').textContent = en ? 'Get editable cart ↓' : '下载可编辑版 ↓'
+    find('#cart').textContent = en ? 'Download cart' : '下载卡带'
     toggle.textContent = en ? '中文' : 'EN'
     toggle.lang = en ? 'zh-CN' : 'en'
     toggle.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English')
