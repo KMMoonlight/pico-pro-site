@@ -29,7 +29,7 @@ header {
   position: sticky; top: 0; z-index: 3;
   background: #0f0c21; border-bottom: 1px solid #2d2545;
 }
-.bar, nav, .brand, .repo, .actions, .btn, footer .wrap, .download-title, h2 {
+.bar, nav, .brand, .repo, .actions, .btn, footer .wrap, h2 {
   display: flex;
   align-items: center;
 }
@@ -216,22 +216,16 @@ html[lang=en] .intro p { letter-spacing: 0; }
 
 /* Desktop packages */
 .downloads { padding-block: clamp(28px, 3vw, 44px) 36px; }
-.download-title { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.download-title h2::before { content: ''; width: 7px; height: .8em; background: var(--pink); box-shadow: 0 3px #952f5f; }
-.checksum, .install-note a { color: #ff8ba6; text-underline-offset: 4px; }
-.checksum { font: .93rem var(--mono); }
-.checksum:hover, .install-note a:hover { color: white; text-decoration: underline; }
+.downloads h2::before { content: ''; width: 7px; height: .8em; background: var(--pink); box-shadow: 0 3px #952f5f; }
 .platforms { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(13px,1.6vw,26px); margin-top: 22px; }
 .platforms article {
-  display: flex; flex-direction: column; align-items: start;
+  display: flex; flex-direction: column; align-items: start; gap: 18px;
   background: #19162e; border: 1px solid #413a5f; border-radius: 10px;
   padding: clamp(19px,1.8vw,28px); box-shadow: 0 4px #090714;
 }
 .platforms h3 { display: flex; gap: 11px; align-items: center; flex-wrap: wrap; font-size: 1.28rem; margin: 0; }
 .platforms h3 svg { color: #cab7ff; width: 26px; height: 26px; }
 .platforms small { color: #aba5c9; font: .9rem var(--mono); }
-.platforms p { color: #d2cce6; margin: 13px 0 17px; line-height: 1.65; font-size: .965rem; }
-.platforms code { white-space: nowrap; font: .94em var(--mono); }
 .files { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
 .files a {
   display: inline-flex; align-items: center; gap: 9px; min-height: 40px;
@@ -240,10 +234,8 @@ html[lang=en] .intro p { letter-spacing: 0; }
 }
 .files svg { width: 18px; height: 18px; }
 .files a:hover { color: #fff; border-color: #ff87a4; background: #69314e; }
-.install-note { margin-top: 22px; font-size: .92rem; line-height: 1.65; color: var(--muted); }
-.install-note a { white-space: nowrap; }
 @media (max-width: 920px) {
-  .platforms article { padding: 18px 15px; }
+  .platforms article { padding: 18px 15px; gap: 14px; }
   .platforms h3 { font-size: 1.15rem; gap: 8px; }
   .platforms small { font-size: .84rem; }
   .files { gap: 8px; }
@@ -255,8 +247,6 @@ html[lang=en] .intro p { letter-spacing: 0; }
 @media (max-width: 775px) {
   .platforms { grid-template-columns: 1fr; gap: 15px; margin-top: 16px; }
   .platforms article { padding: 18px; }
-  .platforms p { margin: 10px 0 14px; }
-  .checksum { font-size: .86rem; }
   .downloads { padding-block: 24px; }
 }
 @media (min-width: 367px) and (max-width: 380px) {
