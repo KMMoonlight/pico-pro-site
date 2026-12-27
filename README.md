@@ -5,7 +5,7 @@
 pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、精灵、地图、音效和音乐都可以保存在同一张 `.pp` 卡带里。打开应用即可新建项目，按 F5 运行，按 Esc 返回编辑器。
 
 - Windows x64　解压 ZIP 后运行 `pico-pro.exe`。应用未签名。
-- macOS（Apple 芯片）　打开 DMG 并将应用拖到“应用程序”，也可下载 ZIP。应用使用临时签名，未经 Apple 公证。
+- macOS（Apple 芯片）　打开 DMG 并将应用拖到“应用程序”，也可下载 ZIP。两个安装包中的应用均已使用 Developer ID 签名并通过 Apple 公证。
 - Linux x86_64　解压 TAR.GZ 并运行 `./pico-pro`。在 Ubuntu 24.04 上构建。
 
 ## English
@@ -15,5 +15,5 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 pico-pro is a fantasy console for making pixel games in JavaScript. A single `.pp` cartridge holds your code, sprites, maps, sound effects and music. Launch the app to start a project, press F5 to run it and Esc to return to the editor.
 
 - **Windows x64** · Unzip the archive and launch `pico-pro.exe`. The executable is unsigned.
-- **macOS (Apple silicon)** · Open the DMG and drag the app into Applications, or unzip the ZIP. The app is ad hoc signed and has not been notarized by Apple.
+- **macOS (Apple silicon)** · Open the DMG and drag the app into Applications, or unzip the ZIP. Both downloads contain the same Developer ID–signed app, notarized by Apple.
 - **Linux x86_64** · Extract the TAR.GZ and run `./pico-pro`. Built on Ubuntu 24.04.
