@@ -4,7 +4,9 @@
 
 pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、精灵、地图、音效和音乐都可以保存在同一张 `.pp` 卡带里。打开应用即可新建项目，按 F5 运行，按 Esc 返回编辑器。
 
-[1.2.0 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.2.0) 支持自定义分辨率。在 `init()` 里调用 `resolution(160, 144)` 设置画布，用 `screensize()` 读取宽高。默认画布仍为 128 × 128。[调整尺寸并复制示例](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)。
+[1.3.0 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.0) 支持 4 个手柄，每人可独立使用 14 个按键。用 `btn('l')`、`btn('r')` 读取肩键，`btnv('lt')`、`btnv('rt')` 读取扳机深度。在 `init()` 里调用 `padmode(true)`，即可把手柄 X、Y、Start 分配给独立动作。旧卡带默认保留原有操作。
+
+[在线测试手柄](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [按键对照和示例](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#gamepad) · [调整画布尺寸](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)
 
 [在线试玩《封神榜 · 伏魔三太子》](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp)。简体中文版。网页上按回车开始，方向键移动，Z 确认，X 返回，Esc 或 P 暂停。出城后可在「辅助」中选择「储存」。网页版存档保存在当前浏览器，与桌面版分开。
 
@@ -22,7 +24,9 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 pico-pro is a fantasy console for making pixel games in JavaScript. A single `.pp` cartridge holds your code, sprites, maps, sound effects and music. Launch the app to start a project, press F5 to run it and Esc to return to the editor.
 
-[Version 1.2.0](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.2.0) supports custom resolutions. Call `resolution(160, 144)` in `init()` and read the width and height with `screensize()`. The default canvas remains 128 × 128. [Try the interactive demo](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display).
+[Version 1.3.0](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.0) supports four gamepads with 14 independent buttons each. Use `btn('l')` and `btn('r')` for shoulder buttons and `btnv('lt')` and `btnv('rt')` for analog trigger travel. Call `padmode(true)` in `init()` to give X, Y and Start independent actions. Older cartridges keep their original controls by default.
+
+[Test your gamepad](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [Button mapping and examples](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#gamepad) · [Try custom resolutions](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display)
 
 [Play Fengshen Bang](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp). The game is in Simplified Chinese. Press Enter to start online, arrow keys to move, Z to confirm, X to go back and Esc or P to pause. Browser saves are separate from desktop saves.
 
