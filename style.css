@@ -231,6 +231,7 @@ html[lang=en] .intro p { letter-spacing: 0; }
 .platforms h3 svg { color: #cab7ff; width: 26px; height: 26px; }
 .platforms small { color: #aba5c9; font: .9rem var(--mono); }
 .platforms p { color: #d2cce6; margin: 13px 0 17px; line-height: 1.65; font-size: .965rem; }
+.platforms code { white-space: nowrap; font: .94em var(--mono); }
 .files { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
 .files a {
   display: inline-flex; align-items: center; gap: 9px; min-height: 40px;
@@ -247,6 +248,9 @@ html[lang=en] .intro p { letter-spacing: 0; }
   .platforms small { font-size: .84rem; }
   .files { gap: 8px; }
   .files a { padding-inline: 11px; }
+}
+@media (min-width: 776px) and (max-width: 920px) {
+  .platforms small { flex-basis: 100%; }
 }
 @media (max-width: 775px) {
   .platforms { grid-template-columns: 1fr; gap: 15px; margin-top: 16px; }
