@@ -8,6 +8,8 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 [在线测试手柄](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [按键对照和示例](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#gamepad) · [调整画布尺寸](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)
 
+[在线试玩《密特罗德 · 融合》](https://kmmoonlight.github.io/pico-pro-site/play/fusion.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fusion.pp)。简体中文版。按回车开始，WASD 移动，J 射击，K 跳跃，I 斜瞄。获得导弹后按住 L 再按 J 发射。
+
 [在线试玩《水浒神兽》](https://kmmoonlight.github.io/pico-pro-site/play/shss.html?lang=zh) · [下载可编辑卡带](https://kmmoonlight.github.io/pico-pro-site/carts/shss.pp)。简体中文版，原生 160 × 144。按回车开始或打开菜单，Z 确认，X 返回，Esc 或 P 暂停。可在暂停菜单中快速存档和读档。
 
 [在线试玩《封神榜 · 伏魔三太子》](https://kmmoonlight.github.io/pico-pro-site/play/fsb.html?lang=zh) · [下载可编辑卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fsb.pp)。简体中文版。网页上按回车开始，方向键移动，Z 确认，X 返回，Esc 或 P 暂停。出城后可在「辅助」中选择「储存」。网页版存档保存在当前浏览器，与桌面版分开。
@@ -31,6 +33,8 @@ pico-pro is a fantasy console for making pixel games in JavaScript. A single `.p
 [Version 1.3.0](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.0) supports four gamepads with 14 independent buttons each. Use `btn('l')` and `btn('r')` for shoulder buttons and `btnv('lt')` and `btnv('rt')` for analog trigger travel. Call `padmode(true)` in `init()` to give X, Y and Start independent actions. Older cartridges keep their original controls by default.
 
 [Test your gamepad](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [Button mapping and examples](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#gamepad) · [Try custom resolutions](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display)
+
+[Play Metroid Fusion](https://kmmoonlight.github.io/pico-pro-site/play/fusion.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/fusion.pp). The game is in Simplified Chinese. Press Enter to start. Move with WASD, shoot with J, jump with K and aim diagonally with I. Once you have missiles, hold L and press J to fire one.
 
 [Play Shuihu Shenshou](https://kmmoonlight.github.io/pico-pro-site/play/shss.html?lang=en) · [Download the editable cart](https://kmmoonlight.github.io/pico-pro-site/carts/shss.pp). The game runs at 160 × 144 in Simplified Chinese. Press Enter to start or open the menu, Z to confirm and X to go back. Press Esc or P for quick saves and loads.
 
