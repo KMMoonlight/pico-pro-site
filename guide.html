@@ -71,7 +71,7 @@
     <article>
       <div class="title">
         <h1>pico-pro 使用指南</h1>
-        <span>v1.3.0</span>
+        <span>v1.3.1</span>
       </div>
       <p class="lead">从一个能用方向键控制的小球开始，做出第一张 <code>.pp</code> 卡带。代码、图像、地图和声音都保存在这一个文件里。</p>
       <p class="quick-api">查找函数用法？<a href="#api">浏览 pico-pro API 文档</a>，或直接查看 <a href="#api-btn">btn()</a>、<a href="#api-spr">spr()</a>、<a href="#api-circfill">circfill()</a>。</p>
@@ -116,7 +116,7 @@ function draw() {
       <section id="gamepad">
         <h2>手柄与扳机</h2>
         <p><a href="gamepad.html">打开手柄测试页</a>，连接手柄后按任意面键。按下的键会亮起，右侧两条色带分别显示 LT 和 RT 的按压深度。没有手柄时，可以用键盘试用第一行。</p>
-        <p>桌面版和用 1.3.0 新导出的网页最多支持 4 名玩家，按手柄连接顺序编号为 0～3。下表使用 Xbox 按键布局，键盘一栏对应玩家 0。</p>
+        <p>桌面版和用 1.3.1 新导出的网页最多支持 4 名玩家，按手柄连接顺序编号为 0～3。下表使用 Xbox 按键布局，键盘一栏对应玩家 0。</p>
         <dl>
           <dt>0～3　方向键</dt><dd><code>left</code>、<code>right</code>、<code>up</code>、<code>down</code>。使用十字键、左摇杆、键盘方向键或 A / D / W / S。</dd>
           <dt>4、5　A / B</dt><dd><code>z</code>、<code>x</code>。键盘 Z 或空格、X。</dd>
@@ -247,7 +247,7 @@ function draw() {
           <dt><kbd>⌘ T</kbd> / <kbd>Ctrl Tab</kbd></dt><dd>新建脚本标签或切换到下一页脚本。</dd>
           <dt><kbd>⌘ F</kbd> / <kbd>⌘ ⇧ F</kbd></dt><dd>在当前脚本或全部脚本中查找。</dd>
           <dt><kbd>F5</kbd> / <kbd>⌘ R</kbd></dt><dd>运行或重新开始。</dd>
-          <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>按 P 暂停或继续，Esc 默认返回编辑器。《方块》和《贪吃蛇》等将 <code>pause_on_escape</code> 设为 <code>true</code> 的卡带也可用 Esc 暂停，此时按 <kbd>Shift + Esc</kbd> 返回编辑器。在编辑器中按 Esc 可打开或关闭控制台。</dd>
+          <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>按 P 打开或关闭系统暂停菜单。用 ↑ ↓ 选择，按 <kbd>Enter</kbd> 确认。要结束运行，从 RESUME 按 ↑ 选中 EXIT，再按 Enter。手柄用 A 确认。Esc 默认返回编辑器。《方块》和《贪吃蛇》等将 <code>pause_on_escape</code> 设为 <code>true</code> 的卡带也可用 Esc 暂停，此时按 <kbd>Shift + Esc</kbd> 返回编辑器。在编辑器中按 Esc 可打开或关闭控制台。</dd>
           <dt><kbd>F6</kbd> / <kbd>F7</kbd></dt><dd>运行时截图或开始、停止 GIF 录制。用控制台命令 <code>shots</code> 查看文件。</dd>
           <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>运行时切换逐帧模式，或前进一帧。</dd>
         </dl>
@@ -1340,12 +1340,12 @@ function update(dt) {
     </div>
   </details>
 <details class="entry" id="api-menuitem" data-name="menuitem">
-    <summary><code><b>menuitem</b>(i, title?, fn?)</code><span>在暂停菜单中添加、替换或删除一项。</span></summary>
+    <summary><code><b>menuitem</b>(i, title?, fn?)</code><span>在 RESUME 和 SOUND 之间添加、替换或删除卡带选项。系统保留末尾的 EXIT。按 Enter 或手柄 A 键确认。</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>参数</h4><a href="#api-menuitem" aria-label="menuitem 的固定链接"># menuitem</a></div>
       <dl><dt><code>i</code></dt><dd>正整数。菜单项编号，按编号升序显示。</dd>
 <dt><code>title?</code></dt><dd>字符串。标题最多保留 26 个 UTF-16 代码单元。省略或传 null 则删除这一项。</dd>
-<dt><code>fn?</code></dt><dd>函数。添加时必填，接收玩家 0 的按键掩码，返回 true 时保持菜单打开。</dd></dl>
+<dt><code>fn?</code></dt><dd>函数。添加时必填，接收确认键掩码 16，返回 true 时保持菜单打开。</dd></dl>
       <h4>返回值</h4><p>布尔值。编号合法且注册或删除成功时为 true。</p>
       <div class="sample">
         <div><span>JavaScript 示例</span><button type="button" hidden aria-live="polite">复制代码</button></div>
@@ -1882,6 +1882,7 @@ function update(dt) {
 <dt><code>value = ""</code></dt><dd>可选参数。转成字符串后传给宿主，通常用于窗口标题或文件名。</dd></dl>
       <h4>返回值</h4><p>布尔值。运行时识别到命令时为 true，未知命令为 false。返回 true 不保证宿主支持或已执行。</p>
       <h4>补充说明</h4><dl><dt><code>pause</code></dt><dd>打开暂停菜单。</dd>
+<dt><code>edit</code></dt><dd>仅桌面编辑器可用。输入 spr 12 等命令可结束运行并定位到已有资源。支持 tab、spr、map、sfx、music 和相应编号。</dd>
 <dt><code>set_title</code></dt><dd>用 value 设置游戏标题。空字符串恢复默认标题。</dd>
 <dt><code>reset / go_back / shutdown</code></dt><dd>重启、退出或停止。独立播放器可退出应用，网页导出会停止当前游戏。</dd>
 <dt><code>label / set_filename</code></dt><dd>桌面版选择当前帧作为图片卡带封面，或设置后续捕获的文件名。</dd>

@@ -71,7 +71,7 @@
     <article>
       <div class="title">
         <h1>pico-pro User Guide</h1>
-        <span>v1.3.0</span>
+        <span>v1.3.1</span>
       </div>
       <p class="lead">Make your first <code>.pp</code> cartridge with a ball you can move using the arrow keys. A single cartridge holds your code, sprites, maps and sound.</p>
       <p class="quick-api">Looking for a function? <a href="#api">Browse the API reference</a> or jump to <a href="#api-btn">btn()</a>, <a href="#api-spr">spr()</a> or <a href="#api-circfill">circfill()</a>.</p>
@@ -116,7 +116,7 @@ function draw() {
       <section id="gamepad">
         <h2>Gamepads and triggers</h2>
         <p><a href="gamepad.html">Open the gamepad tester</a>, connect a controller and press a face button. Buttons light up as you press them. The two bars on the right show LT and RT travel. You can also try the first row with a keyboard.</p>
-        <p>The desktop app and HTML games exported with version 1.3.0 support up to four players, numbered 0–3 in connection order. The list uses Xbox labels and shows keyboard controls for player 0.</p>
+        <p>The desktop app and HTML games exported with version 1.3.1 support up to four players, numbered 0–3 in connection order. The list uses Xbox labels and shows keyboard controls for player 0.</p>
         <dl>
           <dt>0–3 · Directions</dt><dd><code>left</code>, <code>right</code>, <code>up</code>, <code>down</code>. Use the D-pad, left stick, arrow keys or A / D / W / S.</dd>
           <dt>4, 5 · A / B</dt><dd><code>z</code>, <code>x</code>. Press Z or Space for A and X for B.</dd>
@@ -247,7 +247,7 @@ function draw() {
           <dt><kbd>⌘ T</kbd> / <kbd>Ctrl Tab</kbd></dt><dd>Create a script tab or switch to the next script.</dd>
           <dt><kbd>⌘ F</kbd> / <kbd>⌘ ⇧ F</kbd></dt><dd>Search the current script or all scripts.</dd>
           <dt><kbd>F5</kbd> / <kbd>⌘ R</kbd></dt><dd>Run or restart the cartridge.</dd>
-          <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>Press P to pause or resume. Esc normally returns to the editor. Cartridges with <code>pause_on_escape</code> set to <code>true</code>, including Blocks and Snake, also use Esc to pause. Press <kbd>Shift + Esc</kbd> to return to the editor. In the editor, Esc toggles the console.</dd>
+          <dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>Press P to open or close the system pause menu. Move with ↑ or ↓ and confirm with <kbd>Enter</kbd> or the gamepad A button. To stop, press ↑ from RESUME to select EXIT, then press Enter. Esc normally returns to the editor. Cartridges with <code>pause_on_escape</code> set to <code>true</code>, including Blocks and Snake, also use Esc to pause. Press <kbd>Shift + Esc</kbd> to return to the editor. In the editor, Esc toggles the console.</dd>
           <dt><kbd>F6</kbd> / <kbd>F7</kbd></dt><dd>Take a screenshot or start and stop GIF recording during play. Use <code>shots</code> in the console to see the files.</dd>
           <dt><kbd>F8</kbd> / <kbd>F9</kbd></dt><dd>Toggle single-frame mode or advance one frame during play.</dd>
         </dl>
@@ -1340,12 +1340,12 @@ function update(dt) {
     </div>
   </details>
 <details class="entry" id="api-menuitem" data-name="menuitem">
-    <summary><code><b>menuitem</b>(i, title?, fn?)</code><span>Add, replace or remove an item in the pause menu.</span></summary>
+    <summary><code><b>menuitem</b>(i, title?, fn?)</code><span>Add, replace or remove a cartridge item between RESUME and SOUND. EXIT always appears last. Confirm with Enter or gamepad A.</span></summary>
     <div class="reference">
       <div class="entry-title"><h4>Parameters</h4><a href="#api-menuitem" aria-label="Permalink to menuitem"># menuitem</a></div>
       <dl><dt><code>i</code></dt><dd>Positive integer. Menu items appear in ascending index order.</dd>
 <dt><code>title?</code></dt><dd>String. Title, truncated to 26 UTF-16 code units. Omit or pass null to remove the item.</dd>
-<dt><code>fn?</code></dt><dd>Function. Required when adding an item. Receives player 0’s button mask. Return true to keep the menu open.</dd></dl>
+<dt><code>fn?</code></dt><dd>Function. Required when adding an item. Receives the confirm button mask (16). Return true to keep the menu open.</dd></dl>
       <h4>Return value</h4><p>True if the index is valid and the item was registered or removed. Otherwise false.</p>
       <div class="sample">
         <div><span>JavaScript example</span><button type="button" hidden aria-live="polite">Copy code</button></div>
@@ -1882,6 +1882,7 @@ function update(dt) {
 <dt><code>value = ""</code></dt><dd>Optional value. Converted to a string before it reaches the host. Common uses include titles and filenames.</dd></dl>
       <h4>Return value</h4><p>True if the runtime recognizes the command, false otherwise. The host may still lack support or decline to run it.</p>
       <h4>Notes</h4><dl><dt><code>pause</code></dt><dd>Open the pause menu.</dd>
+<dt><code>edit</code></dt><dd>In the desktop editor, stop and open an existing resource. Pass tab, spr, map, sfx or music followed by a space and its ID, such as spr 12.</dd>
 <dt><code>set_title</code></dt><dd>Set the game title to value. An empty string restores the default title.</dd>
 <dt><code>reset / go_back / shutdown</code></dt><dd>Restart, exit or stop. The standalone player can quit the application. Web exports stop the current game on exit.</dd>
 <dt><code>label / set_filename</code></dt><dd>On desktop, use the current frame as the image cartridge cover or set the filename for future captures.</dd>

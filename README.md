@@ -4,9 +4,13 @@
 
 pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、精灵、地图、音效和音乐都可以保存在同一张 `.pp` 卡带里。打开应用即可新建项目，按 F5 运行，按 Esc 返回编辑器。
 
-[1.3.0 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.0) 支持 4 个手柄，每人可独立使用 14 个按键。用 `btn('l')`、`btn('r')` 读取肩键，`btnv('lt')`、`btnv('rt')` 读取扳机深度。在 `init()` 里调用 `padmode(true)`，即可把手柄 X、Y、Start 分配给独立动作。旧卡带默认保留原有操作。
+[1.3.1 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.1) 在系统暂停菜单末尾增加了 EXIT。按 P 暂停，用 ↑ ↓ 选择，按 Enter 确认。从 RESUME 按 ↑ 可直接选中 EXIT。Z 和空格仍用于游戏操作。
+
+桌面版和网页导出支持 4 个手柄，每人可独立使用 14 个按键。用 `btn('l')`、`btn('r')` 读取肩键，`btnv('lt')`、`btnv('rt')` 读取扳机深度。在 `init()` 里调用 `padmode(true)`，即可把手柄 X、Y、Start 分配给独立动作。旧卡带默认保留原有操作。
 
 [在线测试手柄](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [按键对照和示例](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#gamepad) · [调整画布尺寸](https://kmmoonlight.github.io/pico-pro-site/guide.html?lang=zh#display)
+
+[在线试玩《小丑牌 · 午夜游乐场》](https://kmmoonlight.github.io/pico-pro-site/play/balatro.html?lang=zh) · [下载可编辑卡带](https://kmmoonlight.github.io/pico-pro-site/carts/balatro.pp)。中文试玩版。点击手牌选择，回车出牌。保存时点牌桌左下角的「菜单」→「保存并返回标题」。在桌面编辑器中运行时，指向图案按 1 可定位精灵。
 
 [在线试玩《密特罗德 · 融合》](https://kmmoonlight.github.io/pico-pro-site/play/fusion.html?lang=zh) · [下载卡带](https://kmmoonlight.github.io/pico-pro-site/carts/fusion.pp)。简体中文版。按回车开始，WASD 移动，J 射击，K 跳跃，I 斜瞄。获得导弹后按住 L 再按 J 发射。
 
@@ -30,9 +34,13 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 pico-pro is a fantasy console for making pixel games in JavaScript. A single `.pp` cartridge holds your code, sprites, maps, sound effects and music. Launch the app to start a project, press F5 to run it and Esc to return to the editor.
 
-[Version 1.3.0](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.0) supports four gamepads with 14 independent buttons each. Use `btn('l')` and `btn('r')` for shoulder buttons and `btnv('lt')` and `btnv('rt')` for analog trigger travel. Call `padmode(true)` in `init()` to give X, Y and Start independent actions. Older cartridges keep their original controls by default.
+[Version 1.3.1](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.1) adds EXIT to the system pause menu. Press P to pause, use ↑ or ↓ to move and press Enter to confirm. Press ↑ from RESUME to jump straight to EXIT. Z and Space keep their in-game actions.
+
+The desktop app and HTML exports support four gamepads with 14 independent buttons each. Use `btn('l')` and `btn('r')` for shoulder buttons and `btnv('lt')` and `btnv('rt')` for analog trigger travel. Call `padmode(true)` in `init()` to give X, Y and Start independent actions. Older cartridges keep their original controls by default.
 
 [Test your gamepad](https://kmmoonlight.github.io/pico-pro-site/gamepad.html) · [Button mapping and examples](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#gamepad) · [Try custom resolutions](https://kmmoonlight.github.io/pico-pro-site/guide.en.html#display)
+
+[Play Balatro · Midnight Carnival](https://kmmoonlight.github.io/pico-pro-site/play/balatro.html?lang=en) · [Download the editable cart](https://kmmoonlight.github.io/pico-pro-site/carts/balatro.pp). Demo in Chinese. Click cards to select them and press Enter to play. Choose the table menu to save and return to the title screen. In the desktop editor, point at an asset and press 1 to locate its sprite.
 
 [Play Metroid Fusion](https://kmmoonlight.github.io/pico-pro-site/play/fusion.html?lang=en) · [Download the cartridge](https://kmmoonlight.github.io/pico-pro-site/carts/fusion.pp). The game is in Simplified Chinese. Press Enter to start. Move with WASD, shoot with J, jump with K and aim diagonally with I. Once you have missiles, hold L and press J to fire one.
 
