@@ -14,6 +14,116 @@
   <link rel="preload" as="image" href="images/night.webp">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+<style>/* The guide ships inline because the offline players allow no external CSS. */
+.keys-open, .keys-panel .keys-close {
+  box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center;
+  gap: 6px; height: 32px; padding: 0 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+  border: 1px solid #59496c; background: #29223e; color: #ffe9f2;
+  font: 600 13px system-ui,sans-serif; touch-action: manipulation; flex-direction: row;
+}
+.keys-open svg, .keys-top svg { width: 18px; height: auto; stroke: none; fill: currentColor; color: #ff96b3 }
+.keys-open:hover, .keys-panel .keys-close:hover { background: #452848; border-color: #ff86a7; color: #fff }
+.keys-open:focus-visible, .keys-panel .keys-close:focus-visible { outline: 2px solid #ffd97c; outline-offset: 2px }
+.game-info .keys-open { color: #ff9eba; padding: 0; margin-top: 4px; border: none; background: none; font-size: 14px }
+.game-info .keys-open:hover { color: white; text-decoration: underline; text-underline-offset: 4px }
+:is(header,.site-bar) .keys-open { margin-left: auto }
+:is(header,.site-bar) .keys-open + #cart { margin-left: 0 }
+footer .keys-open { height: min(30px,calc(var(--bar) - 4px)); font-size: inherit }
+.keys-open span { display: inline }
+html[lang=en] .keys-zh, html:not([lang=en]) .keys-en { display: none }
+@media (max-width: 690px) {
+  footer > span { display: none }
+  header:has(.keys-open), .site-bar:has(.keys-open) { gap: 9px; font-size: 13px }
+  .keys-open { padding: 0 7px; gap: 5px }
+  header:has(.keys-open) #title { display: none }
+}
+@media (max-width: 380px), (max-height: 425px) {
+  .keys-open { font-size: 12px; padding: 0 5px }
+  :is(header,.site-bar,footer):has(.keys-open) { font-size: 12px; gap: 7px }
+  header:has(.keys-open) #title, header:has(.keys-open) a svg { display: none }
+  footer .keys-open svg, .site-bar .keys-open svg { display: none }
+  footer:has(.keys-open) a { padding-inline: 5px }
+}
+.keys-fusion {
+  height: 40px; display: flex; align-items: center; justify-content: center; gap: 14px;
+  position: fixed; inset: auto 0 0; color: #c7c1dc; font: 13px system-ui,sans-serif;
+}
+body:has(.keys-fusion) { height: calc(100dvh - 40px) }
+.keys-fusion ~ canvas { width: min(100vw,calc((100dvh - 40px) * 1.5)) }
+@media (any-pointer:coarse) {
+  .keys-fusion ~ canvas { width: min(100vw,calc((100dvh - 3 * var(--key) - 68px) * 1.5)) }
+}
+@media (any-pointer:coarse) and (orientation:landscape) {
+  .keys-fusion ~ canvas { width: min(calc(100vw - 6 * var(--key) - 32px),calc((100dvh - 40px) * 1.5)) }
+}
+@media(max-width:480px) { .keys-fusion > span { display:none } }
+
+html:has(.keys-panel[open]) { overflow: hidden }
+.keys-panel {
+  box-sizing: border-box; width: min(460px,calc(100vw - 24px)); max-width: none;
+  max-height: min(90dvh,calc(100dvh - 24px)); margin: auto; padding: 0;
+  overflow: auto; overscroll-behavior: contain; color-scheme: dark; user-select: text;
+  background: #19162e; color: #fff8f3; border: 1px solid #574e76; border-radius: 14px;
+  font: 14px/1.5 system-ui,sans-serif; text-align: left; box-shadow: 0 6px 0 #0c091b,0 22px 80px #0009;
+}
+.keys-panel::backdrop { background: #040311bd; backdrop-filter: blur(4px) }
+.keys-top {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 13px;
+  padding: 15px 20px; background: #241e3e; border-bottom: 1px solid #494262;
+  color: #c9c1e0; font-size: 13px;
+}
+.keys-top svg { flex: none; width: 30px }
+.keys-top strong { font-size: 19px; color: #fff8f3 }
+.keys-panel .keys-close { margin-left: auto; width: 34px; height: 34px; padding: 0; font: 23px/1 system-ui }
+.keys-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.keys-body { padding: 0 20px 16px }
+.keys-group h3 {
+  margin: 16px 0 5px; color: #ff98b4; font: 700 13px/1.6 system-ui,sans-serif;
+  letter-spacing: .07em; text-transform: uppercase;
+}
+.keys-group:last-child h3 { color: #79decd }
+.keys-group dl, .keys-group dd { margin: 0 }
+.keys-group dl > div {
+  display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 6px 0;
+}
+.keys-group dl > div + div { border-top: 1px solid #322d48 }
+.keys-group dd { display: flex; gap: 5px; align-items: center; justify-content: end; flex-wrap: wrap; max-width: 61%; flex-shrink: 0 }
+.keys-group i { color: #a79fc6; font: 13px system-ui }
+.keys-group kbd {
+  box-sizing: border-box; min-width: 26px; padding: 2px 6px; text-align: center; border: 1px solid #645b81;
+  border-radius: 5px; box-shadow: 0 2px #100d23; background: #352f50; color: #fff;
+  white-space: nowrap; font: 650 13px/18px ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+.keys-body p {
+  margin: 10px 0 0; padding: 10px 12px; color: #d6d1eb; background: #25203c;
+  border-left: 3px solid #a68ce4; font-size: 13px; line-height: 1.6;
+}
+@media (max-width: 420px), (max-height: 560px) {
+  .keys-panel { font-size: 13px; max-height: calc(100dvh - 16px) }
+  .keys-top { padding: 9px 13px; font-size: 12px }
+  .keys-top strong { font-size: 16px }
+  .keys-body { padding: 0 13px 12px }
+  .keys-group dl > div { padding: 5px 0 }
+  .keys-group kbd { min-width: 23px; padding: 1px 4px; font-size: 12px }
+  .keys-group dd { gap: 3px }
+}
+/* Keep the longer card-game guide visible on laptop screens. */
+@media (min-width: 421px) and (max-height: 900px) {
+  .keys-panel { max-height: calc(100dvh - 24px) }
+  .keys-top { padding-block: 10px }
+  .keys-group h3 { margin-top: 12px }
+  .keys-group dl > div { padding-block: 4px }
+  .keys-body p { padding-block: 7px }
+}
+/* Landscape phones can show the game and system bindings side by side. */
+@media (min-width: 720px) and (max-height: 680px) {
+  .keys-panel { width: min(790px,calc(100vw - 28px)) }
+  .keys-body { display: grid; grid-template-columns: 1.12fr 1fr; column-gap: 24px; align-items: start }
+  .keys-group:first-child { grid-row: 1 / 3 }
+  .keys-group:last-child { grid-area: 1 / 2 }
+  .keys-body p { grid-area: 2 / 2; align-self: start }
+}
+</style>
 </head>
 <body id="home">
   <svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -107,6 +217,7 @@
         <div class="game-info">
           <h3>小丑牌 · 午夜游乐场</h3>
           <p>组合牌型，收集小丑牌，挑战第 6 底注。中文试玩版，下载卡带后可编辑代码和精灵。</p>
+          <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-balatro"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg>按键说明</button>
         </div>
         <div class="actions">
           <a class="btn primary" href="play/balatro.html"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14h2v-1h2v-1h2v-1h2v-1h2V9h2V7h-2V5h-2V4H9V3H7V2H5V1z"/></svg>在线试玩</a>
@@ -120,6 +231,7 @@
         <div class="game-info">
           <h3>密特罗德 · 融合</h3>
           <p>简体中文版。回车开始，WASD 移动，J 射击，K 跳跃，I 斜瞄，L 切换导弹。</p>
+          <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-fusion"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg>按键说明</button>
         </div>
         <div class="actions">
           <a class="btn primary" href="play/fusion.html"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14h2v-1h2v-1h2v-1h2v-1h2V9h2V7h-2V5h-2V4H9V3H7V2H5V1z"/></svg>在线试玩</a>
@@ -133,6 +245,7 @@
         <div class="game-info">
           <h3>水浒神兽</h3>
           <p>与玉麒麟并肩战斗，收集神兽。简体中文版，原生 160 × 144。</p>
+          <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-shss"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg>按键说明</button>
         </div>
         <div class="actions">
           <a class="btn primary" href="play/shss.html"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14h2v-1h2v-1h2v-1h2v-1h2V9h2V7h-2V5h-2V4H9V3H7V2H5V1z"/></svg>在线试玩</a>
@@ -146,6 +259,7 @@
         <div class="game-info">
           <h3>封神榜 · 伏魔三太子</h3>
           <p>和哪吒、小龙女一起冒险。简体中文版，支持两个存档位。</p>
+          <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-fsb"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg>按键说明</button>
         </div>
         <div class="actions">
           <a class="btn primary" href="play/fsb.html"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14h2v-1h2v-1h2v-1h2v-1h2V9h2V7h-2V5h-2V4H9V3H7V2H5V1z"/></svg>在线试玩</a>
@@ -159,6 +273,7 @@
         <div class="game-info">
           <h3>方块</h3>
           <p>填满整行，连续消除得更高分。</p>
+          <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-blocks"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg>按键说明</button>
         </div>
         <div class="actions">
           <a class="btn primary" href="play/blocks.html"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14h2v-1h2v-1h2v-1h2v-1h2V9h2V7h-2V5h-2V4H9V3H7V2H5V1z"/></svg>在线试玩</a>
@@ -172,6 +287,7 @@
         <div class="game-info">
           <h3>贪吃蛇</h3>
           <p>吃苹果长身体，抢到金苹果加 3 分。</p>
+          <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-snake"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg>按键说明</button>
         </div>
         <div class="actions">
           <a class="btn primary" href="play/snake.html"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 1v14h2v-1h2v-1h2v-1h2v-1h2V9h2V7h-2V5h-2V4H9V3H7V2H5V1z"/></svg>在线试玩</a>
@@ -187,5 +303,169 @@
     <a href="#downloads">下载桌面版</a>
     <a href="https://github.com/KMMoonlight/pico-pro-site" target="_blank" rel="noopener">GitHub</a>
   </div></footer>
+<dialog class="keys-panel" id="keys-blocks" aria-labelledby="keys-title-blocks">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-blocks"><strong>按键说明</strong><div>方块</div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr">关闭</span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3>游戏操作</h3>
+    <dl><div><dt>左右移动</dt><dd><kbd>←</kbd><kbd>→</kbd><i>/</i><kbd>A</kbd><kbd>D</kbd></dd></div>
+    <div><dt>加速下落</dt><dd><kbd>↓</kbd><i>/</i><kbd>S</kbd></dd></div>
+    <div><dt>直接落到底部</dt><dd><kbd>↑</kbd><i>/</i><kbd>W</kbd></dd></div>
+    <div><dt>顺时针旋转</dt><dd><kbd>空格</kbd><i>/</i><kbd>Z</kbd><i>/</i><kbd>Enter</kbd></dd></div>
+    <div><dt>逆时针旋转</dt><dd><kbd>J</kbd></dd></div>
+    <div><dt>暂存或交换方块</dt><dd><kbd>R</kbd><i>/</i><kbd>C</kbd><i>/</i><kbd>X</kbd></dd></div>
+    <div><dt>结束后再来一局</dt><dd><kbd>空格</kbd><i>/</i><kbd>Z</kbd><i>/</i><kbd>Enter</kbd></dd></div></dl></div>
+    <p>在棋盘上轻点旋转，左右拖动移位，向下滑动直落。</p>
+    <div class="keys-group"><h3>系统菜单</h3>
+    <dl><div><dt>暂停或继续</dt><dd><kbd>P</kbd><i>/</i><kbd>Esc</kbd></dd></div>
+    <div><dt>选择菜单项</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt>确认菜单项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>退出游戏（EXIT）</dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div></dl></div>
+  </div>
+</dialog>
+<dialog class="keys-panel" id="keys-snake" aria-labelledby="keys-title-snake">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-snake"><strong>按键说明</strong><div>贪吃蛇</div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr">关闭</span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3>游戏操作</h3>
+    <dl><div><dt>开始或转向</dt><dd><kbd>←↑↓→</kbd><i>/</i><kbd>WASD</kbd></dd></div>
+    <div><dt>向右出发，按住加速</dt><dd><kbd>空格</kbd><i>/</i><kbd>Z</kbd></dd></div>
+    <div><dt>结束后再来一局</dt><dd><kbd>空格</kbd><i>/</i><kbd>Z</kbd><i>/</i><kbd>X</kbd></dd></div></dl></div>
+    <p>在棋盘上滑动即可转向。按住「加速」提速，松开恢复正常速度。</p>
+    <div class="keys-group"><h3>系统菜单</h3>
+    <dl><div><dt>暂停或继续</dt><dd><kbd>P</kbd><i>/</i><kbd>Esc</kbd></dd></div>
+    <div><dt>选择菜单项</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt>确认菜单项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>退出游戏（EXIT）</dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div></dl></div>
+  </div>
+</dialog>
+<dialog class="keys-panel" id="keys-fsb" aria-labelledby="keys-title-fsb">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-fsb"><strong>按键说明</strong><div>封神榜 · 伏魔三太子</div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr">关闭</span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3>游戏操作</h3>
+    <dl><div><dt>开始或跳过开场</dt><dd><kbd>Enter</kbd><i>/</i><kbd>M</kbd></dd></div>
+    <div><dt>移动或选择</dt><dd><kbd>←↑↓→</kbd><i>/</i><kbd>WASD</kbd></dd></div>
+    <div><dt>确认、交谈或翻页</dt><dd><kbd>Z</kbd><i>/</i><kbd>空格</kbd></dd></div>
+    <div><dt>取消或返回</dt><dd><kbd>X</kbd></dd></div>
+    <div><dt>选择键（Select）</dt><dd><kbd>N</kbd></dd></div></dl></div>
+    <p>标题画面用左右键选新游戏或继续，按 Enter 确认。轻点游戏画面也能交谈或翻页。</p>
+    <div class="keys-group"><h3>系统菜单</h3>
+    <dl><div><dt>暂停或继续</dt><dd><kbd>P</kbd><i>/</i><kbd>Esc</kbd></dd></div>
+    <div><dt>选择菜单项</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt>确认菜单项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>退出游戏（EXIT）</dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div></dl></div>
+  </div>
+</dialog>
+<dialog class="keys-panel" id="keys-shss" aria-labelledby="keys-title-shss">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-shss"><strong>按键说明</strong><div>水浒神兽</div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr">关闭</span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3>游戏操作</h3>
+    <dl><div><dt>开始、跳过片头或打开菜单</dt><dd><kbd>Enter</kbd><i>/</i><kbd>M</kbd></dd></div>
+    <div><dt>移动或选择</dt><dd><kbd>←↑↓→</kbd><i>/</i><kbd>WASD</kbd></dd></div>
+    <div><dt>确认、交谈或翻页</dt><dd><kbd>Z</kbd><i>/</i><kbd>空格</kbd></dd></div>
+    <div><dt>取消或返回</dt><dd><kbd>X</kbd></dd></div>
+    <div><dt>选择键（Select）</dt><dd><kbd>N</kbd></dd></div></dl></div>
+    <p>游戏菜单随剧情解锁。快速存档时，在系统菜单选 Quick save 并按 Enter。读档选 Quick load。</p>
+    <div class="keys-group"><h3>系统菜单</h3>
+    <dl><div><dt>暂停或继续</dt><dd><kbd>P</kbd><i>/</i><kbd>Esc</kbd></dd></div>
+    <div><dt>选择菜单项</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt>确认菜单项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>退出游戏（EXIT）</dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div></dl></div>
+  </div>
+</dialog>
+<dialog class="keys-panel" id="keys-fusion" aria-labelledby="keys-title-fusion">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-fusion"><strong>按键说明</strong><div>密特罗德 · 融合</div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr">关闭</span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3>游戏操作</h3>
+    <dl><div><dt>开始、跳过片头或开关地图</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>移动或选择</dt><dd><kbd>←↑↓→</kbd><i>/</i><kbd>WASD</kbd></dd></div>
+    <div><dt>射击或取消</dt><dd><kbd>J</kbd><i>/</i><kbd>X</kbd></dd></div>
+    <div><dt>跳跃、确认或翻页</dt><dd><kbd>K</kbd><i>/</i><kbd>Z</kbd><i>/</i><kbd>空格</kbd></dd></div>
+    <div><dt>斜向瞄准</dt><dd><kbd>I</kbd><i>/</i><kbd>Q</kbd></dd></div>
+    <div><dt>按住切换到导弹</dt><dd><kbd>L</kbd><i>/</i><kbd>E</kbd></dd></div>
+    <div><dt>选择键（Select）</dt><dd><kbd>Backspace</kbd></dd></div></dl></div>
+    <p>获得导弹后，按住 L 再按 J 发射。触屏上按住 R 再点 B。</p>
+    <div class="keys-group"><h3>系统菜单</h3>
+    <dl><div><dt>暂停或继续</dt><dd><kbd>P</kbd></dd></div>
+    <div><dt>选择菜单项</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt>确认菜单项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>退出游戏（EXIT）</dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div>
+    <div><dt>立即停止游戏</dt><dd><kbd>Esc</kbd></dd></div></dl></div>
+  </div>
+</dialog>
+<dialog class="keys-panel" id="keys-balatro" aria-labelledby="keys-title-balatro">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-balatro"><strong>按键说明</strong><div>小丑牌 · 午夜游乐场</div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr">关闭</span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3>游戏操作</h3>
+    <dl><div><dt>移动焦点</dt><dd><kbd>←↑↓→</kbd><i>/</i><kbd>WASD</kbd></dd></div>
+    <div><dt>选牌或确认</dt><dd><kbd>Z</kbd><i>/</i><kbd>空格</kbd></dd></div>
+    <div><dt>出牌、收款或离开商店</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>弃掉选中的牌</dt><dd><kbd>X</kbd></dd></div>
+    <div><dt>按点数排序</dt><dd><kbd>C</kbd></dd></div>
+    <div><dt>按花色排序</dt><dd><kbd>V</kbd></dd></div>
+    <div><dt>查看牌型</dt><dd><kbd>Q</kbd></dd></div>
+    <div><dt>查看剩余牌库</dt><dd><kbd>E</kbd></dd></div>
+    <div><dt>取消选择、返回或打开菜单</dt><dd><kbd>Backspace</kbd></dd></div>
+    <div><dt>定位光标下的精灵</dt><dd><kbd>1</kbd></dd></div></dl></div>
+    <p>点击选牌，拖动手牌或小丑牌调整顺序。要保存进度，点牌桌上的「菜单」→「保存并返回标题」。</p>
+    <div class="keys-group"><h3>系统菜单</h3>
+    <dl><div><dt>暂停或继续</dt><dd><kbd>P</kbd><i>/</i><kbd>Esc</kbd></dd></div>
+    <div><dt>选择菜单项</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt>确认菜单项</dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt>退出游戏（EXIT）</dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div></dl></div>
+  </div>
+</dialog>
+<script>(function bindGuides(playing) {
+  for (const button of document.querySelectorAll('.keys-open')) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'))
+    button.onclick = () => {
+      if (playing) window.onblur?.()
+      panel.showModal()
+      panel.scrollTop = 0
+    }
+    panel.querySelector('.keys-close').onclick = () => panel.close()
+    panel.onclick = event => {
+      if (event.target !== panel) return
+      const r = panel.getBoundingClientRect()
+      if (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom) panel.close()
+    }
+    if (!playing) continue
+    // Keep Esc and arrows local to the dialog. Enter can have an unrelated
+    // gameplay binding. Release focus so the next key goes back to the game.
+    panel.onclose = () => button.blur()
+    const held = new Set()
+    window.addEventListener('keyup',event => held.delete(event.code),true)
+    window.addEventListener('blur',() => held.clear())
+    window.addEventListener('keydown',event => {
+      if (event.repeat && held.has(event.code)) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        return
+      }
+      if (panel.open || (event.target === button && ['Enter',' '].includes(event.key))) {
+        event.stopImmediatePropagation()
+        if (['Escape','Enter',' '].includes(event.key)) held.add(event.code)
+      }
+    },true)
+    return panel
+  }
+})(false)</script>
 </body>
 </html>

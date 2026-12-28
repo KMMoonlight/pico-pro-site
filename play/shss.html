@@ -116,7 +116,116 @@
       :root{--side:min(calc(100vw - 178px),calc((100dvh - 50px) * 10 / 9))}
       aside{display:none}
     }
-   </style>
+   /* The guide ships inline because the offline players allow no external CSS. */
+.keys-open, .keys-panel .keys-close {
+  box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center;
+  gap: 6px; height: 32px; padding: 0 10px; border-radius: 6px; cursor: pointer; white-space: nowrap;
+  border: 1px solid #59496c; background: #29223e; color: #ffe9f2;
+  font: 600 13px system-ui,sans-serif; touch-action: manipulation; flex-direction: row;
+}
+.keys-open svg, .keys-top svg { width: 18px; height: auto; stroke: none; fill: currentColor; color: #ff96b3 }
+.keys-open:hover, .keys-panel .keys-close:hover { background: #452848; border-color: #ff86a7; color: #fff }
+.keys-open:focus-visible, .keys-panel .keys-close:focus-visible { outline: 2px solid #ffd97c; outline-offset: 2px }
+.game-info .keys-open { color: #ff9eba; padding: 0; margin-top: 4px; border: none; background: none; font-size: 14px }
+.game-info .keys-open:hover { color: white; text-decoration: underline; text-underline-offset: 4px }
+:is(header,.site-bar) .keys-open { margin-left: auto }
+:is(header,.site-bar) .keys-open + #cart { margin-left: 0 }
+footer .keys-open { height: min(30px,calc(var(--bar) - 4px)); font-size: inherit }
+.keys-open span { display: inline }
+html[lang=en] .keys-zh, html:not([lang=en]) .keys-en { display: none }
+@media (max-width: 690px) {
+  footer > span { display: none }
+  header:has(.keys-open), .site-bar:has(.keys-open) { gap: 9px; font-size: 13px }
+  .keys-open { padding: 0 7px; gap: 5px }
+  header:has(.keys-open) #title { display: none }
+}
+@media (max-width: 380px), (max-height: 425px) {
+  .keys-open { font-size: 12px; padding: 0 5px }
+  :is(header,.site-bar,footer):has(.keys-open) { font-size: 12px; gap: 7px }
+  header:has(.keys-open) #title, header:has(.keys-open) a svg { display: none }
+  footer .keys-open svg, .site-bar .keys-open svg { display: none }
+  footer:has(.keys-open) a { padding-inline: 5px }
+}
+.keys-fusion {
+  height: 40px; display: flex; align-items: center; justify-content: center; gap: 14px;
+  position: fixed; inset: auto 0 0; color: #c7c1dc; font: 13px system-ui,sans-serif;
+}
+body:has(.keys-fusion) { height: calc(100dvh - 40px) }
+.keys-fusion ~ canvas { width: min(100vw,calc((100dvh - 40px) * 1.5)) }
+@media (any-pointer:coarse) {
+  .keys-fusion ~ canvas { width: min(100vw,calc((100dvh - 3 * var(--key) - 68px) * 1.5)) }
+}
+@media (any-pointer:coarse) and (orientation:landscape) {
+  .keys-fusion ~ canvas { width: min(calc(100vw - 6 * var(--key) - 32px),calc((100dvh - 40px) * 1.5)) }
+}
+@media(max-width:480px) { .keys-fusion > span { display:none } }
+
+html:has(.keys-panel[open]) { overflow: hidden }
+.keys-panel {
+  box-sizing: border-box; width: min(460px,calc(100vw - 24px)); max-width: none;
+  max-height: min(90dvh,calc(100dvh - 24px)); margin: auto; padding: 0;
+  overflow: auto; overscroll-behavior: contain; color-scheme: dark; user-select: text;
+  background: #19162e; color: #fff8f3; border: 1px solid #574e76; border-radius: 14px;
+  font: 14px/1.5 system-ui,sans-serif; text-align: left; box-shadow: 0 6px 0 #0c091b,0 22px 80px #0009;
+}
+.keys-panel::backdrop { background: #040311bd; backdrop-filter: blur(4px) }
+.keys-top {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 13px;
+  padding: 15px 20px; background: #241e3e; border-bottom: 1px solid #494262;
+  color: #c9c1e0; font-size: 13px;
+}
+.keys-top svg { flex: none; width: 30px }
+.keys-top strong { font-size: 19px; color: #fff8f3 }
+.keys-panel .keys-close { margin-left: auto; width: 34px; height: 34px; padding: 0; font: 23px/1 system-ui }
+.keys-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.keys-body { padding: 0 20px 16px }
+.keys-group h3 {
+  margin: 16px 0 5px; color: #ff98b4; font: 700 13px/1.6 system-ui,sans-serif;
+  letter-spacing: .07em; text-transform: uppercase;
+}
+.keys-group:last-child h3 { color: #79decd }
+.keys-group dl, .keys-group dd { margin: 0 }
+.keys-group dl > div {
+  display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 6px 0;
+}
+.keys-group dl > div + div { border-top: 1px solid #322d48 }
+.keys-group dd { display: flex; gap: 5px; align-items: center; justify-content: end; flex-wrap: wrap; max-width: 61%; flex-shrink: 0 }
+.keys-group i { color: #a79fc6; font: 13px system-ui }
+.keys-group kbd {
+  box-sizing: border-box; min-width: 26px; padding: 2px 6px; text-align: center; border: 1px solid #645b81;
+  border-radius: 5px; box-shadow: 0 2px #100d23; background: #352f50; color: #fff;
+  white-space: nowrap; font: 650 13px/18px ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+.keys-body p {
+  margin: 10px 0 0; padding: 10px 12px; color: #d6d1eb; background: #25203c;
+  border-left: 3px solid #a68ce4; font-size: 13px; line-height: 1.6;
+}
+@media (max-width: 420px), (max-height: 560px) {
+  .keys-panel { font-size: 13px; max-height: calc(100dvh - 16px) }
+  .keys-top { padding: 9px 13px; font-size: 12px }
+  .keys-top strong { font-size: 16px }
+  .keys-body { padding: 0 13px 12px }
+  .keys-group dl > div { padding: 5px 0 }
+  .keys-group kbd { min-width: 23px; padding: 1px 4px; font-size: 12px }
+  .keys-group dd { gap: 3px }
+}
+/* Keep the longer card-game guide visible on laptop screens. */
+@media (min-width: 421px) and (max-height: 900px) {
+  .keys-panel { max-height: calc(100dvh - 24px) }
+  .keys-top { padding-block: 10px }
+  .keys-group h3 { margin-top: 12px }
+  .keys-group dl > div { padding-block: 4px }
+  .keys-body p { padding-block: 7px }
+}
+/* Landscape phones can show the game and system bindings side by side. */
+@media (min-width: 720px) and (max-height: 680px) {
+  .keys-panel { width: min(790px,calc(100vw - 28px)) }
+  .keys-body { display: grid; grid-template-columns: 1.12fr 1fr; column-gap: 24px; align-items: start }
+  .keys-group:first-child { grid-row: 1 / 3 }
+  .keys-group:last-child { grid-area: 1 / 2 }
+  .keys-body p { grid-area: 2 / 2; align-self: start }
+}
+</style>
   <div id="loading" role="status">正在载入《水浒神兽》…</div>
   <script>
     (() => {
@@ -130,6 +239,7 @@
   </script>
   <div class="site-bar">
     <a id="return" href="../index.html?lang=zh#arcade">← 游戏厅</a>
+    <button type="button" class="keys-open" aria-haspopup="dialog" aria-controls="keys-shss"><svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><span class="keys-zh">按键说明</span><span class="keys-en">Controls</span></button>
     <a id="cart" href="../carts/shss.pp" download="SHSS-Editable.pp">下载卡带</a>
     <button id="lang" type="button">EN</button>
   </div>
@@ -139,6 +249,26 @@
  <aside><span>方向键移动</span> <span>Z 确认或翻页</span> <span>Enter 开始或菜单</span> <span>Esc 快速存读档</span></aside>
  <nav aria-label="操作"><button data-code="ArrowLeft" aria-label="左"><kbd>←</kbd></button><button data-code="ArrowUp" aria-label="上"><kbd>↑</kbd></button><button data-code="ArrowDown" aria-label="下"><kbd>↓</kbd></button><button data-code="ArrowRight" aria-label="右"><kbd>→</kbd></button><button data-code="KeyX" aria-label="返回"><kbd>X</kbd>返回</button><button data-code="KeyZ" aria-label="确认"><kbd>Z</kbd>确认</button><button data-code="KeyM" aria-label="开始/菜单"><kbd>↵</kbd>开始/菜单</button><button data-code="Escape" aria-label="暂停"><kbd>Esc</kbd>暂停</button></nav>
  </main>
+  <dialog class="keys-panel" id="keys-shss" aria-labelledby="keys-title-shss">
+  <div class="keys-top">
+    <svg aria-hidden="true" viewBox="0 0 22 16" fill="currentColor"><path fill-rule="evenodd" d="M1 1h20v1h1v12h-1v1H1v-1H0V2h1zm1 2v10h18V3zM4 5h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zM4 9h2v2H4zm4 0h6v2H8zm8 0h2v2h-2z"/></svg><div id="keys-title-shss"><strong><span class="keys-zh">按键说明</span><span class="keys-en">Controls</span></strong><div><span class="keys-zh">水浒神兽</span><span class="keys-en">Shuihu Shenshou</span></div></div>
+    <button type="button" class="keys-close" autofocus><span aria-hidden="true">×</span><span class="keys-sr"><span class="keys-zh">关闭</span><span class="keys-en">Close</span></span></button>
+  </div>
+  <div class="keys-body">
+    <div class="keys-group"><h3><span class="keys-zh">游戏操作</span><span class="keys-en">Gameplay</span></h3>
+    <dl><div><dt><span class="keys-zh">开始、跳过片头或打开菜单</span><span class="keys-en">Start, skip intro or open menu</span></dt><dd><kbd>Enter</kbd><i>/</i><kbd>M</kbd></dd></div>
+    <div><dt><span class="keys-zh">移动或选择</span><span class="keys-en">Move or select</span></dt><dd><kbd>←↑↓→</kbd><i>/</i><kbd>WASD</kbd></dd></div>
+    <div><dt><span class="keys-zh">确认、交谈或翻页</span><span class="keys-en">Confirm, talk or advance text</span></dt><dd><kbd>Z</kbd><i>/</i><kbd><span class="keys-zh">空格</span><span class="keys-en">Space</span></kbd></dd></div>
+    <div><dt><span class="keys-zh">取消或返回</span><span class="keys-en">Cancel or go back</span></dt><dd><kbd>X</kbd></dd></div>
+    <div><dt><span class="keys-zh">选择键（Select）</span><span class="keys-en">Select button</span></dt><dd><kbd>N</kbd></dd></div></dl></div>
+    <p><span class="keys-zh">游戏菜单随剧情解锁。快速存档时，在系统菜单选 Quick save 并按 Enter。读档选 Quick load。</span><span class="keys-en">The game menu unlocks as the story progresses. In the system menu, select Quick save or Quick load and press Enter.</span></p>
+    <div class="keys-group"><h3><span class="keys-zh">系统菜单</span><span class="keys-en">System menu</span></h3>
+    <dl><div><dt><span class="keys-zh">暂停或继续</span><span class="keys-en">Pause or resume</span></dt><dd><kbd>P</kbd><i>/</i><kbd>Esc</kbd></dd></div>
+    <div><dt><span class="keys-zh">选择菜单项</span><span class="keys-en">Navigate menu</span></dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div>
+    <div><dt><span class="keys-zh">确认菜单项</span><span class="keys-en">Confirm menu item</span></dt><dd><kbd>Enter</kbd></dd></div>
+    <div><dt><span class="keys-zh">退出游戏（EXIT）</span><span class="keys-en">Stop game via EXIT</span></dt><dd><kbd>P</kbd><i>→</i><kbd>↑</kbd><i>→</i><kbd>Enter</kbd></dd></div></dl></div>
+  </div>
+</dialog>
   <pre hidden></pre>
   <script>
     'use strict'
@@ -588,9 +718,45 @@
     if (location.protocol !== 'file:') history.replaceState(history.state, '', url)
   }
 })("Shuihu Shenshou",true)
+    const keyGuide = (function bindGuides(playing) {
+  for (const button of document.querySelectorAll('.keys-open')) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'))
+    button.onclick = () => {
+      if (playing) window.onblur?.()
+      panel.showModal()
+      panel.scrollTop = 0
+    }
+    panel.querySelector('.keys-close').onclick = () => panel.close()
+    panel.onclick = event => {
+      if (event.target !== panel) return
+      const r = panel.getBoundingClientRect()
+      if (event.clientX < r.left || event.clientX > r.right ||
+          event.clientY < r.top || event.clientY > r.bottom) panel.close()
+    }
+    if (!playing) continue
+    // Keep Esc and arrows local to the dialog. Enter can have an unrelated
+    // gameplay binding. Release focus so the next key goes back to the game.
+    panel.onclose = () => button.blur()
+    const held = new Set()
+    window.addEventListener('keyup',event => held.delete(event.code),true)
+    window.addEventListener('blur',() => held.clear())
+    window.addEventListener('keydown',event => {
+      if (event.repeat && held.has(event.code)) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        return
+      }
+      if (panel.open || (event.target === button && ['Enter',' '].includes(event.key))) {
+        event.stopImmediatePropagation()
+        if (['Escape','Enter',' '].includes(event.key)) held.add(event.code)
+      }
+    },true)
+    return panel
+  }
+})(true)
     function frame(now) {
       requestAnimationFrame(frame)
-      if (!ready || (single && !advance) || now - last < 16) return
+      if (keyGuide.open || !ready || (single && !advance) || now - last < 16) return
       last = Math.max(now - 15, last + 1000 / 60)
       let keys = 0,
         extraKeys = 0,
