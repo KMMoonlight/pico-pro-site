@@ -71,7 +71,7 @@
     <article>
       <div class="title">
         <h1>pico-pro 使用指南</h1>
-        <span>v1.3.1</span>
+        <span>v1.3.2</span>
       </div>
       <p class="lead">从一个能用方向键控制的小球开始，做出第一张 <code>.pp</code> 卡带。代码、图像、地图和声音都保存在这一个文件里。</p>
       <p class="quick-api">查找函数用法？<a href="#api">浏览 pico-pro API 文档</a>，或直接查看 <a href="#api-btn">btn()</a>、<a href="#api-spr">spr()</a>、<a href="#api-circfill">circfill()</a>。</p>
@@ -116,7 +116,7 @@ function draw() {
       <section id="gamepad">
         <h2>手柄与扳机</h2>
         <p><a href="gamepad.html">打开手柄测试页</a>，连接手柄后按任意面键。按下的键会亮起，右侧两条色带分别显示 LT 和 RT 的按压深度。没有手柄时，可以用键盘试用第一行。</p>
-        <p>桌面版和用 1.3.1 新导出的网页最多支持 4 名玩家，按手柄连接顺序编号为 0～3。下表使用 Xbox 按键布局，键盘一栏对应玩家 0。</p>
+        <p>桌面版和新导出的网页最多支持 4 名玩家，按手柄连接顺序编号为 0～3。下表使用 Xbox 按键布局，键盘一栏对应玩家 0。</p>
         <dl>
           <dt>0～3　方向键</dt><dd><code>left</code>、<code>right</code>、<code>up</code>、<code>down</code>。使用十字键、左摇杆、键盘方向键或 A / D / W / S。</dd>
           <dt>4、5　A / B</dt><dd><code>z</code>、<code>x</code>。键盘 Z 或空格、X。</dd>
@@ -130,7 +130,8 @@ function draw() {
       </section>
       <section id="display">
         <h2>自定义分辨率</h2>
-        <p>在 <code>init()</code> 里调用一次 <a href="#api-resolution">resolution(160, 144)</a>，就能直接使用 160 × 144 像素的画布。第一个参数是宽度，第二个是高度，都接受 1 到 4096 的整数。桌面版和导出的网页都会保持画面比例。</p>
+        <p>在 <code>init()</code> 里调用一次 <a href="#api-resolution">resolution(160, 144)</a>，就能直接使用 160 × 144 像素的画布。第一个参数是宽度，第二个是高度，都接受 1 到 4096 的整数。</p>
+        <p>拖动窗口边缘时，编辑器保持正方形，游戏按当前画面比例缩放。例如，256 × 192 的游戏窗口保持 4∶3。返回编辑器后，窗口恢复原来的尺寸。全屏、最大化或在浏览器中运行时，比例不一致的区域会留黑边，以保证画面完整。</p>
         <p>选一个预设或输入宽高，再把示例复制到空白的 <code>main.js</code>，按 <kbd>F5</kbd> 运行。代码用 <a href="#api-screensize">screensize()</a> 同时读取宽高，让星球在不同尺寸下都居中。</p>
         <div class="size-lab">
           <div class="size-controls" role="group" aria-label="画布尺寸（像素）" hidden>

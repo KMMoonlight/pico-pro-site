@@ -71,7 +71,7 @@
     <article>
       <div class="title">
         <h1>pico-pro User Guide</h1>
-        <span>v1.3.1</span>
+        <span>v1.3.2</span>
       </div>
       <p class="lead">Make your first <code>.pp</code> cartridge with a ball you can move using the arrow keys. A single cartridge holds your code, sprites, maps and sound.</p>
       <p class="quick-api">Looking for a function? <a href="#api">Browse the API reference</a> or jump to <a href="#api-btn">btn()</a>, <a href="#api-spr">spr()</a> or <a href="#api-circfill">circfill()</a>.</p>
@@ -116,7 +116,7 @@ function draw() {
       <section id="gamepad">
         <h2>Gamepads and triggers</h2>
         <p><a href="gamepad.html">Open the gamepad tester</a>, connect a controller and press a face button. Buttons light up as you press them. The two bars on the right show LT and RT travel. You can also try the first row with a keyboard.</p>
-        <p>The desktop app and HTML games exported with version 1.3.1 support up to four players, numbered 0–3 in connection order. The list uses Xbox labels and shows keyboard controls for player 0.</p>
+        <p>The desktop app and new HTML exports support up to four players, numbered 0–3 in connection order. The list uses Xbox labels and shows keyboard controls for player 0.</p>
         <dl>
           <dt>0–3 · Directions</dt><dd><code>left</code>, <code>right</code>, <code>up</code>, <code>down</code>. Use the D-pad, left stick, arrow keys or A / D / W / S.</dd>
           <dt>4, 5 · A / B</dt><dd><code>z</code>, <code>x</code>. Press Z or Space for A and X for B.</dd>
@@ -130,7 +130,8 @@ function draw() {
       </section>
       <section id="display">
         <h2>Custom resolution</h2>
-        <p>To start at 160 × 144 pixels, call <a href="#api-resolution">resolution(160, 144)</a> once in <code>init()</code>. The first number sets the width and the second sets the height. Each accepts an integer from 1 to 4096. The desktop and HTML players preserve the aspect ratio.</p>
+        <p>To start at 160 × 144 pixels, call <a href="#api-resolution">resolution(160, 144)</a> once in <code>init()</code>. The first number sets the width and the second sets the height. Each accepts an integer from 1 to 4096.</p>
+        <p>Drag a window edge to resize it. The editor stays square and the game window follows the picture’s aspect ratio. For example, a 256 × 192 game keeps a 4:3 ratio. Returning to the editor restores its previous size. In fullscreen, in a maximized window or in a browser, black bars keep the entire picture visible when the proportions differ.</p>
         <p>Try a preset or enter your own dimensions. Copy the code into a blank <code>main.js</code> and press <kbd>F5</kbd>. The planet stays centered because <a href="#api-screensize">screensize()</a> returns both dimensions.</p>
         <div class="size-lab">
           <div class="size-controls" role="group" aria-label="Canvas size in pixels" hidden>

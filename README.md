@@ -4,7 +4,9 @@
 
 pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、精灵、地图、音效和音乐都可以保存在同一张 `.pp` 卡带里。打开应用即可新建项目，按 F5 运行，按 Esc 返回编辑器。
 
-[1.3.1 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.1) 在系统暂停菜单末尾增加了 EXIT。按 P 暂停，用 ↑ ↓ 选择，按 Enter 确认。从 RESUME 按 ↑ 可直接选中 EXIT。Z 和空格仍用于游戏操作。
+[1.3.2 版](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.2) 支持窗口等比缩放。拖动窗口边缘时，编辑器保持正方形，游戏窗口跟随画面比例。退出游戏后，编辑器恢复原来的尺寸。
+
+按 P 暂停，用 ↑ ↓ 选择，按 Enter 确认。从 RESUME 按 ↑ 可直接选中 EXIT。Z 和空格仍用于游戏操作。
 
 桌面版和网页导出支持 4 个手柄，每人可独立使用 14 个按键。用 `btn('l')`、`btn('r')` 读取肩键，`btnv('lt')`、`btnv('rt')` 读取扳机深度。在 `init()` 里调用 `padmode(true)`，即可把手柄 X、Y、Start 分配给独立动作。旧卡带默认保留原有操作。
 
@@ -34,7 +36,9 @@ pico-pro 是一台用 JavaScript 创作像素游戏的虚拟主机。代码、�
 
 pico-pro is a fantasy console for making pixel games in JavaScript. A single `.pp` cartridge holds your code, sprites, maps, sound effects and music. Launch the app to start a project, press F5 to run it and Esc to return to the editor.
 
-[Version 1.3.1](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.1) adds EXIT to the system pause menu. Press P to pause, use ↑ or ↓ to move and press Enter to confirm. Press ↑ from RESUME to jump straight to EXIT. Z and Space keep their in-game actions.
+[Version 1.3.2](https://github.com/KMMoonlight/pico-pro-site/releases/tag/v1.3.2) keeps the editor square and the game window proportional to the picture as you resize it. Exiting the game restores the previous editor size.
+
+Press P to pause, use ↑ or ↓ to move and press Enter to confirm. Press ↑ from RESUME to jump straight to EXIT. Z and Space keep their in-game actions.
 
 The desktop app and HTML exports support four gamepads with 14 independent buttons each. Use `btn('l')` and `btn('r')` for shoulder buttons and `btnv('lt')` and `btnv('rt')` for analog trigger travel. Call `padmode(true)` in `init()` to give X, Y and Start independent actions. Older cartridges keep their original controls by default.
 
